@@ -533,6 +533,21 @@ describe("flashcardDeck", () => {
   });
 });
 
+describe("shared present and preterite forms", () => {
+  const nosotros = { person: 3, es: "Vivimos en un apartamento cerca del malecón.", en: "We live in an apartment near the seawall." };
+  it("say which tense a Spanish to English card is in, since the form is the same in both", () => {
+    const card = writingCard({ vivir: { present: [nosotros] } }, findVerb("vivir")!, "present", "toEnglish", () => 0)!;
+    assert.equal(card.explain, "vivimos is the same in the present and the preterite, so it could be either. This card is in the present.");
+  });
+  it("say nothing when the forms differ, or for English to Spanish", () => {
+    const yo = { person: 0, es: "Vivo en un apartamento.", en: "I live in an apartment." };
+    assert.equal(writingCard({ vivir: { present: [yo] } }, findVerb("vivir")!, "present", "toEnglish", () => 0)!.explain, undefined);
+    assert.equal(writingCard({ vivir: { present: [nosotros] } }, findVerb("vivir")!, "present", "toSpanish", () => 0)!.explain, undefined);
+    const irregular = { person: 3, es: "Tenemos un perro.", en: "We have a dog." };
+    assert.equal(writingCard({ tener: { present: [irregular] } }, findVerb("tener")!, "present", "toEnglish", () => 0)!.explain, undefined);
+  });
+});
+
 describe("writingDeck", () => {
   const verbs = VERBS.slice(0, 10);
   const toSpanish = writingCard(SENTENCE_BANK, verb("tener"), "present", "toSpanish", () => 0)!;

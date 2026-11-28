@@ -137,12 +137,19 @@
         ]
       },
       {
-        "heading": "The, a and some",
+        "heading": "Definite articles: el, la, los, las",
         "rules": [
-          {"rule": "'The': el, la, los, las", "examples": [{"es": "el libro, los libros", "en": "the book, the books"}, {"es": "la mesa, las mesas", "en": "the table, the tables"}]},
-          {"rule": "'A' and 'some': un, una, unos, unas", "examples": [{"es": "Tengo un perro.", "en": "I have a dog."}, {"es": "Busco una casa grande.", "en": "I'm looking for a big house."}, {"es": "Compré unos zapatos.", "en": "I bought some shoes."}]},
+          {"rule": "'The': el, la, los, las", "examples": [{"es": "el libro, los libros", "en": "the book, the books"}, {"es": "la mesa, las mesas", "en": "the table, the tables"}], "note": "They agree with the noun: el and los for masculine nouns, la and las for feminine ones."},
           {"rule": "A and el join as al, and de and el join as del", "examples": [{"es": "Vamos al parque.", "en": "We're going to the park."}, {"es": "Es el carro del vecino.", "en": "It's the neighbor's car."}], "note": "Only with el: a la playa and de la casa stay as they are."},
-          {"rule": "Spanish uses 'the' where English doesn't", "examples": [{"es": "Me gusta el café.", "en": "I like coffee."}, {"es": "El lunes tengo clase.", "en": "On Monday I have class."}, {"es": "La señora Gómez está aquí.", "en": "Mrs. Gómez is here."}], "note": "And the other way around: no un with a profession. Soy maestra means I'm a teacher."}
+          {"rule": "Feminine nouns starting with a stressed a take el", "examples": [{"es": "el agua fría", "en": "the cold water"}, {"es": "el águila, las águilas", "en": "the eagle, the eagles"}], "note": "Only to sound better, so the noun stays feminine: el agua fría, esta agua. The plural goes back to las."},
+          {"rule": "Spanish uses 'the' where English doesn't", "examples": [{"es": "Me gusta el café.", "en": "I like coffee."}, {"es": "El lunes tengo clase.", "en": "On Monday I have class."}, {"es": "La señora Gómez está aquí.", "en": "Mrs. Gómez is here."}]}
+        ]
+      },
+      {
+        "heading": "Indefinite articles: un, una, unos, unas",
+        "rules": [
+          {"rule": "'A' and 'some': un, una, unos, unas", "examples": [{"es": "Tengo un perro.", "en": "I have a dog."}, {"es": "Busco una casa grande.", "en": "I'm looking for a big house."}, {"es": "Compré unos zapatos.", "en": "I bought some shoes."}], "note": "Un and una also mean one: un café y dos jugos."},
+          {"rule": "No un or una with a job after ser", "examples": [{"es": "Soy maestra.", "en": "I'm a teacher."}, {"es": "Mi papá es médico.", "en": "My dad is a doctor."}], "note": "English says a teacher, but Spanish leaves the article out."}
         ]
       },
       {

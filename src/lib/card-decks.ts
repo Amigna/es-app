@@ -447,6 +447,18 @@ function withoutPronoun(answers: string[], verb: Verb, tense: TenseId, person: n
   return { extra: dropped, note: { answers: dropped, note } };
 }
 
+/**
+ * Nosotros forms of -ar and -ir verbs are the same in the present and the preterite (vivimos, hablamos), so a Spanish
+ * sentence in one could be read as the other. The answer says which tense the card is, since the form can't.
+ */
+function sharedTenseNote(verb: Verb, tense: TenseId, person: number): string | undefined {
+  if (tense !== "present" && tense !== "preterite") return undefined;
+  const tenses = conjugate(verb).tenses;
+  const present = tenses.present?.forms[person];
+  if (!present || present !== tenses.preterite?.forms[person]) return undefined;
+  return `${present} is the same in the present and the preterite, so it could be either. This card is in the ${tense}.`;
+}
+
 /** One saved item per direction: translations aren't scheduled, so there's nothing to keep per sentence. */
 export function writingCard(bank: SentenceBank, verb: Verb, tense: TenseId, side: FlashSide, random: Random = Math.random): Card | null {
   const sentences = sentencesFor(bank, verb.inf, tense);
@@ -472,6 +484,7 @@ export function writingCard(bank: SentenceBank, verb: Verb, tense: TenseId, side
     ask: toEnglish ? "Write it in English" : "Write it in Spanish",
     answers: [...answers, ...pronounless.extra, ...looser.map((v) => v.answer)],
     ...(rightNotes.length ? { rightNotes } : {}),
+    ...(toEnglish && sharedTenseNote(verb, tense, sentence.person) ? { explain: sharedTenseNote(verb, tense, sentence.person) } : {}),
     shown,
     english: toEnglish,
     writing: true,
