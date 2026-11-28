@@ -142,7 +142,7 @@
           {"rule": "'The': el, la, los, las", "examples": [{"es": "el libro, los libros", "en": "the book, the books"}, {"es": "la mesa, las mesas", "en": "the table, the tables"}], "note": "They agree with the noun: el and los for masculine nouns, la and las for feminine ones."},
           {"rule": "A and el join as al, and de and el join as del", "examples": [{"es": "Vamos al parque.", "en": "We're going to the park."}, {"es": "Es el carro del vecino.", "en": "It's the neighbor's car."}], "note": "Only with el: a la playa and de la casa stay as they are."},
           {"rule": "Feminine nouns starting with a stressed a take el", "examples": [{"es": "el agua fría", "en": "the cold water"}, {"es": "el águila, las águilas", "en": "the eagle, the eagles"}], "note": "Only to sound better, so the noun stays feminine: el agua fría, esta agua. The plural goes back to las."},
-          {"rule": "Spanish uses 'the' where English doesn't", "examples": [{"es": "Me gusta el café.", "en": "I like coffee."}, {"es": "El lunes tengo clase.", "en": "On Monday I have class."}, {"es": "La señora Gómez está aquí.", "en": "Mrs. Gómez is here."}]}
+          {"rule": "Spanish uses 'the' where English doesn't", "examples": [{"es": "Me gusta el café.", "en": "I like coffee."}, {"es": "El lunes tengo clase.", "en": "On Monday I have class."}, {"es": "La señora Gómez está aquí.", "en": "Mrs. Gómez is here."}], "note": "The articles chapter in A2 has the full list of when to use an article and when to leave it out."}
         ]
       },
       {
@@ -946,7 +946,7 @@
     "slug": "relative-pronouns",
     "level": "B1",
     "title": "Relative pronouns",
-    "summary": "Relative pronouns link a description to a noun, like who, that and which in English. In Spanish, que does most of the work.",
+    "summary": "Relative pronouns link a description to a noun, like who, that, which and whose in English. In Spanish, que does most of the work, and quien, el que, el cual, lo que and cuyo each have their own job.",
     "sections": [
       {
         "heading": "Que: the default",
@@ -958,15 +958,27 @@
       {
         "heading": "Quien and quienes",
         "rules": [
-          {"rule": "Use them for people after a preposition", "examples": [{"es": "La mujer con quien hablé es médica.", "en": "The woman I spoke with is a doctor."}, {"es": "Los amigos a quienes invité no vinieron.", "en": "The friends I invited didn't come."}], "note": "Quien isn't used as a plain who in the middle of a sentence: el hombre que vive aquí, not el hombre quien vive aquí."},
+          {"rule": "Use them for people after a preposition", "examples": [{"es": "La mujer con quien hablé es médica.", "en": "The woman I spoke with is a doctor."}, {"es": "Los amigos a quienes invité no vinieron.", "en": "The friends I invited didn't come."}, {"es": "El chico de quien te hablé es este.", "en": "This is the guy I told you about."}], "note": "Quien isn't used as a plain who in the middle of a sentence: el hombre que vive aquí, not el hombre quien vive aquí."},
+          {"rule": "After a comma, quien can stand in for que", "examples": [{"es": "Mi hermana, quien vive en Lima, es doctora.", "en": "My sister, who lives in Lima, is a doctor."}, {"es": "Mis primos, quienes viven en Cali, vienen mañana.", "en": "My cousins, who live in Cali, are coming tomorrow."}], "note": "Only between commas, adding something extra about the person. Que works there too and is more common in speech: Mi hermana, que vive en Lima…"},
           {"rule": "It can mean whoever or the one who", "examples": [{"es": "Quien llegue primero gana.", "en": "Whoever arrives first wins."}]}
         ]
       },
       {
-        "heading": "El que and la que",
+        "heading": "El que, la que, los que, las que",
         "rules": [
-          {"rule": "They agree with the noun, and work after prepositions", "examples": [{"es": "La casa en la que vivo es pequeña.", "en": "The house I live in is small."}, {"es": "El carro con el que viajamos es viejo.", "en": "The car we traveled in is old."}], "note": "The preposition goes before the pronoun, never at the end of the sentence as in English."},
+          {"rule": "They agree with the noun, and work after prepositions", "examples": [{"es": "La casa en la que vivo es pequeña.", "en": "The house I live in is small."}, {"es": "El carro con el que viajamos es viejo.", "en": "The car we traveled in is old."}, {"es": "Las amigas con las que salgo son del trabajo.", "en": "The friends I go out with are from work."}], "note": "The preposition goes before the pronoun, never at the end of the sentence as in English."},
+          {"rule": "After en, con, a or de, que alone also works for things", "examples": [{"es": "Es el día en que nos conocimos.", "en": "It's the day we met."}, {"es": "La pluma con que firmé era de mi papá.", "en": "The pen I signed with was my dad's."}], "note": "After por, para, sin and longer prepositions, use el que or el cual: la razón por la que, not la razón por que."},
           {"rule": "They can also mean the one that or those who", "examples": [{"es": "Mi camisa es la que está ahí.", "en": "My shirt is the one over there."}, {"es": "Los que quieran pueden venir.", "en": "Those who want to can come."}]}
+        ]
+      },
+      {
+        "heading": "El cual, la cual, los cuales, las cuales",
+        "rules": [
+          {"rule": "El cual works like el que, but sounds more formal", "examples": [{"es": "La empresa para la cual trabajo es grande.", "en": "The company I work for is big."}, {"es": "Los amigos con los cuales viajé son de Chile.", "en": "The friends I traveled with are from Chile."}], "note": "It agrees with the noun it refers to, and the article never drops: la cual, not cual. In speech, el que is more common."},
+          {"rule": "After longer prepositions, el cual is the usual choice", "examples": [{"es": "La mesa debajo de la cual dormía el perro es vieja.", "en": "The table the dog used to sleep under is old."}, {"es": "El edificio al lado del cual vivo es nuevo.", "en": "The building I live next to is new."}, {"es": "Las razones por las cuales renunció no están claras.", "en": "The reasons why he quit aren't clear."}], "note": "Prepositions like debajo de, al lado de, a través de, durante and según. De and a join with el as usual: del cual, al cual."},
+          {"rule": "After a comma, el cual makes clear which noun you mean", "examples": [{"es": "La hermana de Pedro, la cual vive en Quito, viene mañana.", "en": "Pedro's sister, who lives in Quito, is coming tomorrow."}], "note": "La cual can only be the sister, not Pedro. Que or quien would leave it open."},
+          {"rule": "Lo cual refers to a whole idea, after a comma", "examples": [{"es": "Llegó tarde, lo cual me molestó.", "en": "He arrived late, which bothered me."}, {"es": "Perdimos el tren, lo cual fue un problema.", "en": "We missed the train, which was a problem."}], "note": "Lo que works there too. But only lo que can start a sentence or mean what: Lo que quiero es descansar, never lo cual quiero."},
+          {"rule": "Never el cual right after the noun, with no comma or preposition", "examples": [{"es": "La película que vimos fue aburrida.", "en": "The movie we saw was boring."}, {"es": "El libro que leí es muy bueno.", "en": "The book I read is very good."}], "note": "La película la cual vimos is wrong. Use que."}
         ]
       },
       {
@@ -981,7 +993,7 @@
         "rules": [
           {"rule": "Donde for places", "examples": [{"es": "Este es el barrio donde crecí.", "en": "This is the neighborhood where I grew up."}]},
           {"rule": "Cuando for times", "examples": [{"es": "Fue en mayo cuando nos conocimos.", "en": "It was in May when we met."}]},
-          {"rule": "Cuyo means whose, and agrees with what's owned", "examples": [{"es": "La mujer cuya casa compramos.", "en": "The woman whose house we bought."}, {"es": "El hombre cuyos hijos viven aquí.", "en": "The man whose children live here."}], "note": "This is mainly written Spanish. In speech, people usually rephrase."}
+          {"rule": "Cuyo means whose, and agrees with what's owned", "examples": [{"es": "El autor cuyo libro leímos viene a la escuela.", "en": "The author whose book we read is coming to the school."}, {"es": "La mujer cuya casa compramos.", "en": "The woman whose house we bought."}, {"es": "El hombre cuyos hijos viven aquí.", "en": "The man whose children live here."}, {"es": "La ciudad cuyas calles conozco mejor es Quito.", "en": "The city whose streets I know best is Quito."}], "note": "Four forms: cuyo, cuya, cuyos, cuyas. It agrees with the noun right after it, what's owned, never with the owner. This is mainly written Spanish. In speech, people usually rephrase. In questions, whose is de quién: ¿De quién es?"}
         ]
       },
       {
@@ -1159,10 +1171,10 @@
     "slug": "possessives",
     "level": "A2",
     "title": "Possessives: mi, mío, el mío and cuyo",
-    "summary": "Mi and tu go before a noun, while mío and tuyo go after it or stand alone. All of them agree with what's owned, not with the owner.",
+    "summary": "The short forms, mi and tu, go before a noun. The long forms, mío and tuyo, go after it or after ser, and with el, la, los or las they become pronouns: el mío, mine. All of them agree with what's owned, not with the owner.",
     "sections": [
       {
-        "heading": "Before the noun: mi, tu, su, nuestro",
+        "heading": "Short forms, before the noun: mi, tu, su, nuestro",
         "rules": [
           {"rule": "Mi, tu, su and nuestro go before the noun", "examples": [{"es": "mi hermana, mis amigos", "en": "my sister, my friends"}, {"es": "tu carro, tus llaves", "en": "your car, your keys"}, {"es": "nuestra casa, nuestros hijos", "en": "our house, our children"}], "note": "Mi, tu and su only add -s. Nuestro has four forms: nuestro, nuestra, nuestros, nuestras."},
           {"rule": "They agree with what's owned, not the owner", "examples": [{"es": "Ana y Luis viven con sus padres.", "en": "Ana and Luis live with their parents."}, {"es": "Mi papá vendió su casa.", "en": "My dad sold his house."}, {"es": "Nosotros pintamos nuestra casa.", "en": "We painted our house."}], "note": "Two men talking about their house still say nuestra casa, because casa is feminine."},
@@ -1171,12 +1183,19 @@
         ]
       },
       {
-        "heading": "After the noun or on their own: mío, tuyo, suyo",
+        "heading": "Long forms, after the noun: mío, tuyo, suyo, nuestro",
         "rules": [
-          {"rule": "The long forms: mío, tuyo, suyo, nuestro", "examples": [{"es": "Este libro es mío.", "en": "This book is mine."}, {"es": "¿Esa chaqueta es tuya?", "en": "Is that jacket yours?"}, {"es": "Estas llaves son mías.", "en": "These keys are mine."}, {"es": "La culpa es nuestra.", "en": "It's our fault."}], "note": "Each has four forms, like mío, mía, míos, mías. Mío and mía always have an accent."},
-          {"rule": "After a noun, they mean 'of mine' or 'of yours'", "examples": [{"es": "Es un amigo mío.", "en": "He's a friend of mine."}, {"es": "Ayer vi a una prima tuya.", "en": "Yesterday I saw a cousin of yours."}, {"es": "Unos vecinos nuestros vinieron a cenar.", "en": "Some neighbors of ours came to dinner."}]},
-          {"rule": "With el, la, los or las, they stand in for the noun", "examples": [{"es": "Tu carro es rojo y el mío es azul.", "en": "Your car is red and mine is blue."}, {"es": "Esta no es mi maleta; la mía es negra.", "en": "This isn't my suitcase; mine is black."}, {"es": "Mis papás viven en Lima. ¿Y los tuyos?", "en": "My parents live in Lima. And yours?"}], "note": "After ser the article is usually left out: es mío. Es el mío picks one out of several: that one's mine."},
-          {"rule": "In exclamations and terms of endearment", "examples": [{"es": "¡Dios mío, qué susto!", "en": "My God, what a scare!"}, {"es": "Hasta mañana, amor mío.", "en": "See you tomorrow, my love."}]},
+          {"rule": "The long forms: mío, tuyo, suyo, nuestro", "examples": [{"es": "Este libro es mío.", "en": "This book is mine."}, {"es": "¿Esa chaqueta es tuya?", "en": "Is that jacket yours?"}, {"es": "Estas llaves son mías.", "en": "These keys are mine."}, {"es": "La culpa es nuestra.", "en": "It's our fault."}], "note": "Each has four forms, like mío, mía, míos, mías. Mío and mía always have an accent. Short and long side by side: mi, mío; tu, tuyo; su, suyo; nuestro, nuestro."},
+          {"rule": "After a noun, they mean 'of mine' or 'of yours'", "examples": [{"es": "Es un amigo mío.", "en": "He's a friend of mine."}, {"es": "Ayer vi a una prima tuya.", "en": "Yesterday I saw a cousin of yours."}, {"es": "Unos vecinos nuestros vinieron a cenar.", "en": "Some neighbors of ours came to dinner."}], "note": "Mi amigo is my friend, the one you both know. Un amigo mío is one of my friends."},
+          {"rule": "In exclamations and terms of endearment", "examples": [{"es": "¡Dios mío, qué susto!", "en": "My God, what a scare!"}, {"es": "Hasta mañana, amor mío.", "en": "See you tomorrow, my love."}]}
+        ]
+      },
+      {
+        "heading": "Possessive pronouns: el mío, la tuya, los suyos",
+        "rules": [
+          {"rule": "With el, la, los or las, they stand in for the noun", "examples": [{"es": "Tu carro es rojo y el mío es azul.", "en": "Your car is red and mine is blue."}, {"es": "Esta no es mi maleta; la mía es negra.", "en": "This isn't my suitcase; mine is black."}, {"es": "Mis papás viven en Lima. ¿Y los tuyos?", "en": "My parents live in Lima. And yours?"}, {"es": "Tu casa está cerca de la mía.", "en": "Your house is near mine."}], "note": "Article and pronoun both agree with the thing owned: el mío for a carro, la mía for a maleta, las nuestras for las llaves."},
+          {"rule": "After ser, leave the article out: es mío", "examples": [{"es": "¿De quién es esta taza? Es mía.", "en": "Whose mug is this? It's mine."}, {"es": "Esos lápices no son nuestros, son de Ana.", "en": "Those pencils aren't ours, they're Ana's."}, {"es": "¿Cuál es tu maleta? La mía es la negra.", "en": "Which is your suitcase? Mine is the black one."}], "note": "Es mío says who it belongs to. Es el mío picks one out of several, like 'that one's mine': De todas las maletas, esta es la mía."},
+          {"rule": "El de, la de: instead of su when it isn't clear", "examples": [{"es": "Mi carro es rojo y el de Ana es azul.", "en": "My car is red and Ana's is blue."}, {"es": "Mis papás y los de Luis son amigos.", "en": "My parents and Luis's are friends."}, {"es": "No es mi mochila, es la de él.", "en": "It's not my backpack, it's his."}], "note": "El de Ana works like el mío, but names the owner."},
           {"rule": "Lo mío, lo tuyo: my thing, your part", "examples": [{"es": "Lo mío es la música.", "en": "Music is my thing."}, {"es": "Cada uno paga lo suyo.", "en": "Everyone pays their own share."}]}
         ]
       },
@@ -1193,6 +1212,56 @@
         "rules": [
           {"rule": "Cuyo means whose and agrees with what's owned", "examples": [{"es": "El chico cuya madre es doctora es mi vecino.", "en": "The boy whose mother is a doctor is my neighbor."}, {"es": "La señora cuyos hijos viven en Miami es muy amable.", "en": "The lady whose children live in Miami is very kind."}], "note": "Cuyo joins two sentences, like que, and sounds a little formal. The guide to relative pronouns has more."},
           {"rule": "In questions, use de quién, not cuyo", "examples": [{"es": "¿De quién es esta mochila?", "en": "Whose backpack is this?"}, {"es": "¿De quiénes son estos libros?", "en": "Whose books are these?"}]}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "articles",
+    "level": "A2",
+    "title": "Articles: when to use them and when to leave them out",
+    "summary": "Spanish uses el and la in places English has no article, and leaves out un and una where English says a. Then there's lo, which turns an adjective into an idea: lo difícil, lo más importante.",
+    "sections": [
+      {
+        "heading": "Things in general",
+        "rules": [
+          {"rule": "Nouns in general take el, la, los or las", "examples": [{"es": "Los perros son muy leales.", "en": "Dogs are very loyal."}, {"es": "El dinero no compra la felicidad.", "en": "Money doesn't buy happiness."}, {"es": "Me encanta el chocolate.", "en": "I love chocolate."}], "note": "English says dogs or chocolate on their own when it means all of them, or the thing in general. Spanish needs the article."},
+          {"rule": "No article when you mean some, not all", "examples": [{"es": "Compro pan todos los días.", "en": "I buy bread every day."}, {"es": "¿Hay leche?", "en": "Is there any milk?"}, {"es": "Hay niños en el parque.", "en": "There are kids in the park."}, {"es": "¿Tienes hermanos?", "en": "Do you have brothers or sisters?"}], "note": "Compare me gusta el pan, bread in general, with compro pan, some bread. Unos and unas are often left out the same way."}
+        ]
+      },
+      {
+        "heading": "Titles, languages, days and time",
+        "rules": [
+          {"rule": "Titles take the article when you talk about someone", "examples": [{"es": "El doctor Ruiz no está hoy.", "en": "Dr. Ruiz isn't in today."}, {"es": "La señora López vive aquí.", "en": "Mrs. López lives here."}, {"es": "La profesora Díaz es muy simpática.", "en": "Professor Díaz is very nice."}]},
+          {"rule": "No article when you talk to them", "examples": [{"es": "Buenos días, señora López.", "en": "Good morning, Mrs. López."}, {"es": "Doctor Ruiz, ¿tiene un momento?", "en": "Dr. Ruiz, do you have a moment?"}], "note": "Don and doña never take an article: don Pedro, doña Carmen."},
+          {"rule": "Languages take el, except right after hablar", "examples": [{"es": "El español es muy útil.", "en": "Spanish is very useful."}, {"es": "Mi abuela habla quechua.", "en": "My grandmother speaks Quechua."}, {"es": "¿Cómo se dice en inglés?", "en": "How do you say it in English?"}, {"es": "Tengo clase de francés.", "en": "I have French class."}], "note": "Also none after en and de, and usually none after aprender, estudiar and saber. With a word between, el comes back: habla muy bien el español."},
+          {"rule": "Days take el or los for 'on'", "examples": [{"es": "El sábado voy al cine.", "en": "On Saturday I'm going to the movies."}, {"es": "Los domingos descanso.", "en": "On Sundays I rest."}, {"es": "Hoy es lunes.", "en": "Today is Monday."}], "note": "Never en el sábado. After ser, saying what day it is, there's no article."},
+          {"rule": "Telling time uses la and las", "examples": [{"es": "Es la una.", "en": "It's one o'clock."}, {"es": "Son las tres y media.", "en": "It's three thirty."}, {"es": "La clase empieza a las ocho.", "en": "Class starts at eight."}], "note": "La and las stand for la hora and las horas, so they're feminine."},
+          {"rule": "Body parts and clothes take el, not mi", "examples": [{"es": "Juan tiene el pelo largo.", "en": "Juan has long hair."}, {"es": "Me duele el estómago.", "en": "My stomach hurts."}, {"es": "Siempre llevo la gorra.", "en": "I always wear my cap."}], "note": "The verb or me, te and se already say whose it is."},
+          {"rule": "El or la for 'per'", "examples": [{"es": "Las manzanas cuestan dos dólares el kilo.", "en": "Apples cost two dollars a kilo."}, {"es": "Voy al gimnasio tres veces a la semana.", "en": "I go to the gym three times a week."}], "note": "English says a kilo or a week. Spanish uses el or la, not un or una."}
+        ]
+      },
+      {
+        "heading": "Leaving out un and una",
+        "rules": [
+          {"rule": "No un with a job, nationality or religion after ser", "examples": [{"es": "Mi hermana es ingeniera.", "en": "My sister is an engineer."}, {"es": "Somos mexicanos.", "en": "We're Mexican."}, {"es": "Él es católico.", "en": "He's a Catholic."}], "note": "The same after hacerse: se hizo médico, he became a doctor."},
+          {"rule": "Add un or una when there's an adjective", "examples": [{"es": "Es una doctora excelente.", "en": "She's an excellent doctor."}, {"es": "Es un buen profesor.", "en": "He's a good teacher."}], "note": "Now it describes the person, not just what they do, so un comes back."},
+          {"rule": "Never un before otro, medio, cierto, cien or mil", "examples": [{"es": "Quiero otro café, por favor.", "en": "I want another coffee, please."}, {"es": "Llego en media hora.", "en": "I'll be there in half an hour."}, {"es": "Hay cien personas en la fiesta.", "en": "There are a hundred people at the party."}, {"es": "Tengo mil cosas que hacer.", "en": "I have a thousand things to do."}, {"es": "Tiene cierto encanto.", "en": "It has a certain charm."}], "note": "Otro already means another, so un otro is always wrong. Un millón does take un: un millón de dólares."},
+          {"rule": "No un after ¡qué…!", "examples": [{"es": "¡Qué día!", "en": "What a day!"}, {"es": "¡Qué casa tan bonita!", "en": "What a pretty house!"}]},
+          {"rule": "No un with things you'd only have one of, after tener, llevar and buscar", "examples": [{"es": "¿Tienes carro?", "en": "Do you have a car?"}, {"es": "No tengo computadora.", "en": "I don't have a computer."}, {"es": "Busco apartamento.", "en": "I'm looking for an apartment."}], "note": "Mostly in questions and negatives. Un comes back to stress one, or with an adjective: tengo un carro nuevo."},
+          {"rule": "Sin usually takes no article, and con often doesn't", "examples": [{"es": "Nunca sale sin paraguas.", "en": "He never goes out without an umbrella."}, {"es": "Quiero un café con leche.", "en": "I want a coffee with milk."}, {"es": "Maneja con cuidado.", "en": "He drives carefully."}]},
+          {"rule": "Unos and unas with a number mean about", "examples": [{"es": "Hay unas veinte personas.", "en": "There are about twenty people."}, {"es": "Mi tío tiene unos cincuenta años.", "en": "My uncle is about fifty."}], "note": "They agree with the noun: unas personas, unos años."}
+        ]
+      },
+      {
+        "heading": "Lo: the neuter article",
+        "rules": [
+          {"rule": "Lo + adjective: the … thing, the … part", "examples": [{"es": "Lo difícil es empezar.", "en": "The hard part is starting."}, {"es": "Lo bueno es que no llueve.", "en": "The good thing is that it isn't raining."}, {"es": "Lo malo es el precio.", "en": "The bad thing is the price."}, {"es": "Lo interesante de la ciudad son los mercados.", "en": "What's interesting about the city is the markets."}], "note": "Lo is for an idea, not a noun, so it never changes and the adjective stays masculine singular: lo bueno, never lo buena."},
+          {"rule": "Lo más, lo mejor, lo peor: the most, the best, the worst", "examples": [{"es": "Lo más importante es la familia.", "en": "The most important thing is family."}, {"es": "Lo mejor del viaje es la comida.", "en": "The best part of the trip is the food."}, {"es": "Lo peor es esperar.", "en": "The worst thing is waiting."}, {"es": "Lo menos caro es el autobús.", "en": "The least expensive option is the bus."}], "note": "Mejor and peor already mean best and worst, so never lo más mejor."},
+          {"rule": "Lo + adjective + que: how", "examples": [{"es": "No sabes lo difícil que es.", "en": "You don't know how hard it is."}, {"es": "¡Mira lo grandes que están tus hijos!", "en": "Look how big your kids are!"}, {"es": "Me sorprende lo bien que hablas español.", "en": "It surprises me how well you speak Spanish."}], "note": "Here the adjective agrees with the noun it describes: lo grandes que están tus hijos. Adverbs like bien work too."},
+          {"rule": "El + adjective is the one; lo + adjective is the idea", "examples": [{"es": "¿Qué carro quieres? El nuevo.", "en": "Which car do you want? The new one."}, {"es": "Lo nuevo siempre me da miedo.", "en": "New things always scare me."}, {"es": "De las dos camisas, prefiero la azul.", "en": "Of the two shirts, I prefer the blue one."}], "note": "El and la leave out a noun you can name: el nuevo is el carro nuevo. Lo has no noun behind it."},
+          {"rule": "Lo de: the business about, the thing with", "examples": [{"es": "¿Sabes lo de Ana?", "en": "Do you know what's going on with Ana?"}, {"es": "Lo de mañana es a las tres.", "en": "Tomorrow's thing is at three."}]},
+          {"rule": "Set phrases with lo", "examples": [{"es": "A lo mejor llueve mañana.", "en": "Maybe it'll rain tomorrow."}, {"es": "Necesito el informe lo antes posible.", "en": "I need the report as soon as possible."}, {"es": "Por lo menos tenemos tiempo.", "en": "At least we have time."}, {"es": "Por lo general como en casa.", "en": "I usually eat at home."}], "note": "Lo que, the thing that, is in the relative pronouns chapter: lo que quiero es descansar."}
         ]
       }
     ]

@@ -57,6 +57,18 @@
     "reading": "dos-hermanas"
   },
   {
+    "id": "demonstratives",
+    "title": "This and that: demonstratives",
+    "level": "A1",
+    "summary": "Este, ese and aquel for things near you, near the listener or far away; this one and that one; and esto, eso and aquello for ideas.",
+    "lesson": true,
+    "guide": { "slug": "demonstratives" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
     "id": "numbers-and-dates",
     "title": "Numbers, dates and time",
     "level": "A1",
@@ -159,6 +171,30 @@
     "summary": "Más alto que, tan rápido como, el mejor: comparing people and things.",
     "lesson": true,
     "guide": { "slug": "comparisons" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
+    "id": "articles",
+    "title": "Articles: when to use them, when to leave them out, and lo",
+    "level": "A2",
+    "summary": "Los perros son leales but compro pan, el doctor Ruiz but buenos días, doctor; es médica; otro café; and lo difícil es, lo más importante es.",
+    "lesson": true,
+    "guide": { "slug": "articles" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
+    "id": "possessives",
+    "title": "Possessives: short forms, long forms and pronouns",
+    "level": "A2",
+    "summary": "Mi and mis before the noun, mío and mía after it, el mío for mine, es mío with no article after ser, and el de Ana.",
+    "lesson": true,
+    "guide": { "slug": "possessives" },
     "tenses": [],
     "verbs": [],
     "drills": [],
@@ -449,11 +485,31 @@
   },
   {
     "id": "relative-pronouns",
-    "title": "Relative pronouns",
+    "title": "Relative pronouns: que, quien and lo que",
     "level": "B1",
-    "summary": "Que, quien, lo que, donde and cuyo: joining sentences without repeating yourself.",
+    "summary": "Que for people and things, quien after a preposition or a comma, and lo que for what: joining sentences without repeating yourself.",
     "lesson": true,
-    "guide": { "slug": "relative-pronouns" },
+    "guide": {
+      "slug": "relative-pronouns",
+      "sections": ["Que: the default", "Quien and quienes", "Lo que", "Relative or question word?"],
+      "quiz": [0, 1, 2, 3, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 21, 22, 23, 27, 28, 29, 30, 31, 44]
+    },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
+    "id": "relative-pronouns-more",
+    "title": "Relative pronouns: el que, el cual and cuyo",
+    "level": "B1",
+    "summary": "El que and el cual after prepositions (la razón por la cual), lo cual for a whole idea, and cuyo, cuya, cuyos, cuyas for whose.",
+    "lesson": true,
+    "guide": {
+      "slug": "relative-pronouns",
+      "sections": ["El que, la que, los que, las que", "El cual, la cual, los cuales, las cuales", "Donde, cuando and cuyo"],
+      "quiz": [4, 5, 6, 11, 18, 19, 20, 24, 25, 26, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45]
+    },
     "tenses": [],
     "verbs": [],
     "drills": [],
