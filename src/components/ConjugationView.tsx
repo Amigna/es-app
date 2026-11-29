@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import ReportProblem from "@/components/ReportProblem";
 import SpeakButton from "@/components/SpeakButton";
+import TenseBadges from "@/components/TenseBadges";
 import type { Change, FormMark, TenseMarks } from "@/lib/conjugation/regular";
 import { TENSES, type Conjugation, type Mood, type TenseForms, type TenseId, type TenseMeta } from "@/lib/conjugation/types";
 import { findForm, type RareTense, type Sentence, type VerbSentences } from "@/lib/sentences";
@@ -104,8 +105,11 @@ export function TenseCard({
   sentence,
   highlight,
   report = true,
+  badges = false,
   title,
 }: {
+  /** Shows the tense's level and how often it's used. */
+  badges?: boolean;
   /** Shown in place of the tense's name, for a page that shows one tense across several verbs. */
   title?: string;
   infinitive: string;
@@ -124,7 +128,10 @@ export function TenseCard({
   if (list.length === 0) return null;
   return (
     <section className="flex flex-col rounded-xl border border-t-4 border-stone-200 border-t-accent-500 bg-white p-4 dark:border-stone-800 dark:border-t-accent-600 dark:bg-stone-900">
-      <h3 className="font-semibold">{title ?? meta.name}</h3>
+      <h3 className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-semibold">
+        <span>{title ?? meta.name}</span>
+        {badges && <TenseBadges id={meta.id} />}
+      </h3>
       <p className="text-sm text-stone-500">
         {meta.spanish} · {meta.hint}
       </p>
@@ -246,6 +253,7 @@ export default function ConjugationView({
                   forms={forms}
                   marks={marks[meta.id]}
                   voseo={voseo}
+                  badges
                   sentence={sentences?.[meta.id]}
                 />
               ) : null;

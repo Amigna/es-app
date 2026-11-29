@@ -7,8 +7,9 @@ import { TENSES, type Mood, type TenseId } from "@/lib/conjugation/types";
 import { LevelPicker, LevelPrompt } from "@/components/LevelPicker";
 import { COMMON_COUNT, CORE_TENSES, conjugationCard, limitedDeck, recallCard, makeQuestion, poolVerbs, type Card, type VerbPool } from "@/lib/drill";
 import { atOrBelow } from "@/lib/level-order";
-import { type Level, levelInfo, storedLevel, tenseLevel, useLevel } from "@/lib/level";
-import { TENSE_USE, USE_LABELS, byUse, type TenseUse } from "@/lib/tense-use";
+import { type Level, levelInfo, storedLevel, useLevel } from "@/lib/level";
+import TenseBadges from "@/components/TenseBadges";
+import { TENSE_USE, byUse, type TenseUse } from "@/lib/tense-use";
 import StudyRunner from "@/components/StudyRunner";
 import type { StudyCard } from "@/lib/card-decks";
 import {
@@ -150,13 +151,6 @@ const STUDY_SIDES: { id: StudySide; title: string; hint: string }[] = [
   { id: "toEnglish", title: "Spanish first", hint: "Flip for the meaning" },
   { id: "toSpanish", title: "English first", hint: "Flip for the Spanish" },
 ];
-
-const USE_STYLES: Record<TenseUse, string> = {
-  everyday: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
-  common: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
-  less: "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300",
-  rare: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-};
 
 const lessUsed = (use: TenseUse) => use === "less" || use === "rare";
 
@@ -591,10 +585,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
                             <span className="min-w-0">
                               <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
                                 <span>{t.name}</span>
-                                <span className="rounded border border-stone-300 px-1 text-xs font-medium text-stone-600 dark:border-stone-600 dark:text-stone-300">
-                                  {tenseLevel(id)}
-                                </span>
-                                <span className={`rounded px-1.5 text-xs font-medium ${USE_STYLES[use]}`}>{USE_LABELS[use]}</span>
+                                <TenseBadges id={id} />
                               </span>
                               {/* Only where it changes what to focus on; everyday tenses speak for themselves. */}
                               {note && use !== "everyday" && <span className="mt-0.5 block text-xs text-stone-500">{note}</span>}

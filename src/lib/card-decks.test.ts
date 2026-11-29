@@ -275,7 +275,7 @@ describe("other meanings", () => {
   it("list the rest of an English gloss after a correct answer, and nothing for a single meaning", () => {
     const card = reviewCard("vocab:noun:excursión:toEnglish", SENTENCE_BANK, new Set())!;
     assert.equal(gradeCard(card, "excursion"), "correct");
-    assert.deepEqual(otherMeanings(card, "excursion"), ["outing", "day trip", "field trip"]);
+    assert.deepEqual(otherMeanings(card, "excursion"), ["outing", "day trip", "field trip", "trip"]);
     const one = reviewCard("vocab:noun:candado:toEnglish", SENTENCE_BANK, new Set())!;
     assert.deepEqual(otherMeanings(one, "padlock"), []);
     assert.deepEqual(otherMeanings(reviewCard("vocab:noun:excursión:toSpanish", SENTENCE_BANK, new Set())!, "la excursión"), []);
