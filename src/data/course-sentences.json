@@ -613,5 +613,84 @@
         {"person":4,"es":"Me duelen los pies después de caminar tanto.","en":"My feet hurt after walking so much."}
       ]
     }
+  },
+  "family-and-food": {
+    "tener": {
+      "present": [
+        {"person":0,"es":"Tengo dos hermanos y una hermana.","en":"I have two brothers and a sister."},
+        {"person":1,"es":"¿Tienes primos en Colombia?","en":"Do you have cousins in Colombia?"},
+        {"person":2,"es":"Mi tía tiene tres hijos.","en":"My aunt has three children.","alt":["My aunt has three kids.","My aunt has three sons."]},
+        {"person":2,"es":"Mi hermano menor tiene hambre todo el tiempo.","en":"My younger brother is hungry all the time.","alt":["My little brother is hungry all the time."]},
+        {"person":3,"es":"Hoy tenemos que cocinar para toda la familia.","en":"Today we have to cook for the whole family.","alt":["We have to cook for the whole family today."]},
+        {"person":4,"es":"Mis abuelos tienen una casa grande en el campo.","en":"My grandparents have a big house in the country.","alt":["My grandparents have a big house in the countryside."]}
+      ]
+    },
+    "querer": {
+      "present": [
+        {"person":0,"es":"Quiero un vaso de leche, por favor.","en":"I'd like a glass of milk, please.","alt":["I want a glass of milk, please."]},
+        {"person":1,"es":"¿Quieres más sopa de pollo?","en":"Do you want more chicken soup?","alt":["Would you like more chicken soup?","Do you want some more chicken soup?"]},
+        {"person":4,"es":"Los niños quieren pollo con papas.","en":"The kids want chicken with potatoes.","alt":["The children want chicken with potatoes.","The kids want chicken and potatoes."]}
+      ]
+    },
+    "comer": {
+      "present": [
+        {"person":1,"es":"¿Comes carne o solo verduras?","en":"Do you eat meat or only vegetables?","alt":["Do you eat meat or just vegetables?"]},
+        {"person":3,"es":"Comemos en casa de mi abuela los domingos.","en":"We eat at my grandmother's house on Sundays.","alt":["We eat at my grandma's house on Sundays.","On Sundays we eat at my grandmother's house."]}
+      ]
+    },
+    "tomar": {
+      "present": [
+        {"person":0,"es":"Tomo café con leche en el desayuno.","en":"I have coffee with milk at breakfast.","alt":["I drink coffee with milk at breakfast.","I have coffee with milk for breakfast."]},
+        {"person":4,"es":"Los niños toman jugo de manzana.","en":"The kids drink apple juice.","alt":["The children drink apple juice.","The kids have apple juice."]}
+      ]
+    },
+    "cocinar": {
+      "present": [
+        {"person":2,"es":"Mi papá cocina los domingos.","en":"My dad cooks on Sundays.","alt":["My father cooks on Sundays."]},
+        {"person":3,"es":"Cocinamos juntos en familia.","en":"We cook together as a family."}
+      ]
+    },
+    "desayunar": {
+      "present": [
+        {"person":0,"es":"Desayuno pan con queso.","en":"I have bread with cheese for breakfast.","alt":["I eat bread with cheese for breakfast.","I have bread and cheese for breakfast."]},
+        {"person":2,"es":"Mi papá desayuna huevos y jugo de naranja.","en":"My dad has eggs and orange juice for breakfast.","alt":["My father has eggs and orange juice for breakfast."]},
+        {"person":3,"es":"Los domingos desayunamos con mis abuelos.","en":"On Sundays we have breakfast with my grandparents.","alt":["We have breakfast with my grandparents on Sundays.","On Sundays we eat breakfast with my grandparents."]}
+      ]
+    },
+    "cenar": {
+      "present": [
+        {"person":1,"es":"¿Cenas con tu familia todas las noches?","en":"Do you have dinner with your family every night?","alt":["Do you eat dinner with your family every night?"]},
+        {"person":3,"es":"Cenamos tarde, a las nueve.","en":"We have dinner late, at nine.","alt":["We eat dinner late, at nine."]},
+        {"person":4,"es":"Mis tíos cenan con nosotros los viernes.","en":"My aunt and uncle have dinner with us on Fridays.","alt":["My uncles have dinner with us on Fridays.","My aunt and uncle eat dinner with us on Fridays."]}
+      ]
+    },
+    "almorzar": {
+      "present": [
+        {"person":0,"es":"Almuerzo en casa con mi mamá.","en":"I have lunch at home with my mom.","alt":["I eat lunch at home with my mom."]},
+        {"person":3,"es":"Almorzamos sopa de pollo los lunes.","en":"We have chicken soup for lunch on Mondays.","alt":["On Mondays we have chicken soup for lunch."]},
+        {"person":4,"es":"Mis hermanos almuerzan en la escuela.","en":"My brothers have lunch at school.","alt":["My siblings have lunch at school.","My brothers eat lunch at school."]}
+      ]
+    },
+    "probar": {
+      "present": [
+        {"person":0,"es":"Siempre pruebo la comida de mi abuela.","en":"I always try my grandmother's food.","alt":["I always taste my grandmother's food.","I always try my grandma's food."]},
+        {"person":1,"es":"¿Por qué no pruebas el arroz?","en":"Why don't you try the rice?"},
+        {"person":2,"es":"Mi hija nunca prueba la carne.","en":"My daughter never tries meat."}
+      ]
+    },
+    "preparar": {
+      "present": [
+        {"person":2,"es":"Mi abuela prepara el almuerzo para todos.","en":"My grandmother makes lunch for everyone.","alt":["My grandmother prepares lunch for everyone.","My grandma makes lunch for everyone."]},
+        {"person":3,"es":"Preparamos una ensalada para la cena.","en":"We make a salad for dinner.","alt":["We're making a salad for dinner.","We prepare a salad for dinner."]},
+        {"person":4,"es":"Mis padres preparan arroz con frijoles.","en":"My parents make rice and beans.","alt":["My parents prepare rice and beans.","My parents make rice with beans."]}
+      ]
+    },
+    "cuidar": {
+      "present": [
+        {"person":0,"es":"Cuido a mi hermano menor por las tardes.","en":"I look after my younger brother in the afternoons.","alt":["I take care of my younger brother in the afternoons.","I look after my little brother in the afternoons."]},
+        {"person":2,"es":"Mi abuela cuida a sus nietos los sábados.","en":"My grandmother looks after her grandchildren on Saturdays.","alt":["My grandmother takes care of her grandchildren on Saturdays."]},
+        {"person":4,"es":"Mis padres cuidan a mi abuelo.","en":"My parents take care of my grandfather.","alt":["My parents look after my grandfather.","My parents take care of my grandpa."]}
+      ]
+    }
   }
 }

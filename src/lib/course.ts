@@ -236,7 +236,7 @@ export const levelComplete = (level: Level, progress: CourseProgress) =>
 /** The chapter each review follows. Each level's reviews are numbered in order. B2 has none, since its exam reviews. */
 const REVIEW_AFTER = [
   "ser-and-estar",
-  "gustar",
+  "family-and-food",
   "reflexive-verbs",
   "imperfect",
   "preterite-vs-imperfect-meaning",

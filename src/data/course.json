@@ -116,6 +116,24 @@
     "reading": "la-cocina-de-la-abuela"
   },
   {
+    "id": "family-and-food",
+    "title": "Family and food: tener, hay and meals",
+    "level": "A1",
+    "summary": "Tengo dos hermanos, hay pan, tengo que cocinar: talk about your family and what's for dinner.",
+    "guide": { "slug": "family-and-food" },
+    "tenses": ["present"],
+    "models": ["tener", "almorzar", "cenar"],
+    "verbs": ["tener", "querer", "comer", "beber", "tomar", "cocinar", "necesitar", "comprar", "servir", "traer", "desayunar", "cenar", "almorzar", "probar", "preparar", "cuidar"],
+    "newVerbs": ["desayunar", "cenar", "almorzar", "probar", "preparar", "cuidar"],
+    "drills": ["conjugation", "blanks"],
+    "words": [
+      "noun:familia", "noun:padres", "noun:madre", "noun:padre", "noun:hermano", "noun:hermana", "noun:hijo", "noun:hija", "noun:tío",
+      "noun:tía", "adjective:mayor", "adjective:menor", "noun:comida", "noun:pan", "noun:agua", "noun:leche", "noun:huevo", "noun:carne",
+      "noun:pollo", "noun:arroz", "noun:queso", "noun:sopa", "noun:jugo"
+    ],
+    "reading": "la-comida-del-domingo"
+  },
+  {
     "id": "near-future",
     "title": "The near future: ir a + infinitive",
     "level": "A1",
@@ -288,6 +306,30 @@
       "adverb:normalmente"
     ],
     "reading": "el-pueblo-del-abuelo"
+  },
+  {
+    "id": "past-progressive",
+    "title": "The past progressive: estaba comiendo",
+    "level": "A2",
+    "summary": "Estaba cocinando cuando llamaste: what was going on at a moment in the past.",
+    "lesson": true,
+    "guide": { "slug": "past-progressive" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
+    "id": "hace-and-desde-hace",
+    "title": "How long: hace, desde hace and llevar",
+    "level": "A2",
+    "summary": "Hace dos años, vivo aquí desde hace tres años, llevo una hora esperando: ago, and for how long.",
+    "lesson": true,
+    "guide": { "slug": "hace-and-desde-hace" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
   },
   {
     "id": "preterite-vs-imperfect",
@@ -484,6 +526,30 @@
     "reading": "dentro-de-diez-anos"
   },
   {
+    "id": "polite-requests",
+    "title": "Polite requests and advice: podría, debería, me gustaría",
+    "level": "B1",
+    "summary": "¿Podría…?, me gustaría, deberías, yo que tú: the conditional for being polite and giving advice.",
+    "lesson": true,
+    "guide": { "slug": "polite-requests" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
+    "id": "pero-and-sino",
+    "title": "Pero, sino and sino que",
+    "level": "B1",
+    "summary": "No es caro, pero… and no es caro, sino barato: but, and not this but that.",
+    "lesson": true,
+    "guide": { "slug": "pero-and-sino" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
     "id": "relative-pronouns",
     "title": "Relative pronouns: que, quien and lo que",
     "level": "B1",
@@ -589,6 +655,30 @@
       "noun:vida", "adjective:rico", "adjective:pobre", "adjective:libre", "adjective:capaz"
     ],
     "reading": "si-ganaramos-un-millon"
+  },
+  {
+    "id": "aunque-como-mientras",
+    "title": "Aunque, como and mientras: indicative or subjunctive",
+    "level": "B2",
+    "summary": "Aunque llueve or aunque llueva: words whose meaning changes with the mood after them.",
+    "lesson": true,
+    "guide": { "slug": "aunque-como-mientras" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
+    "id": "passive-and-se",
+    "title": "The passive voice and the uses of se",
+    "level": "B2",
+    "summary": "Fue construida, se venden casas, se me olvidó: saying what's done without saying who did it.",
+    "lesson": true,
+    "guide": { "slug": "passive-and-se" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
   },
   {
     "id": "other-perfect-tenses",

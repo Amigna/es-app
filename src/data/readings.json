@@ -306,6 +306,43 @@
     ]
   },
   {
+    "slug": "la-comida-del-domingo",
+    "title": "La comida del domingo",
+    "en": "Sunday lunch",
+    "level": "A1",
+    "place": "Colombia",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "Los domingos, la familia de Paula almuerza en casa de la abuela. Paula tiene dos hermanos menores y muchos primos. ¡Hay mucha gente y mucha comida!",
+        "en": "On Sundays, Paula's family has lunch at her grandmother's house. Paula has two younger brothers and lots of cousins. There are a lot of people and a lot of food!"
+      },
+      {
+        "es": "La abuela prepara sopa de pollo y arroz. Los tíos traen pan y queso. Paula tiene que cuidar a los primos pequeños, pero no le molesta.",
+        "en": "Grandma makes chicken soup and rice. Paula's aunts and uncles bring bread and cheese. Paula has to look after the little cousins, but she doesn't mind."
+      },
+      {
+        "es": "A las dos, todos tienen hambre. Antes de comer, hay que lavar las manos. Después, todos prueban la sopa. «¿Quieren más?», pregunta la abuela. «¡Sí, por favor!», dice Paula.",
+        "en": "At two, everyone is hungry. Before eating, you have to wash your hands. Then everyone tries the soup. \"Do you want more?\" Grandma asks. \"Yes, please!\" says Paula."
+      }
+    ],
+    "words": [
+      { "es": "almuerza", "en": "has lunch" },
+      { "es": "menores", "en": "younger" },
+      { "es": "prepara", "en": "makes, prepares" },
+      { "es": "traen", "en": "bring" },
+      { "es": "tiene que cuidar", "en": "has to look after" },
+      { "es": "hay que", "en": "you have to (no one in particular)" },
+      { "es": "prueban", "en": "try, taste" }
+    ],
+    "questions": [
+      { "q": "¿Dónde almuerza la familia los domingos?", "en": "Where does the family have lunch on Sundays?", "choices": ["En casa de la abuela", "En un restaurante", "En la escuela"], "answer": "En casa de la abuela", "why": "La familia de Paula almuerza en casa de la abuela." },
+      { "q": "¿Qué traen los tíos?", "en": "What do the aunts and uncles bring?", "choices": ["Pan y queso", "Sopa de pollo", "Arroz"], "answer": "Pan y queso", "why": "Los tíos traen pan y queso. The grandmother makes the soup and the rice." },
+      { "q": "¿Qué tiene que hacer Paula?", "en": "What does Paula have to do?", "choices": ["Cuidar a los primos pequeños", "Preparar la sopa", "Comprar pan"], "answer": "Cuidar a los primos pequeños", "why": "Paula tiene que cuidar a los primos pequeños: she has to look after the little cousins." },
+      { "q": "¿Qué hay que hacer antes de comer?", "en": "What do you have to do before eating?", "choices": ["Lavar las manos", "Llamar a los tíos", "Tomar agua"], "answer": "Lavar las manos", "why": "Antes de comer, hay que lavar las manos." }
+    ]
+  },
+  {
     "slug": "vacaciones-en-la-costa",
     "title": "Vacaciones en la costa",
     "en": "A vacation on the coast",

@@ -123,6 +123,47 @@
     ]
   },
   {
+    "slug": "family-and-food",
+    "level": "A1",
+    "title": "Family and food",
+    "summary": "Tener for the family you have, hay for what there is, tener que and hay que for what has to be done, and the verbs for meals.",
+    "sections": [
+      {
+        "heading": "Talking about your family",
+        "rules": [
+          {"rule": "Tener for family: tengo dos hermanos", "examples": [{"es": "Tengo dos hermanos y una hermana.", "en": "I have two brothers and a sister."}, {"es": "¿Tienes hijos?", "en": "Do you have children?"}, {"es": "No tengo primos.", "en": "I don't have any cousins."}], "note": "After no tengo, leave out un and una: No tengo hermanos, not no tengo unos hermanos."},
+          {"rule": "A masculine plural can mean a mixed group", "examples": [{"es": "Mis padres viven en Cali.", "en": "My parents live in Cali."}, {"es": "Tengo tres hermanos: dos hermanas y un hermano.", "en": "I have three siblings: two sisters and a brother."}, {"es": "Mis tíos tienen una finca.", "en": "My aunt and uncle have a farm."}], "note": "Los padres are a father and a mother, and los hermanos can be brothers, or brothers and sisters. Parientes means relatives, not parents."},
+          {"rule": "Mayor and menor: older and younger", "examples": [{"es": "Mi hermana mayor es doctora.", "en": "My older sister is a doctor."}, {"es": "Luis es mi hermano menor.", "en": "Luis is my younger brother."}], "note": "They go after the noun, and they're the same for men and women: mi hermana mayor, mi hermano mayor."},
+          {"rule": "A before people: visito a mi abuela", "examples": [{"es": "Visito a mis abuelos los domingos.", "en": "I visit my grandparents on Sundays."}, {"es": "Cuido a mi hermano menor.", "en": "I look after my younger brother."}], "note": "When a person is the one being visited, seen or looked after, a goes in front. Not for things: Veo el pan."}
+        ]
+      },
+      {
+        "heading": "There is, there are: hay",
+        "rules": [
+          {"rule": "Hay: there is, there are", "examples": [{"es": "Hay pan en la cocina.", "en": "There's bread in the kitchen."}, {"es": "Hay tres huevos.", "en": "There are three eggs."}, {"es": "¿Hay leche? —No, no hay.", "en": "\"Is there any milk?\" \"No, there isn't.\""}], "note": "Hay never changes, for one thing or many."},
+          {"rule": "Hay to introduce something, estar for where it is", "examples": [{"es": "Hay un mercado cerca de mi casa.", "en": "There's a market near my house."}, {"es": "El mercado está cerca de mi casa.", "en": "The market is near my house."}], "note": "Hay goes with un, una, a number or nothing at all. Something already known, with el or la, takes estar."}
+        ]
+      },
+      {
+        "heading": "Things you have to do",
+        "rules": [
+          {"rule": "Tener que + infinitive: someone has to", "examples": [{"es": "Tengo que cocinar esta noche.", "en": "I have to cook tonight."}, {"es": "Los niños tienen que comer verduras.", "en": "The kids have to eat vegetables."}], "note": "Tener changes for the person, and the next verb stays in the infinitive."},
+          {"rule": "Hay que + infinitive: it has to be done", "examples": [{"es": "Hay que lavar los platos.", "en": "The dishes need washing."}, {"es": "Hay que comprar pan.", "en": "We need to buy bread."}], "note": "Hay que names no one: it's what has to be done, by whoever does it."}
+        ]
+      },
+      {
+        "heading": "Meals",
+        "rules": [
+          {"rule": "Desayunar, almorzar and cenar", "examples": [{"es": "Desayuno a las siete.", "en": "I have breakfast at seven."}, {"es": "¿A qué hora almuerzan?", "en": "What time do you all have lunch?"}, {"es": "Cenamos en familia.", "en": "We have dinner as a family."}], "note": "One verb does the job of have breakfast, have lunch and have dinner. Almorzar changes o to ue: almuerzo, but almorzamos."},
+          {"rule": "Tomar for drinks", "examples": [{"es": "Tomo café con leche.", "en": "I have coffee with milk."}, {"es": "¿Qué tomas?", "en": "What are you having to drink?"}], "note": "Beber works too. Comer is for food."},
+          {"rule": "Querer to ask for food", "examples": [{"es": "Quiero arroz con pollo, por favor.", "en": "I'd like rice with chicken, please."}, {"es": "¿Quieres más sopa?", "en": "Do you want more soup?"}]},
+          {"rule": "Probar: to try or taste", "examples": [{"es": "¿Quieres probar la sopa?", "en": "Do you want to try the soup?"}, {"es": "Siempre pruebo la comida nueva.", "en": "I always try new food."}], "note": "Probar changes o to ue, like almorzar: pruebo, pruebas, prueba, probamos, prueban."},
+          {"rule": "Tener hambre and tener sed", "examples": [{"es": "Tengo hambre.", "en": "I'm hungry."}, {"es": "¿Tienes sed?", "en": "Are you thirsty?"}], "note": "Spanish says you have hunger, not that you are hungry. Hambre is a noun, so it's mucha hambre, not muy hambre."}
+        ]
+      }
+    ]
+  },
+  {
     "slug": "nouns-and-adjectives",
     "level": "A1",
     "title": "Nouns, articles and adjectives",
@@ -1262,6 +1303,216 @@
           {"rule": "El + adjective is the one; lo + adjective is the idea", "examples": [{"es": "¿Qué carro quieres? El nuevo.", "en": "Which car do you want? The new one."}, {"es": "Lo nuevo siempre me da miedo.", "en": "New things always scare me."}, {"es": "De las dos camisas, prefiero la azul.", "en": "Of the two shirts, I prefer the blue one."}], "note": "El and la leave out a noun you can name: el nuevo is el carro nuevo. Lo has no noun behind it."},
           {"rule": "Lo de: the business about, the thing with", "examples": [{"es": "¿Sabes lo de Ana?", "en": "Do you know what's going on with Ana?"}, {"es": "Lo de mañana es a las tres.", "en": "Tomorrow's thing is at three."}]},
           {"rule": "Set phrases with lo", "examples": [{"es": "A lo mejor llueve mañana.", "en": "Maybe it'll rain tomorrow."}, {"es": "Necesito el informe lo antes posible.", "en": "I need the report as soon as possible."}, {"es": "Por lo menos tenemos tiempo.", "en": "At least we have time."}, {"es": "Por lo general como en casa.", "en": "I usually eat at home."}], "note": "Lo que, the thing that, is in the relative pronouns chapter: lo que quiero es descansar."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "past-progressive",
+    "level": "A2",
+    "title": "The past progressive: estaba comiendo",
+    "summary": "Estaba plus the gerund says what was going on at a moment in the past, often when something else happened.",
+    "sections": [
+      {
+        "heading": "How it's built",
+        "rules": [
+          {"rule": "Estaba plus the gerund", "examples": [{"es": "Estaba comiendo.", "en": "I was eating."}, {"es": "Estábamos viendo una película.", "en": "We were watching a movie."}, {"es": "¿Qué estabas haciendo?", "en": "What were you doing?"}], "note": "Estar in the imperfect: estaba, estabas, estaba, estábamos, estaban. The gerund is the same as in the present progressive: hablando, comiendo, leyendo, durmiendo."},
+          {"rule": "Pronouns go before estaba or on the end of the gerund", "examples": [{"es": "Me estaba duchando.", "en": "I was taking a shower."}, {"es": "Estaba duchándome.", "en": "I was taking a shower."}, {"es": "Lo estábamos buscando.", "en": "We were looking for it."}], "note": "On the end, the gerund needs an accent: duchándome, buscándolo."}
+        ]
+      },
+      {
+        "heading": "When to use it",
+        "rules": [
+          {"rule": "In progress at a moment in the past", "examples": [{"es": "A las ocho estaba cenando.", "en": "At eight I was having dinner."}, {"es": "¿Qué estabas haciendo anoche a las diez?", "en": "What were you doing last night at ten?"}]},
+          {"rule": "Interrupted: estaba plus the gerund, then the preterite", "examples": [{"es": "Estaba durmiendo cuando sonó el teléfono.", "en": "I was sleeping when the phone rang."}, {"es": "Cuando llegaste, estábamos cocinando.", "en": "When you arrived, we were cooking."}], "note": "The action in progress takes estaba. The one that cuts in takes the preterite."},
+          {"rule": "Two things at once, with mientras", "examples": [{"es": "Mientras yo estaba cocinando, ellos estaban jugando.", "en": "While I was cooking, they were playing."}, {"es": "Mientras estábamos hablando, empezó a llover.", "en": "While we were talking, it started to rain."}]}
+        ]
+      },
+      {
+        "heading": "Past progressive or imperfect?",
+        "rules": [
+          {"rule": "The plain imperfect works too", "examples": [{"es": "Cuando llegaste, cocinábamos.", "en": "When you arrived, we were cooking."}, {"es": "Leía cuando se fue la luz.", "en": "I was reading when the power went out."}], "note": "Estaba plus the gerund stresses that it was in progress at that very moment. Both are right."},
+          {"rule": "Habits take only the plain imperfect", "examples": [{"es": "De niño jugaba al fútbol.", "en": "As a kid I used to play soccer."}, {"es": "Todos los veranos íbamos a la playa.", "en": "Every summer we went to the beach."}], "note": "Not estaba jugando: a habit isn't something in progress at one moment."},
+          {"rule": "States take only the plain imperfect", "examples": [{"es": "Estaba cansado.", "en": "I was tired."}, {"es": "Tenía hambre.", "en": "I was hungry."}, {"es": "Quería salir.", "en": "I wanted to go out."}], "note": "Ser, estar, tener, querer, saber and conocer describe states, so they rarely take the progressive."},
+          {"rule": "Estuve plus the gerund: a stretch that ended", "examples": [{"es": "Estuve estudiando toda la tarde.", "en": "I spent all afternoon studying."}, {"es": "Estuvimos esperando dos horas.", "en": "We were waiting for two hours."}], "note": "The preterite of estar sums up an activity with a clear end. Estaba sets the scene."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "hace-and-desde-hace",
+    "level": "A2",
+    "title": "How long: hace, desde hace and llevar",
+    "summary": "Hace dos años for ago, hace dos años que and desde hace for something still going on, and llevar for how long you've been at it.",
+    "sections": [
+      {
+        "heading": "Ago: hace plus a length of time",
+        "rules": [
+          {"rule": "Hace + time with the preterite: ago", "examples": [{"es": "Llegué hace dos años.", "en": "I arrived two years ago."}, {"es": "Hace una semana que llamé a mi mamá.", "en": "I called my mom a week ago."}], "note": "Hace doesn't change: hace un año, hace tres años. With que, it goes first: hace dos años que llegué."},
+          {"rule": "¿Cuánto tiempo hace que…? with the preterite: how long ago", "examples": [{"es": "¿Cuánto tiempo hace que llegaste?", "en": "How long ago did you arrive?"}, {"es": "¿Cuándo empezaste? —Hace un mes.", "en": "\"When did you start?\" \"A month ago.\""}]}
+        ]
+      },
+      {
+        "heading": "For, and still going on",
+        "rules": [
+          {"rule": "Hace + time + que with the present: for, and still true", "examples": [{"es": "Hace tres años que vivo aquí.", "en": "I've lived here for three years."}, {"es": "Hace mucho que no te veo.", "en": "I haven't seen you in a long time."}], "note": "English says I've lived. Spanish uses the present, because it's still going on."},
+          {"rule": "The present + desde hace + time", "examples": [{"es": "Vivo aquí desde hace tres años.", "en": "I've lived here for three years."}, {"es": "Estudio español desde hace seis meses.", "en": "I've been studying Spanish for six months."}], "note": "The same idea as hace… que, with the verb first."},
+          {"rule": "Desde + a starting point: since", "examples": [{"es": "Trabajo aquí desde 2020.", "en": "I've worked here since 2020."}, {"es": "Estoy en casa desde las cinco.", "en": "I've been home since five."}], "note": "Desde hace takes a length of time (tres años). Desde alone takes a starting point (2020, las cinco, el lunes)."},
+          {"rule": "Asking how long: ¿cuánto tiempo hace que…? and ¿desde cuándo…?", "examples": [{"es": "¿Cuánto tiempo hace que estudias español?", "en": "How long have you been studying Spanish?"}, {"es": "¿Desde cuándo vives aquí?", "en": "Since when have you lived here?"}], "note": "With the present, it asks about something still going on. With the preterite, it asks how long ago."},
+          {"rule": "A finished stretch takes the preterite, with no hace", "examples": [{"es": "Viví en Lima dos años.", "en": "I lived in Lima for two years."}, {"es": "Trabajé allí durante un mes.", "en": "I worked there for a month."}], "note": "It's over, so the preterite with the length of time, or durante. Hace… que is for things still true."}
+        ]
+      },
+      {
+        "heading": "Llevar: how long you've been at it",
+        "rules": [
+          {"rule": "Llevar + time + gerund: have been doing", "examples": [{"es": "Llevo dos horas esperando.", "en": "I've been waiting for two hours."}, {"es": "Llevamos un año viviendo aquí.", "en": "We've been living here for a year."}], "note": "Very common in speech. Llevar changes for the person, and the gerund stays the same."},
+          {"rule": "Llevar + time + a place or a description", "examples": [{"es": "Llevo un mes en Lima.", "en": "I've been in Lima for a month."}, {"es": "Llevan diez años casados.", "en": "They've been married for ten years."}]},
+          {"rule": "Llevar + time + sin + infinitive: haven't done it for", "examples": [{"es": "Llevo una semana sin dormir bien.", "en": "I haven't slept well for a week."}]}
+        ]
+      },
+      {
+        "heading": "In the past: hacía",
+        "rules": [
+          {"rule": "Hacía + time + que with the imperfect: had been", "examples": [{"es": "Hacía dos años que vivía en Quito cuando conocí a Ana.", "en": "I had been living in Quito for two years when I met Ana."}, {"es": "Hacía mucho que no comía tan bien.", "en": "I hadn't eaten so well in a long time."}], "note": "One step back in time: hace becomes hacía, and the present becomes the imperfect."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "polite-requests",
+    "level": "B1",
+    "title": "Polite requests and advice: podría, debería, me gustaría",
+    "summary": "The conditional softens what you say: could you, I'd like, you should, if I were you.",
+    "sections": [
+      {
+        "heading": "Asking politely",
+        "rules": [
+          {"rule": "¿Podría…? and ¿podrías…?: could you", "examples": [{"es": "¿Podría traernos la cuenta?", "en": "Could you bring us the check?"}, {"es": "¿Podrías ayudarme con esto?", "en": "Could you help me with this?"}], "note": "Softer than ¿puede…? or ¿puedes…?. Podría is for usted, podrías for tú."},
+          {"rule": "Me gustaría: I'd like", "examples": [{"es": "Me gustaría reservar una mesa para dos.", "en": "I'd like to book a table for two."}, {"es": "¿Te gustaría venir con nosotros?", "en": "Would you like to come with us?"}], "note": "It works like gustar: me gustaría un café, me gustarían dos cafés."},
+          {"rule": "Quisiera: I'd like, very polite", "examples": [{"es": "Quisiera hablar con la gerente.", "en": "I'd like to speak to the manager."}, {"es": "Quisiera un café, por favor.", "en": "I'd like a coffee, please."}], "note": "Quisiera is the imperfect subjunctive of querer, used on its own as a polite want. You'll meet the tense at B2."},
+          {"rule": "¿Le importaría…? and ¿te importaría…?: would you mind", "examples": [{"es": "¿Le importaría cerrar la ventana?", "en": "Would you mind closing the window?"}, {"es": "¿Te importaría esperar un momento?", "en": "Would you mind waiting a moment?"}]},
+          {"rule": "Quería for a polite request now", "examples": [{"es": "Quería pedirte un favor.", "en": "I wanted to ask you a favor."}, {"es": "Buenos días, quería un kilo de tomates.", "en": "Good morning, I'd like a kilo of tomatoes."}], "note": "The imperfect sounds less direct than quiero, and it's common in shops."}
+        ]
+      },
+      {
+        "heading": "Giving advice",
+        "rules": [
+          {"rule": "Debería + infinitive: should", "examples": [{"es": "Deberías descansar más.", "en": "You should rest more."}, {"es": "Deberíamos salir temprano.", "en": "We should leave early."}], "note": "Debes is stronger: you must."},
+          {"rule": "Tengo que, debo and debería: have to, must, should", "examples": [{"es": "Tengo que trabajar mañana.", "en": "I have to work tomorrow."}, {"es": "Debo llamar a mi madre.", "en": "I must call my mother."}, {"es": "Debería llamar a mi madre.", "en": "I should call my mother."}], "note": "Tener que is an outside need, deber a duty, and debería advice or a softer duty."},
+          {"rule": "Yo que tú, or yo en tu lugar, + the conditional: if I were you", "examples": [{"es": "Yo que tú, iría al médico.", "en": "If I were you, I'd go to the doctor."}, {"es": "Yo en tu lugar, no diría nada.", "en": "In your place, I wouldn't say anything."}]}
+        ]
+      },
+      {
+        "heading": "Suggesting and softening",
+        "rules": [
+          {"rule": "Podríamos + infinitive: we could", "examples": [{"es": "Podríamos ir al cine.", "en": "We could go to the movies."}, {"es": "Podrías preguntarle a tu jefe.", "en": "You could ask your boss."}]},
+          {"rule": "Sería mejor and sería bueno + infinitive", "examples": [{"es": "Sería mejor llamar antes.", "en": "It would be better to call first."}, {"es": "Sería bueno descansar un poco.", "en": "It would be good to rest a little."}]},
+          {"rule": "Por favor and gracias aren't always enough: a question softens more", "examples": [{"es": "¿Me pasas la sal?", "en": "Can you pass me the salt?"}, {"es": "¿Me podría decir la hora?", "en": "Could you tell me the time?"}], "note": "A question in the present (¿me pasas…?) is friendly with tú. With strangers, the conditional (¿me podría…?) is safer than a command."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pero-and-sino",
+    "level": "B1",
+    "title": "Pero, sino and sino que",
+    "summary": "Pero adds a contrast, sino replaces what came before it, and sino que does the same before a verb.",
+    "sections": [
+      {
+        "heading": "Pero: but",
+        "rules": [
+          {"rule": "Pero adds something, often a contrast", "examples": [{"es": "Es caro, pero es muy bueno.", "en": "It's expensive, but it's very good."}, {"es": "No tengo dinero, pero tengo tiempo.", "en": "I don't have money, but I have time."}], "note": "Pero works after a negative too, when the second part doesn't replace the first."},
+          {"rule": "Pero sí: but I do, but there is", "examples": [{"es": "No tengo carro, pero sí tengo bicicleta.", "en": "I don't have a car, but I do have a bike."}, {"es": "No habla inglés, pero sí lo entiende.", "en": "He doesn't speak English, but he does understand it."}]}
+        ]
+      },
+      {
+        "heading": "Sino: not this, but that",
+        "rules": [
+          {"rule": "No… sino: the second part replaces the first", "examples": [{"es": "No es mi hermano, sino mi primo.", "en": "He's not my brother but my cousin."}, {"es": "No quiero té, sino café.", "en": "I don't want tea, I want coffee."}, {"es": "No vamos el lunes, sino el martes.", "en": "We're not going on Monday but on Tuesday."}], "note": "Sino only comes after a negative, and only when the second part corrects the first."},
+          {"rule": "Sino que before a conjugated verb", "examples": [{"es": "No lo compré, sino que me lo regalaron.", "en": "I didn't buy it; it was a gift."}, {"es": "No caminamos, sino que corrimos.", "en": "We didn't walk; we ran."}], "note": "Two conjugated verbs, so sino que. Before an infinitive, sino alone: no quiero salir, sino descansar."},
+          {"rule": "No solo… sino también: not only… but also", "examples": [{"es": "No solo habla inglés, sino también francés.", "en": "She speaks not only English but also French."}, {"es": "No solo cocina, sino que también limpia.", "en": "He not only cooks, he also cleans."}]}
+        ]
+      },
+      {
+        "heading": "Choosing between them",
+        "rules": [
+          {"rule": "A quick test: can you add instead?", "examples": [{"es": "No es rojo, sino azul.", "en": "It's not red; it's blue instead."}, {"es": "No es rojo, pero me gusta.", "en": "It's not red, but I like it."}], "note": "If the second part takes the first one's place, it's sino. If both stay true, it's pero."},
+          {"rule": "Si no is two words: if not", "examples": [{"es": "Si no llueve, vamos a la playa.", "en": "If it doesn't rain, we'll go to the beach."}, {"es": "Llámame; si no, te llamo yo.", "en": "Call me; if not, I'll call you."}], "note": "Sino sounds the same, but si no means if not, or otherwise."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "aunque-como-mientras",
+    "level": "B2",
+    "title": "Aunque, como and mientras: indicative or subjunctive",
+    "summary": "With these words, the mood changes the meaning: aunque llueve is although it's raining, aunque llueva is even if it rains.",
+    "sections": [
+      {
+        "heading": "Aunque",
+        "rules": [
+          {"rule": "Aunque + indicative: although, as a fact", "examples": [{"es": "Aunque llueve, vamos a salir.", "en": "Although it's raining, we're going out."}, {"es": "Aunque estaba cansada, terminó el trabajo.", "en": "Although she was tired, she finished the work."}], "note": "You know it's true, and you're telling the listener."},
+          {"rule": "Aunque + present subjunctive: even if, or even though it doesn't matter", "examples": [{"es": "Aunque llueva, vamos a salir.", "en": "Even if it rains, we're going out."}, {"es": "Aunque sea caro, lo voy a comprar.", "en": "Even if it's expensive, I'm going to buy it."}], "note": "The subjunctive says it doesn't change anything, whether it's true or not."},
+          {"rule": "Aunque + imperfect subjunctive: even if, unlikely or untrue", "examples": [{"es": "Aunque tuviera dinero, no lo compraría.", "en": "Even if I had the money, I wouldn't buy it."}, {"es": "Aunque me lo pidieras, no podría.", "en": "Even if you asked me, I couldn't."}], "note": "Like a si clause: the conditional follows."}
+        ]
+      },
+      {
+        "heading": "Como",
+        "rules": [
+          {"rule": "Como + indicative at the start: since, because", "examples": [{"es": "Como no tenía dinero, me quedé en casa.", "en": "Since I didn't have any money, I stayed home."}, {"es": "Como hace calor, vamos a la playa.", "en": "Since it's hot, let's go to the beach."}], "note": "Como for because goes at the start of the sentence. In the middle, use porque."},
+          {"rule": "Como + subjunctive: however, whatever way", "examples": [{"es": "Hazlo como quieras.", "en": "Do it however you want."}, {"es": "Como digas.", "en": "Whatever you say."}], "note": "With the indicative it's the way you already do it: lo hago como me enseñaste."},
+          {"rule": "Como + subjunctive as a warning: if", "examples": [{"es": "Como llegues tarde otra vez, me voy sin ti.", "en": "If you're late again, I'm leaving without you."}, {"es": "Como no estudies, vas a reprobar.", "en": "If you don't study, you're going to fail."}], "note": "Spoken, and usually a threat or a warning."}
+        ]
+      },
+      {
+        "heading": "Mientras",
+        "rules": [
+          {"rule": "Mientras + indicative: while", "examples": [{"es": "Mientras cocino, escucho música.", "en": "While I cook, I listen to music."}, {"es": "Mientras dormías, llamó tu mamá.", "en": "While you were sleeping, your mom called."}]},
+          {"rule": "Mientras + subjunctive: as long as", "examples": [{"es": "Mientras no llueva, jugamos afuera.", "en": "As long as it doesn't rain, we'll play outside."}, {"es": "Puedes quedarte mientras quieras.", "en": "You can stay as long as you want."}], "note": "A condition about now or later, so the subjunctive."}
+        ]
+      },
+      {
+        "heading": "Others that work the same way",
+        "rules": [
+          {"rule": "Por más que and por mucho que: however much", "examples": [{"es": "Por más que estudio, no lo entiendo.", "en": "However much I study, I don't get it."}, {"es": "Por mucho que insistas, no voy a ir.", "en": "No matter how much you insist, I'm not going."}], "note": "Indicative for what does happen, subjunctive for what might."},
+          {"rule": "Siempre que: whenever, or as long as", "examples": [{"es": "Siempre que viene, trae flores.", "en": "Whenever she comes, she brings flowers."}, {"es": "Te ayudo siempre que me lo pidas.", "en": "I'll help you as long as you ask me."}], "note": "Indicative for a habit, subjunctive for a condition."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "passive-and-se",
+    "level": "B2",
+    "title": "The passive voice and the uses of se",
+    "summary": "Ser plus a participle for the passive, se for things done with no one named, and se me for things that happen to you.",
+    "sections": [
+      {
+        "heading": "Ser + participle: the passive",
+        "rules": [
+          {"rule": "Ser + participle, agreeing with the subject", "examples": [{"es": "La casa fue construida en 1920.", "en": "The house was built in 1920."}, {"es": "Los libros fueron escritos por la misma autora.", "en": "The books were written by the same author."}], "note": "Mostly in writing and the news. Por says who did it. The participle agrees like an adjective: construida, escritos."},
+          {"rule": "Estar + participle: the state that results", "examples": [{"es": "La puerta está cerrada.", "en": "The door is closed."}, {"es": "La tienda ya está abierta.", "en": "The store is already open."}], "note": "Ser is the action (la puerta fue cerrada a las diez), estar the state after it (la puerta está cerrada)."}
+        ]
+      },
+      {
+        "heading": "Passive se",
+        "rules": [
+          {"rule": "Se + a verb that agrees with the thing", "examples": [{"es": "Se venden casas.", "en": "Houses for sale."}, {"es": "Se habla español.", "en": "Spanish is spoken."}, {"es": "Aquí se hacen llaves.", "en": "Keys are made here."}], "note": "In everyday Spanish this is far more common than ser + participle. One thing, singular; more than one, plural: se vende una casa, se venden casas."},
+          {"rule": "Se doesn't take por", "examples": [{"es": "El puente se construyó en 2010.", "en": "The bridge was built in 2010."}, {"es": "El puente fue construido por una empresa china.", "en": "The bridge was built by a Chinese company."}], "note": "To say who did it, use ser + participle with por, or just say it: una empresa china construyó el puente."}
+        ]
+      },
+      {
+        "heading": "Impersonal se",
+        "rules": [
+          {"rule": "Se + the third person singular: people, you, one", "examples": [{"es": "Aquí se come muy bien.", "en": "You eat very well here."}, {"es": "¿Cómo se dice 'fork' en español?", "en": "How do you say 'fork' in Spanish?"}, {"es": "Se vive bien en esta ciudad.", "en": "Life is good in this city."}], "note": "No one in particular does it: it's what people do."},
+          {"rule": "With people, a and a singular verb", "examples": [{"es": "Se busca a los responsables.", "en": "Those responsible are being sought."}, {"es": "Se ayuda a los niños con la tarea.", "en": "Kids get help with their homework."}], "note": "When the people have a in front, the verb stays singular."},
+          {"rule": "Uno, or the ellos form, for the same idea", "examples": [{"es": "Uno nunca sabe.", "en": "You never know."}, {"es": "Dicen que va a llover.", "en": "They say it's going to rain."}]}
+        ]
+      },
+      {
+        "heading": "Accidental se",
+        "rules": [
+          {"rule": "Se + me, te, le… + a verb that agrees with the thing", "examples": [{"es": "Se me olvidaron las llaves.", "en": "I forgot my keys."}, {"es": "Se le cayó el vaso.", "en": "He dropped the glass."}, {"es": "Se nos acabó la leche.", "en": "We ran out of milk."}], "note": "The thing is the subject, so the verb agrees with it: se me olvidó la llave, se me olvidaron las llaves."},
+          {"rule": "A + a person says who it happened to", "examples": [{"es": "A Juan se le rompió el teléfono.", "en": "Juan's phone broke."}, {"es": "A los niños se les perdió el perro.", "en": "The kids lost their dog."}], "note": "It takes the blame off the person: it happened to them."}
         ]
       }
     ]
