@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import DrillRunner from "@/components/DrillRunner";
 import { TENSES, type Mood, type TenseId } from "@/lib/conjugation/types";
 import { LevelPicker, LevelPrompt } from "@/components/LevelPicker";
@@ -282,11 +282,13 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
 
   const [settings, update] = useDrillSettings();
   const { mode, pool, tenses, kinds, wordTypes, topics, guides, flashSide, flashTypes, writingSides, studySide, numberKinds, numberMax, verbCue, length } = settings;
-  const [session, setSession] = useState<{ first: Card; next: () => Card | null; otherWay: (card: Card) => Card | null } | null>(null);
+  const [session, setSession] = useState<{ first: Card; next: () => Card | null; otherWay: (card: Card) => Card | null; planned?: number } | null>(null);
   const [study, setStudy] = useState<StudyCard[] | null>(null);
   const hasVoice = useSyncExternalStore(subscribeToVoices, canSpeak, noVoiceOnServer);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // How many questions Today's review built, for the progress bar.
+  const reviewSize = useRef(0);
   const [today, setToday] = useState<Today>({ status: "loading" });
   const level = useLevel();
   const commonVerbs = level ? levelInfo(level).commonVerbs : COMMON_COUNT;
@@ -347,6 +349,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
       const items = [...shuffled(plan.reviews), ...plan.fresh];
       const [{ reviewDeck }, bank] = await Promise.all([import("@/lib/card-decks"), loadSentences(itemVerbs(items))]);
       // Well-learned verb tenses are asked from the verb's meaning.
+      reviewSize.current = items.length;
       return reviewDeck(items, bank, rareSet, Math.random, new Set(plan.recall));
     }
     const verbs = poolVerbs(VERBS, pool, commonVerbs);
@@ -392,7 +395,12 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
       const first = next();
       // Missed words come back the other way round with it.
       const { otherWay } = await import("@/lib/card-decks");
-      if (first) setSession({ first, next, otherWay });
+      const planned = target
+        ? Math.min(PRACTICE_SIZE, "items" in target ? target.items.length : PRACTICE_SIZE)
+        : mode === "review"
+          ? reviewSize.current
+          : (sessionSize(mode, length) ?? undefined);
+      if (first) setSession({ first, next, otherWay, planned });
       else setError("No questions match that choice. Try selecting more options.");
     } catch {
       setError("Couldn't load the drill. Check your connection and try again.");
@@ -418,6 +426,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
         next={session.next}
         onStop={() => setSession(null)}
         otherWay={session.otherWay}
+        planned={session.planned}
         // Clearing the session first unmounts this runner, so the practice session starts with fresh counts.
         onPractice={(target) => {
           setSession(null);

@@ -255,6 +255,30 @@ function BadgeToast({ badge }: { badge: Badge }) {
   );
 }
 
+/** How far through the session's questions the learner is. Without a plan (an endless drill) it's only a count. */
+function SessionProgress({ done, planned }: { done: number; planned?: number }) {
+  if (!planned) return done > 0 ? <p className="-mt-3 text-sm text-stone-500">{done} answered</p> : null;
+  const shown = Math.min(done, planned);
+  return (
+    <div className="-mt-3">
+      <div
+        role="progressbar"
+        aria-label="Session progress"
+        aria-valuemin={0}
+        aria-valuemax={planned}
+        aria-valuenow={shown}
+        aria-valuetext={`${shown} of ${planned} questions`}
+        className="h-2 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800"
+      >
+        <div className="h-full rounded-full bg-accent-600 transition-[width] duration-300" style={{ width: `${(shown / planned) * 100}%` }} />
+      </div>
+      <p className="mt-1 text-sm text-stone-500">
+        {shown} of {planned}
+      </p>
+    </div>
+  );
+}
+
 export default function DrillRunner({
   first,
   next,
@@ -266,6 +290,7 @@ export default function DrillRunner({
   stopLabel = "Change settings",
   saves = !!first.track,
   otherWay,
+  planned,
 }: {
   first: Card;
   next: () => Card | null;
@@ -289,6 +314,8 @@ export default function DrillRunner({
    * drills that ask words, so the word lists stay out of pages that don't.
    */
   otherWay?: (card: Card) => Card | null;
+  /** How many questions the session plans to ask, for a progress bar. Without it, only a count of answers shows. */
+  planned?: number;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -301,6 +328,8 @@ export default function DrillRunner({
   const [right, setRight] = useState(0);
   const [slips, setSlips] = useState(0);
   const [total, setTotal] = useState(0);
+  // Questions answered for the first time. Retries of a miss don't move the bar, so it can't pass full and then slip back.
+  const [done, setDone] = useState(0);
   // Drills that save progress carry on today's streak from the last one, on any device.
   const [streak, setStreak] = useState(() => (saves ? drillStreak() : 0));
   const [bestStreak, setBestStreak] = useState(0);
@@ -429,6 +458,7 @@ export default function DrillRunner({
     const missed = ok || !retry ? retries : [...retries, ...comebacks(card, answeredNow, isRetry, otherWay)];
     setResult(g);
     setTotal(answeredNow);
+    if (!isRetry) setDone(done + 1);
     // Only the first try counts, so a retry can't inflate progress.
     if (card.track && !isRetry) {
       recordAnswer(card.track, g, given === undefined ? undefined : mistake(given));
@@ -594,6 +624,7 @@ export default function DrillRunner({
           {stopLabel}
         </button>
       </div>
+      <SessionProgress done={done} planned={planned} />
 
       <section className="rounded-xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
         {card.badge ? (
