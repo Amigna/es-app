@@ -1516,5 +1516,127 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "question-words",
+    "level": "A1",
+    "title": "Question words: qué, cuál, dónde and the rest",
+    "summary": "Every question word has an accent, qué and cuál split English what between them, and prepositions go first.",
+    "sections": [
+      {
+        "heading": "The question words",
+        "rules": [
+          {"rule": "Qué, quién, dónde, cuándo, cómo, cuánto, por qué", "examples": [{"es": "¿Qué haces?", "en": "What are you doing?"}, {"es": "¿Quién es ella?", "en": "Who is she?"}, {"es": "¿Dónde vives?", "en": "Where do you live?"}, {"es": "¿Cuándo es tu cumpleaños?", "en": "When is your birthday?"}, {"es": "¿Cómo estás?", "en": "How are you?"}], "note": "Every question word has an accent, and the question opens with ¿."},
+          {"rule": "Quién and cuál have plurals: quiénes, cuáles", "examples": [{"es": "¿Quiénes son ellos?", "en": "Who are they?"}, {"es": "¿Cuáles son tus libros?", "en": "Which ones are your books?"}]},
+          {"rule": "Cuánto agrees with the noun", "examples": [{"es": "¿Cuánto cuesta?", "en": "How much is it?"}, {"es": "¿Cuánta agua quieres?", "en": "How much water do you want?"}, {"es": "¿Cuántos hermanos tienes?", "en": "How many siblings do you have?"}, {"es": "¿Cuántas horas trabajas?", "en": "How many hours do you work?"}], "note": "Cuánto and cuánta for how much, cuántos and cuántas for how many."},
+          {"rule": "Cómo for how, and for what something is like", "examples": [{"es": "¿Cómo es tu casa?", "en": "What's your house like?"}, {"es": "¿Cómo se llama tu hermana?", "en": "What's your sister's name?"}, {"es": "¿Cómo? No entiendo.", "en": "Sorry? I don't understand."}], "note": "¿Cómo? on its own asks someone to repeat. ¿Qué? does too, but sounds less polite."}
+        ]
+      },
+      {
+        "heading": "Qué or cuál?",
+        "rules": [
+          {"rule": "¿Qué es…? asks what something is", "examples": [{"es": "¿Qué es un aguacate?", "en": "What's an avocado?"}, {"es": "¿Qué es esto?", "en": "What's this?"}]},
+          {"rule": "¿Cuál es…? asks for one answer out of many", "examples": [{"es": "¿Cuál es tu número de teléfono?", "en": "What's your phone number?"}, {"es": "¿Cuál es la capital de Perú?", "en": "What's the capital of Peru?"}, {"es": "¿Cuál es tu color favorito?", "en": "What's your favorite color?"}], "note": "English says what. Spanish says cuál, because you're picking one number or one city out of all of them."},
+          {"rule": "Before a noun, qué", "examples": [{"es": "¿Qué color te gusta?", "en": "What color do you like?"}, {"es": "¿Qué libro lees?", "en": "What book are you reading?"}, {"es": "¿Qué hora es?", "en": "What time is it?"}], "note": "Qué with a noun is right everywhere. ¿Cuál color? is heard in parts of Latin America, but not in careful Spanish."},
+          {"rule": "Cuál on its own: which one", "examples": [{"es": "¿Cuál prefieres, el rojo o el azul?", "en": "Which one do you prefer, the red one or the blue one?"}, {"es": "¿Cuál de los dos quieres?", "en": "Which of the two do you want?"}]}
+        ]
+      },
+      {
+        "heading": "Prepositions go first",
+        "rules": [
+          {"rule": "De dónde, con quién, de quién, para qué", "examples": [{"es": "¿De dónde eres?", "en": "Where are you from?"}, {"es": "¿Con quién vives?", "en": "Who do you live with?"}, {"es": "¿De quién es este libro?", "en": "Whose book is this?"}, {"es": "¿Para qué es esto?", "en": "What's this for?"}], "note": "English leaves the preposition at the end (who do you live with?). Spanish puts it first."},
+          {"rule": "Dónde for where, adónde for where to", "examples": [{"es": "¿Dónde estás?", "en": "Where are you?"}, {"es": "¿Adónde vas?", "en": "Where are you going?"}], "note": "Adónde is a plus dónde, for going somewhere. ¿Dónde vas? is common in speech, but adónde is the careful form."}
+        ]
+      },
+      {
+        "heading": "Por qué and porque, and accents",
+        "rules": [
+          {"rule": "¿Por qué? asks why, and porque answers", "examples": [{"es": "¿Por qué estudias español? —Porque me gusta.", "en": "\"Why are you studying Spanish?\" \"Because I like it.\""}], "note": "Por qué is two words with an accent. Porque is one word without."},
+          {"rule": "The accent stays inside a sentence", "examples": [{"es": "No sé dónde vive.", "en": "I don't know where he lives."}, {"es": "No sé qué hora es.", "en": "I don't know what time it is."}, {"es": "La casa donde vivo es pequeña.", "en": "The house where I live is small."}], "note": "A question tucked into a sentence keeps its accent. Without one, que and donde just join two parts: la casa donde vivo."}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "negatives",
+    "level": "A1",
+    "title": "Negatives: no, nada, nadie, nunca",
+    "summary": "No goes before the verb, Spanish happily uses two negatives at once, and every something has a nothing to match.",
+    "sections": [
+      {
+        "heading": "No before the verb",
+        "rules": [
+          {"rule": "No goes right before the verb", "examples": [{"es": "No hablo francés.", "en": "I don't speak French."}, {"es": "Ana no vive aquí.", "en": "Ana doesn't live here."}, {"es": "No te entiendo.", "en": "I don't understand you."}], "note": "There's no word for don't or doesn't: just no. A pronoun like te stays between no and the verb."},
+          {"rule": "No, no: answering and then saying no", "examples": [{"es": "¿Tienes hambre? —No, no tengo hambre.", "en": "\"Are you hungry?\" \"No, I'm not hungry.\""}], "note": "The first no answers the question, and the second makes the verb negative."}
+        ]
+      },
+      {
+        "heading": "Two negatives are normal",
+        "rules": [
+          {"rule": "No + verb + nada, nadie or nunca", "examples": [{"es": "No veo nada.", "en": "I don't see anything."}, {"es": "No hay nadie en casa.", "en": "There's nobody home."}, {"es": "No como carne nunca.", "en": "I never eat meat."}], "note": "In Spanish the two negatives don't cancel out: no veo nada means I don't see anything."},
+          {"rule": "A negative word first, and no no", "examples": [{"es": "Nadie sabe.", "en": "Nobody knows."}, {"es": "Nunca como carne.", "en": "I never eat meat."}, {"es": "Nada es imposible.", "en": "Nothing is impossible."}], "note": "Before the verb, the negative word does the job alone: nunca como, not nunca no como."},
+          {"rule": "Nadie takes a when it's the one seen or known", "examples": [{"es": "No conozco a nadie aquí.", "en": "I don't know anyone here."}, {"es": "No veo a nadie.", "en": "I don't see anyone."}], "note": "Like any person after verbs like ver, conocer and visitar."}
+        ]
+      },
+      {
+        "heading": "Something and nothing",
+        "rules": [
+          {"rule": "Algo and nada, alguien and nadie, siempre and nunca", "examples": [{"es": "¿Quieres algo? —No, no quiero nada.", "en": "\"Do you want something?\" \"No, I don't want anything.\""}, {"es": "¿Hay alguien en casa? —No, no hay nadie.", "en": "\"Is anyone home?\" \"No, there's nobody.\""}, {"es": "¿Siempre desayunas? —No, nunca desayuno.", "en": "\"Do you always have breakfast?\" \"No, I never have breakfast.\""}], "note": "A question with algo, alguien or siempre gets nada, nadie or nunca in a no answer."},
+          {"rule": "Algún and ningún before a noun", "examples": [{"es": "¿Tienes algún libro en español?", "en": "Do you have any books in Spanish?"}, {"es": "No tengo ningún libro.", "en": "I don't have any books."}, {"es": "No hay ninguna tienda cerca.", "en": "There's no store nearby."}], "note": "Algún and ningún before a masculine noun, alguna and ninguna before a feminine one. Ninguno stays singular: ningún libro, not ningunos libros."},
+          {"rule": "También and tampoco", "examples": [{"es": "—Tengo sueño. —Yo también.", "en": "\"I'm sleepy.\" \"Me too.\""}, {"es": "—No tengo hambre. —Yo tampoco.", "en": "\"I'm not hungry.\" \"Me neither.\""}, {"es": "Ana no come carne, y yo tampoco.", "en": "Ana doesn't eat meat, and neither do I."}], "note": "También agrees with a yes, tampoco with a no."}
+        ]
+      },
+      {
+        "heading": "Ni, ya no and todavía no",
+        "rules": [
+          {"rule": "Ni… ni: neither… nor", "examples": [{"es": "No como ni carne ni pescado.", "en": "I eat neither meat nor fish."}, {"es": "No tengo ni hermanos ni hermanas.", "en": "I have no brothers or sisters."}]},
+          {"rule": "Ya no: not anymore; todavía no: not yet", "examples": [{"es": "Ya no vivo en Lima.", "en": "I don't live in Lima anymore."}, {"es": "—¿Ya estás listo? —Todavía no.", "en": "\"Are you ready yet?\" \"Not yet.\""}, {"es": "Todavía no sé.", "en": "I don't know yet."}]}
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "body-and-clothes",
+    "level": "A1",
+    "title": "The body and clothes",
+    "summary": "El and la for body parts, doler for what hurts, llevar and usar for what you wear, colors that agree, and costar and quedar for shopping.",
+    "sections": [
+      {
+        "heading": "The body",
+        "rules": [
+          {"rule": "Body parts take el and la, not mi", "examples": [{"es": "Me duele la cabeza.", "en": "My head hurts."}, {"es": "Levanta la mano.", "en": "Raise your hand."}, {"es": "Tengo las manos frías.", "en": "My hands are cold."}], "note": "Whose it is is already clear from me, te, le or the verb, so Spanish uses el and la."},
+          {"rule": "Tener + el or la to describe someone", "examples": [{"es": "Ana tiene el pelo negro.", "en": "Ana has black hair."}, {"es": "Tengo los ojos azules.", "en": "I have blue eyes."}], "note": "The article, not un: tengo los ojos verdes."}
+        ]
+      },
+      {
+        "heading": "What hurts: doler",
+        "rules": [
+          {"rule": "Duele for one thing, duelen for more than one", "examples": [{"es": "Me duele el estómago.", "en": "My stomach hurts."}, {"es": "Me duelen los pies.", "en": "My feet hurt."}, {"es": "A mi papá le duele la espalda.", "en": "My dad's back hurts."}], "note": "Doler works like gustar: the body part is the subject, and me, te, le say whose it is."},
+          {"rule": "¿Qué te duele? and tener dolor de", "examples": [{"es": "¿Qué te duele?", "en": "What hurts?"}, {"es": "Tengo dolor de cabeza.", "en": "I have a headache."}, {"es": "Tengo dolor de estómago.", "en": "I have a stomachache."}]}
+        ]
+      },
+      {
+        "heading": "Clothes",
+        "rules": [
+          {"rule": "Llevar and usar: to wear", "examples": [{"es": "Hoy llevo un vestido azul.", "en": "Today I'm wearing a blue dress."}, {"es": "¿Usas lentes?", "en": "Do you wear glasses?"}, {"es": "Siempre uso gorra.", "en": "I always wear a cap."}], "note": "Llevar is common for what you have on today, usar for what you wear in general. In much of Latin America, usar works for both."},
+          {"rule": "Llevar without a, and in the simple present", "examples": [{"es": "Mi hermano lleva una camiseta roja.", "en": "My brother is wearing a red T-shirt."}, {"es": "¿Qué llevas hoy?", "en": "What are you wearing today?"}], "note": "English says is wearing. Spanish usually says lleva, in the plain present."}
+        ]
+      },
+      {
+        "heading": "Colors",
+        "rules": [
+          {"rule": "Colors go after the noun and agree like any adjective", "examples": [{"es": "una falda roja", "en": "a red skirt"}, {"es": "unos zapatos negros", "en": "some black shoes"}, {"es": "dos camisetas blancas", "en": "two white T-shirts"}], "note": "Colors ending in -o have four forms: rojo, roja, rojos, rojas. So do morado, amarillo, rosado and anaranjado."},
+          {"rule": "Colors in -e or a consonant have two forms", "examples": [{"es": "una camisa verde, dos camisas verdes", "en": "a green shirt, two green shirts"}, {"es": "un suéter azul, dos gorras azules", "en": "a blue sweater, two blue caps"}, {"es": "un abrigo gris, unos calcetines grises", "en": "a gray coat, some gray socks"}], "note": "The same for men's and women's things, with -s or -es for more than one: verdes, azules, grises, marrones."},
+          {"rule": "¿De qué color es?", "examples": [{"es": "¿De qué color es tu carro?", "en": "What color is your car?"}, {"es": "¿De qué color son tus ojos?", "en": "What color are your eyes?"}], "note": "Literally, of what color is it."}
+        ]
+      },
+      {
+        "heading": "Shopping",
+        "rules": [
+          {"rule": "¿Cuánto cuesta? and ¿cuánto cuestan?", "examples": [{"es": "¿Cuánto cuesta esta camiseta?", "en": "How much is this T-shirt?"}, {"es": "¿Cuánto cuestan los zapatos?", "en": "How much are the shoes?"}], "note": "Costar changes o to ue, and it agrees with the thing: cuesta for one, cuestan for more than one."},
+          {"rule": "Quedar for how clothes fit", "examples": [{"es": "Esta falda me queda grande.", "en": "This skirt is too big for me."}, {"es": "Los zapatos me quedan bien.", "en": "The shoes fit me well."}, {"es": "¿Cómo te queda el suéter?", "en": "How does the sweater fit you?"}], "note": "Like gustar: the clothes are the subject, so queda for one thing and quedan for more."}
+        ]
+      }
+    ]
   }
 ]

@@ -343,6 +343,42 @@
     ]
   },
   {
+    "slug": "ropa-para-la-montana",
+    "title": "Ropa para la montaña",
+    "en": "Clothes for the mountains",
+    "level": "A1",
+    "place": "Guatemala",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "Daniela necesita ropa para un viaje a la montaña. Allí hace mucho frío, y ella no tiene abrigo. Va a una tienda con su hermano Mateo.",
+        "en": "Daniela needs clothes for a trip to the mountains. It's very cold there, and she doesn't have a coat. She goes to a store with her brother Mateo."
+      },
+      {
+        "es": "Daniela busca un abrigo gris y un suéter morado. El abrigo cuesta mucho, pero el suéter es barato. El suéter le queda bien, pero el abrigo le queda grande.",
+        "en": "Daniela looks for a gray coat and a purple sweater. The coat costs a lot, but the sweater is cheap. The sweater fits her well, but the coat is too big for her."
+      },
+      {
+        "es": "Mateo lleva una gorra amarilla y calcetines de muchos colores. «¡No me gusta tu gorra!», dice Daniela. «A mí sí», dice Mateo. Después de caminar mucho, a Daniela le duelen los pies.",
+        "en": "Mateo is wearing a yellow cap and socks of many colors. \"I don't like your cap!\" says Daniela. \"I do,\" says Mateo. After walking a lot, Daniela's feet hurt."
+      }
+    ],
+    "words": [
+      { "es": "abrigo", "en": "coat" },
+      { "es": "cuesta", "en": "costs" },
+      { "es": "le queda bien", "en": "fits her well" },
+      { "es": "le queda grande", "en": "is too big for her" },
+      { "es": "lleva", "en": "is wearing" },
+      { "es": "le duelen", "en": "hurt her (more than one thing)" }
+    ],
+    "questions": [
+      { "q": "¿Para qué necesita ropa Daniela?", "en": "What does Daniela need clothes for?", "choices": ["Para un viaje a la montaña", "Para una fiesta", "Para la escuela"], "answer": "Para un viaje a la montaña", "why": "Daniela necesita ropa para un viaje a la montaña." },
+      { "q": "¿Qué es barato?", "en": "What is cheap?", "choices": ["El suéter", "El abrigo", "La gorra"], "answer": "El suéter", "why": "El abrigo cuesta mucho, pero el suéter es barato." },
+      { "q": "¿Cómo le queda el abrigo?", "en": "How does the coat fit her?", "choices": ["Grande", "Bien", "Pequeño"], "answer": "Grande", "why": "El abrigo le queda grande: it's too big for her." },
+      { "q": "¿Qué le duele a Daniela?", "en": "What hurts Daniela?", "choices": ["Los pies", "La cabeza", "La espalda"], "answer": "Los pies", "why": "Después de caminar mucho, a Daniela le duelen los pies." }
+    ]
+  },
+  {
     "slug": "vacaciones-en-la-costa",
     "title": "Vacaciones en la costa",
     "en": "A vacation on the coast",

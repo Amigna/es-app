@@ -81,6 +81,18 @@
     "words": []
   },
   {
+    "id": "question-words",
+    "title": "Question words: qué, cuál, dónde and the rest",
+    "level": "A1",
+    "summary": "¿Qué?, ¿cuál?, ¿de dónde?, ¿por qué?: asking questions, and when what is cuál.",
+    "lesson": true,
+    "guide": { "slug": "question-words" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
+  },
+  {
     "id": "present-irregular",
     "title": "Present: stem changes and irregular yo forms",
     "level": "A1",
@@ -96,6 +108,18 @@
       "noun:desayuno", "noun:almuerzo", "noun:cena", "adverb:temprano", "adverb:después", "adverb:luego", "adverb:antes"
     ],
     "reading": "el-sabado-de-diego"
+  },
+  {
+    "id": "negatives",
+    "title": "Negatives: no, nada, nadie, nunca",
+    "level": "A1",
+    "summary": "No veo nada, no conozco a nadie, yo tampoco: saying no, and why two negatives are right.",
+    "lesson": true,
+    "guide": { "slug": "negatives" },
+    "tenses": [],
+    "verbs": [],
+    "drills": [],
+    "words": []
   },
   {
     "id": "gustar",
@@ -169,6 +193,24 @@
       "noun:dormitorio", "noun:cuarto", "noun:cocina", "noun:ventana", "noun:jardín", "noun:bebé", "adjective:ocupado",
       "adverb:ahora", "adverb:todavía", "adverb:ya"
     ]
+  },
+  {
+    "id": "body-and-clothes",
+    "title": "The body and clothes: doler, llevar and colors",
+    "level": "A1",
+    "summary": "Me duele la cabeza, llevo un suéter azul, ¿cuánto cuesta?: the body, what you wear, and shopping for it.",
+    "guide": { "slug": "body-and-clothes" },
+    "tenses": ["present"],
+    "models": ["usar", "costar"],
+    "verbs": ["llevar", "usar", "costar", "doler", "lavar", "descansar", "comprar", "buscar", "necesitar", "pagar", "preferir"],
+    "newVerbs": ["usar", "lavar", "descansar", "costar"],
+    "drills": ["conjugation", "blanks"],
+    "words": [
+      "noun:cabeza", "noun:ojo", "noun:boca", "noun:nariz", "noun:oreja", "noun:brazo", "noun:pierna", "noun:pie", "noun:espalda",
+      "noun:estómago", "noun:vestido", "noun:falda", "noun:camiseta", "noun:calcetín", "noun:abrigo", "noun:suéter", "noun:gorra",
+      "adjective:azul", "adjective:amarillo", "adjective:gris", "adjective:morado", "adjective:rosado", "adjective:marrón"
+    ],
+    "reading": "ropa-para-la-montana"
   },
   {
     "id": "por-vs-para-basics",

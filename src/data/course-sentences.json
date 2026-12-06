@@ -692,5 +692,61 @@
         {"person":4,"es":"Mis padres cuidan a mi abuelo.","en":"My parents take care of my grandfather.","alt":["My parents look after my grandfather.","My parents take care of my grandpa."]}
       ]
     }
+  },
+  "body-and-clothes": {
+    "llevar": {
+      "present": [
+        {"person":0,"es":"Hoy llevo una falda azul y una camiseta blanca.","en":"Today I'm wearing a blue skirt and a white T-shirt.","alt":["I'm wearing a blue skirt and a white T-shirt today."]},
+        {"person":2,"es":"Mi papá siempre lleva un sombrero.","en":"My dad always wears a hat.","alt":["My father always wears a hat."]},
+        {"person":4,"es":"Los niños llevan abrigo porque hace frío.","en":"The kids are wearing coats because it's cold.","alt":["The kids wear coats because it's cold.","The children are wearing coats because it's cold."]}
+      ]
+    },
+    "usar": {
+      "present": [
+        {"person":0,"es":"Uso lentes para leer.","en":"I wear glasses to read.","alt":["I wear glasses for reading.","I use glasses to read."]},
+        {"person":1,"es":"¿Usas gorra cuando hace sol?","en":"Do you wear a cap when it's sunny?"},
+        {"person":3,"es":"En el invierno usamos suéteres de lana.","en":"In winter we wear wool sweaters.","alt":["In the winter we wear wool sweaters.","We wear wool sweaters in winter."]}
+      ]
+    },
+    "costar": {
+      "present": [
+        {"person":2,"es":"El vestido rojo cuesta treinta dólares.","en":"The red dress costs thirty dollars.","alt":["The red dress is thirty dollars."]},
+        {"person":2,"es":"¿Cuánto cuesta el abrigo gris?","en":"How much is the gray coat?","alt":["How much does the gray coat cost?"]},
+        {"person":4,"es":"Los calcetines cuestan muy poco.","en":"Socks cost very little.","alt":["The socks cost very little."]}
+      ]
+    },
+    "doler": {
+      "present": [
+        {"person":2,"es":"Me duele la espalda después de trabajar.","en":"My back hurts after work.","alt":["My back hurts after working."]},
+        {"person":2,"es":"¿Te duele el estómago?","en":"Does your stomach hurt?"},
+        {"person":4,"es":"A mi abuela le duelen las piernas.","en":"My grandmother's legs hurt.","alt":["My grandma's legs hurt."]}
+      ]
+    },
+    "lavar": {
+      "present": [
+        {"person":0,"es":"Lavo la ropa los domingos.","en":"I wash my clothes on Sundays.","alt":["I do the laundry on Sundays.","I wash the clothes on Sundays."]},
+        {"person":2,"es":"Mi hermano lava los platos después de cenar.","en":"My brother washes the dishes after dinner.","alt":["My brother does the dishes after dinner."]},
+        {"person":3,"es":"Lavamos las camisetas blancas aparte.","en":"We wash the white T-shirts separately."}
+      ]
+    },
+    "descansar": {
+      "present": [
+        {"person":0,"es":"Cuando me duele la cabeza, descanso un poco.","en":"When I have a headache, I rest a little.","alt":["When my head hurts, I rest a little."]},
+        {"person":1,"es":"¿Por qué no descansas? Tienes los ojos rojos.","en":"Why don't you rest? Your eyes are red."},
+        {"person":4,"es":"Los domingos mis padres descansan en casa.","en":"On Sundays my parents rest at home.","alt":["My parents rest at home on Sundays."]}
+      ]
+    },
+    "buscar": {
+      "present": [
+        {"person":0,"es":"Busco unos zapatos negros para la boda.","en":"I'm looking for some black shoes for the wedding.","alt":["I'm looking for black shoes for the wedding."]},
+        {"person":4,"es":"Mis hermanas buscan vestidos para la fiesta.","en":"My sisters are looking for dresses for the party."}
+      ]
+    },
+    "comprar": {
+      "present": [
+        {"person":1,"es":"¿Compras la camiseta amarilla o la morada?","en":"Are you buying the yellow T-shirt or the purple one?"},
+        {"person":3,"es":"Compramos ropa nueva en el mercado.","en":"We buy new clothes at the market.","alt":["We're buying new clothes at the market."]}
+      ]
+    }
   }
 }
