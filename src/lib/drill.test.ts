@@ -273,4 +273,12 @@ describe("accent slips that make another word", () => {
     const c = { ...card("hablar", "present", 0), english: true, answers: ["speak"] };
     assert.equal(accentTrap(c, "speak"), null);
   });
+
+  it("ignores spaces in English answers, so everyday counts for every day", () => {
+    const c = { ...card("hablar", "present", 0), english: true, answers: ["every day"] };
+    assert.equal(gradeCard(c, "everyday"), "correct");
+    assert.equal(gradeCard(c, "every day"), "correct");
+    assert.equal(gradeCard(c, "every"), "wrong");
+    assert.equal(gradeCard(c, ""), "wrong");
+  });
 });

@@ -363,7 +363,11 @@ function gradeLoosely(card: Card, input: string): Grade {
     const result = results.includes("correct") ? "correct" : results.includes("accent") ? "accent" : "wrong";
     return card.english && result === "accent" ? "correct" : result;
   }
-  if (card.english) return card.answers.includes(englishCore(input)) ? "correct" : "wrong";
+  // Spaces don't matter, so "everyday" counts for "every day" and "inside out" doesn't need to be exact about its gap.
+  if (card.english) {
+    const typed = englishCore(input).replace(/ /g, "");
+    return typed && card.answers.some((a) => a.replace(/ /g, "") === typed) ? "correct" : "wrong";
+  }
   const grades = card.answers.map((a) => compare(card, input, a));
   if (grades.includes("correct")) return "correct";
   return grades.includes("accent") ? "accent" : "wrong";
