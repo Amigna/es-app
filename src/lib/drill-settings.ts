@@ -16,6 +16,10 @@ export type CardType = WordType | "phrase";
 export type FlashSide = "toEnglish" | "toSpanish";
 /** How the verb forms drill names the verb: the Spanish infinitive, only its English meaning (recall the verb too), or either. */
 export type VerbCue = "spanish" | "english" | "mixed";
+/** How many questions a drill session runs. "standard" is the mode's own length (endless for some). */
+export type SessionLength = "standard" | "10" | "20" | "50" | "endless";
+export const SESSION_LENGTHS: SessionLength[] = ["standard", "10", "20", "50", "endless"];
+
 /** Learning cards can also mix which side comes first. */
 export type StudySide = FlashSide | "mixed";
 
@@ -67,6 +71,7 @@ export interface DrillSettings {
   numberKinds: NumberKind[];
   numberMax: NumberMax;
   verbCue: VerbCue;
+  length: SessionLength;
 }
 
 export const DEFAULT_SETTINGS: DrillSettings = {
@@ -84,6 +89,7 @@ export const DEFAULT_SETTINGS: DrillSettings = {
   numberKinds: ["words", "noun", "ordinal", "date", "time"],
   numberMax: 1000,
   verbCue: "spanish",
+  length: "standard",
 };
 
 const MODES: Mode[] = ["review", "conjugation", "vocabulary", "flashcards", "study", "writing", "listening", "blanks", "grammar", "numbers"];
@@ -122,6 +128,7 @@ export function parseSettings(raw: string | null): DrillSettings {
       numberKinds: someOf(saved.numberKinds, NUMBER_KINDS, DEFAULT_SETTINGS.numberKinds),
       numberMax: oneOf(saved.numberMax, NUMBER_MAXES, DEFAULT_SETTINGS.numberMax),
       verbCue: oneOf(saved.verbCue, VERB_CUES, DEFAULT_SETTINGS.verbCue),
+      length: oneOf(saved.length, SESSION_LENGTHS, DEFAULT_SETTINGS.length),
     };
   } catch {
     return DEFAULT_SETTINGS;

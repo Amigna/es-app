@@ -14,12 +14,14 @@ import StudyRunner from "@/components/StudyRunner";
 import type { StudyCard } from "@/lib/card-decks";
 import {
   NOUN_TOPICS,
+  SESSION_LENGTHS,
   useDrillSettings,
   type CardType,
   type FlashSide,
   type Mode,
   type NumberKind,
   type NumberMax,
+  type SessionLength,
   type StudySide,
   type VerbCue,
   type VocabKind,
@@ -54,6 +56,20 @@ const MODES: { id: Mode; title: string; hint: string }[] = [
 ];
 
 const NUMBER_SESSION = 15;
+
+/** Modes that stop on their own unless the learner picks another length. The rest go on until they stop. */
+const STANDARD_SESSION: Partial<Record<Mode, number>> = {
+  flashcards: FLASHCARD_SESSION,
+  writing: WRITING_SESSION,
+  listening: DICTATION_SESSION,
+  numbers: NUMBER_SESSION,
+};
+
+/** How many questions a session runs, or null for no end. Today's review has its own limits, so it never gets here. */
+const sessionSize = (mode: Mode, length: SessionLength): number | null =>
+  length === "endless" ? null : length === "standard" ? (STANDARD_SESSION[mode] ?? null) : Number(length);
+
+const LENGTH_OPTIONS = SESSION_LENGTHS.filter((l) => l !== "standard");
 
 const NUMBER_OPTIONS: { id: NumberKind; title: string; hint: string }[] = [
   { id: "words", title: "Numbers in words", hint: "537 → quinientos treinta y siete" },
@@ -265,7 +281,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
   const rareSet = useMemo(() => new Set(rare), [rare]);
 
   const [settings, update] = useDrillSettings();
-  const { mode, pool, tenses, kinds, wordTypes, topics, guides, flashSide, flashTypes, writingSides, studySide, numberKinds, numberMax, verbCue } = settings;
+  const { mode, pool, tenses, kinds, wordTypes, topics, guides, flashSide, flashTypes, writingSides, studySide, numberKinds, numberMax, verbCue, length } = settings;
   const [session, setSession] = useState<{ first: Card; next: () => Card | null; otherWay: (card: Card) => Card | null } | null>(null);
   const [study, setStudy] = useState<StudyCard[] | null>(null);
   const hasVoice = useSyncExternalStore(subscribeToVoices, canSpeak, noVoiceOnServer);
@@ -343,15 +359,22 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
     }
     if (mode === "numbers") {
       const { numberDeck } = await import("@/lib/number-cards");
-      return limitedDeck(numberDeck({ kinds: numberKinds, max: numberMax }), NUMBER_SESSION);
+      return numberDeck({ kinds: numberKinds, max: numberMax });
     }
     const decks = await import("@/lib/card-decks");
     if (mode === "vocabulary") return decks.vocabDeck({ kinds, wordTypes, topics, level });
-    if (mode === "flashcards") return limitedDeck(decks.flashcardDeck({ side: flashSide, types: flashTypes, topics, level }), FLASHCARD_SESSION);
+    if (mode === "flashcards") return decks.flashcardDeck({ side: flashSide, types: flashTypes, topics, level });
     // Whole sentences are shown, so ones that also use a tense above the level are left out.
-    if (mode === "writing") return limitedDeck(decks.writingDeck(sentencesUpTo(await loadSentences(verbs), level), verbs, tenses, writingSides), WRITING_SESSION);
-    if (mode === "listening") return limitedDeck(decks.dictationDeck(sentencesUpTo(await loadSentences(verbs), level), verbs, tenses), DICTATION_SESSION);
+    if (mode === "writing") return decks.writingDeck(sentencesUpTo(await loadSentences(verbs), level), verbs, tenses, writingSides);
+    if (mode === "listening") return decks.dictationDeck(sentencesUpTo(await loadSentences(verbs), level), verbs, tenses);
     return decks.blankDeck(await loadSentences(verbs), verbs, tenses);
+  }
+
+  /** The drill's deck, cut to the chosen length. */
+  async function sessionDeck(): Promise<() => Card | null> {
+    const deck = await buildDeck();
+    const size = mode === "review" ? null : sessionSize(mode, length);
+    return size ? limitedDeck(deck, size) : deck;
   }
 
   async function start(target?: PracticeTarget) {
@@ -365,7 +388,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
         else setError("No words match that choice. Try selecting more options.");
         return;
       }
-      const next = target ? limitedDeck(await practiceDeck(target), PRACTICE_SIZE) : await buildDeck();
+      const next = target ? limitedDeck(await practiceDeck(target), PRACTICE_SIZE) : await sessionDeck();
       const first = next();
       // Missed words come back the other way round with it.
       const { otherWay } = await import("@/lib/card-decks");
@@ -405,6 +428,9 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
   }
   if (study) return <StudyRunner cards={study} onStop={() => setStudy(null)} />;
 
+  const size = sessionSize(mode, length);
+  const sizeNote = (what: string) => (size ? `Each session is ${size} ${what}` : `Sessions have no end, so stop whenever you like`);
+  const standardSize = sessionSize(mode, "standard");
   const usesVerbs = mode === "conjugation" || mode === "blanks" || mode === "writing" || mode === "listening";
   const usesCards = mode === "flashcards" || mode === "study";
   const todayReady = today.status === "ready" && today.reviews.length + today.fresh.length > 0;
@@ -473,7 +499,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
           <section>
             <h2 className="mb-1 text-xl font-semibold">Which questions?</h2>
             <p className="mb-3 text-sm text-stone-500">
-              Each session is {NUMBER_SESSION} questions, made up fresh each time. Capitals and punctuation don&apos;t matter, accents do.
+              {sizeNote("questions")}. They&apos;re made up fresh each time. Capitals and punctuation don&apos;t matter, accents do.
               These add to your totals but not to your review schedule.
             </p>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -507,7 +533,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
         <section>
           <h2 className="mb-1 text-xl font-semibold">Which way?</h2>
           <p className="mb-3 text-sm text-stone-500">
-            Each session is {WRITING_SESSION} sentences. If yours doesn&apos;t match the model answer, you decide whether it counts. These add to your
+            {sizeNote("sentences")}. If yours doesn&apos;t match the model answer, you decide whether it counts. These add to your
             totals but not to your review schedule.
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -645,7 +671,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
         <section>
           <h2 className="mb-1 text-xl font-semibold">How it works</h2>
           <p className="text-sm text-stone-500">
-            Each session is {DICTATION_SESSION} sentences from the verbs and tenses below. Listen, then type the sentence in Spanish. Punctuation and capitals
+            {sizeNote("sentences")}. They come from the verbs and tenses below. Listen, then type the sentence in Spanish. Punctuation and capitals
             don&apos;t matter, accents do. These add to your totals but not to your review schedule.
           </p>
           {!hasVoice && (
@@ -660,7 +686,7 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
       {mode === "flashcards" && (
         <section>
           <h2 className="mb-1 text-xl font-semibold">Which way?</h2>
-          <p className="mb-3 text-sm text-stone-500">Each session is {FLASHCARD_SESSION} cards, and they count toward your review schedule.</p>
+          <p className="mb-3 text-sm text-stone-500">{sizeNote("cards")}. They count toward your review schedule.</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {FLASH_SIDES.map((s) => (
               <OptionCard key={s.id} name="flashSide" title={s.title} hint={s.hint} checked={flashSide === s.id} onChange={() => update({ flashSide: s.id })} />
@@ -724,6 +750,31 @@ export default function Drill({ rare, guideList }: { rare: string[]; guideList: 
               >
                 {t}
               </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {mode !== "review" && mode !== "study" && (
+        <section>
+          <h2 className="mb-3 text-xl font-semibold">How many questions?</h2>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <OptionCard
+              name="length"
+              title="Standard"
+              hint={standardSize ? `${standardSize} questions` : "No end"}
+              checked={length === "standard"}
+              onChange={() => update({ length: "standard" })}
+            />
+            {LENGTH_OPTIONS.map((l) => (
+              <OptionCard
+                key={l}
+                name="length"
+                title={l === "endless" ? "Endless" : l}
+                hint={l === "endless" ? "Until you stop" : "questions"}
+                checked={length === l}
+                onChange={() => update({ length: l })}
+              />
             ))}
           </div>
         </section>

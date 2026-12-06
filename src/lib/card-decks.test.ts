@@ -433,6 +433,12 @@ describe("drill settings", () => {
     assert.deepEqual(parseSettings("{}"), DEFAULT_SETTINGS);
   });
 
+  it("keeps a valid session length and drops an unknown one", () => {
+    assert.equal(parseSettings(JSON.stringify({ length: "50" })).length, "50");
+    assert.equal(parseSettings(JSON.stringify({ length: "endless" })).length, "endless");
+    assert.equal(parseSettings(JSON.stringify({ length: "7" })).length, "standard");
+  });
+
   it("keeps valid choices and drops unknown ones", () => {
     const s = parseSettings(
       JSON.stringify({ mode: "vocabulary", pool: "nope", tenses: ["future", "madeUp"], kinds: [], topics: ["food", "zzz"] }),
