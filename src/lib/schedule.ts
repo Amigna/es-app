@@ -104,6 +104,22 @@ export interface TodayData {
  */
 export const RECALL_STABILITY = MASTERED_DAYS;
 
+/** At most this many days' worth of reviews stay overdue. More than that is pushed forward by `spreadPile`. */
+export const PILE_DAYS = 2;
+
+/** How many overdue items to push forward so the pile is no more than PILE_DAYS of the daily limit. */
+export const pileExcess = (dueCount: number, reviewsPerDay: number) => Math.max(0, dueCount - PILE_DAYS * reviewsPerDay);
+
+/**
+ * New due days for the overdue items pushed forward after a break, given most overdue first, so those come back
+ * soonest. Each coming day gets half the daily limit of them, leaving the other half for what comes due on its own.
+ * Only `due` changes: `last` stays, so the next review still counts the real time since the last one.
+ */
+export function spreadPile(items: string[], today: string, reviewsPerDay: number): Record<string, string> {
+  const perDay = Math.max(1, Math.ceil(reviewsPerDay / 2));
+  return Object.fromEntries(items.map((item, i) => [item, addDays(today, 1 + Math.floor(i / perDay))]));
+}
+
 /** How many more reviews today's limit allows. */
 export const reviewsLeft = (reviewsPerDay: number, reviewsDone: number) => Math.max(0, reviewsPerDay - reviewsDone);
 

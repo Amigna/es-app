@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { Answer } from "./progress";
-import { MASTERED_DAYS, RECALL_STABILITY, addDays, daysBetween, pickToday, planReviews, reviewItem, schedulable, type Schedule, type TodayData } from "./schedule";
+import {
+  MASTERED_DAYS,
+  PILE_DAYS,
+  RECALL_STABILITY,
+  addDays,
+  daysBetween,
+  pickToday,
+  pileExcess,
+  planReviews,
+  reviewItem,
+  schedulable,
+  spreadPile,
+  type Schedule,
+  type TodayData,
+} from "./schedule";
 
 const answer = (item: string, grade: Answer["grade"], day: string): Answer => ({ item, grade, day });
 
@@ -202,6 +216,48 @@ describe("pickToday", () => {
       }
       assert.deepEqual(days, [true, true, true, true, true, true, false]);
     });
+  });
+});
+
+describe("capping the pile after a break", () => {
+  it("keeps at most PILE_DAYS of the daily limit overdue", () => {
+    assert.equal(PILE_DAYS, 2);
+    assert.equal(pileExcess(343, 50), 243);
+    assert.equal(pileExcess(PILE_DAYS * 50, 50), 0);
+    assert.equal(pileExcess(10, 50), 0);
+  });
+
+  it("spreads the rest over the coming days at half the limit, most overdue first", () => {
+    const items = Array.from({ length: 60 }, (_, i) => `due${i}`);
+    const days = spreadPile(items, "2026-12-30", 50);
+    assert.equal(days.due0, "2026-12-31");
+    assert.equal(days.due24, "2026-12-31");
+    assert.equal(days.due25, "2027-01-01");
+    assert.equal(days.due59, "2027-01-02");
+    assert.equal(Object.keys(days).length, 60);
+  });
+
+  it("brings new items back on day 3 of a 343 pile done at 50 a day, not day 7", () => {
+    // Leaving out reviewed items that come due again, and anything coming due on its own.
+    const start = "2026-12-01";
+    const data: TodayData = { due: [], seen: [], newDone: 0, reviewsDone: 0, reviewsPerDay: 50, newPerDay: 10, wanted: [] };
+    const comingBack = new Map<string, number>();
+    let due = 343;
+    const paused: boolean[] = [];
+    for (let i = 0; i < 6; i++) {
+      const day = addDays(start, i);
+      due += comingBack.get(day) ?? 0;
+      const excess = pileExcess(due, 50);
+      for (const back of Object.values(spreadPile(Array.from({ length: excess }, (_, n) => `x${n}`), day, 50))) {
+        comingBack.set(back, (comingBack.get(back) ?? 0) + 1);
+      }
+      due -= excess;
+      const today = pickToday({ ...data, due: Array.from({ length: Math.min(due, 101) }, (_, n) => `due${n}`) }, ["new"]);
+      paused.push(today.paused);
+      due -= today.reviews.length;
+    }
+    // 100 stay overdue and 243 come back 25 a day, so from day 3 a day's reviews fit the limit.
+    assert.deepEqual(paused, [true, true, false, false, false, false]);
   });
 });
 

@@ -35,6 +35,7 @@ How a day's Today's review adds up:
 - **Offline:** if the save doesn't finish in time, an answered card can show up again. Answering it twice is harmless, since only the first answer each day moves a schedule.
 - **Load over time:** reviews thin out as intervals grow. New items are what keep the daily load up, so lowering "New items per day" is the main way to make sessions shorter.
 - **New items pause while the pile is bigger than a day's limit** (2026-11-15). A new item comes back after about 1, 3 and 7 days, so 10 new items a day can ask for more than 50 reviews a day, and the overdue pile grew without end on a real account (343 due, 50 a day). Now, while more reviews are due than today's limit can still clear (counting reviews already done today), Today's review offers no new items and says why under the count. Each day then clears up to the limit and adds nothing new, so the pile shrinks, and new items come back once what's due fits. Words tapped while reading wait too, still first in line. Free practice still introduces new items, since that's the learner's choice. See Completed > Accounts and saved progress
+- **The overdue pile is capped at 2 days' worth** (2026-12-19). Missing a week still left a pile that grew without limit, and new items stayed paused until it cleared (day 7 for 343 due at 50 a day). Now, when Today's review or /progress loads and more than twice "Reviews per day" is overdue, the least overdue extras get new due days, spread over the coming days at half the limit each, with the most overdue of them coming back first. Only `due` changes, so `last` and FSRS still see the real gap. For 343 due at 50 a day, 100 stay, 243 come back 25 a day, and new items return on day 3. It costs one read and one write per item pushed, once after a break. Offline it's skipped (`capPile` in `progress-store.ts`, `pileExcess` and `spreadPile` in `schedule.ts`)
 
 Where things are:
 
@@ -255,6 +256,7 @@ Reviewed on 2026-11-08. Nobody can read or change someone else's progress: there
 - [ ] In dark mode, the drill's answer box looks light grey once an answer is checked (seen in a 2026-11-15 screenshot of a missed word card). It's the read-only input in `DrillRunner.tsx`, which asks for `dark:bg-stone-950`, so something overrides it. Not reproduced on 2026-11-15: in headless Chrome with dark mode emulated, a missed vocabulary card's box stayed near-black before and after checking (same computed background). Needs the browser and device the screenshot came from; browser autofill styling or a phone browser are the likely suspects
 - [ ] Repeated-mistake nudges, signed in: open /progress and check `stats/struggling` appears with `built: true` and "Keeps tripping you up" lists sensible items; miss a listed word in a vocabulary drill and check the line under the answer; finish and check the results list and that its practice link starts a session in place
 - [ ] Today's review with a real pile, signed in: with more due than "Reviews per day", the count shows reviews only plus the "New items are paused" line, and new items come back once what's due fits
+- [ ] The pile cap, signed in after a break: with more than twice "Reviews per day" due, /progress shows twice the limit as due (the rest pushed), the browser console has no "Couldn't spread" warning, and a few pushed items in the Firestore console have `due` from tomorrow on while `last` is unchanged
 - [ ] The /progress additions of 2026-11-15 (current drill streak tile, "Remembered on review", quiet weeks, tense trends) were only checked with made-up data. Look at them signed in with real data, and once some due reviews have been answered, check that `recall` appears on `days/{today}`
 
 ## How content gets added
@@ -328,6 +330,7 @@ These live in `.verify/`, which is gitignored, so keep a copy if you change mach
 
 ### Accounts and saved progress
 
+- [x] Cap the overdue pile after a break at 2 days of "Reviews per day", spreading the rest over the coming days at half the limit, so the pile stays bounded and new items come back by day 3 (see "How spaced repetition works"). Tested with unit tests and a simulated 343 pile; not yet seen signed in with a real pile
 - [x] Firebase sign-in (Google and email link), with invite-only saved progress and security rules in `firestore.rules`
 - [x] Save answers, tracked by verb + tense, by word + question type, and by guide question
 - [x] Progress page: streak, questions answered, accuracy by tense, items mastered

@@ -27,8 +27,10 @@ import {
   DEFAULT_REVIEWS_PER_DAY,
   MASTERED_DAYS,
   MAX_REVIEWS_PER_DAY,
+  pileExcess,
   planReviews,
   schedulable,
+  spreadPile,
   type Schedule,
   type TodayData,
 } from "./schedule";
@@ -39,6 +41,9 @@ import { watched, watchUpdate } from "./struggles";
 // firestore.rules lists every path and field written here, so a new field or stats doc needs a rules change too.
 
 export const DAYS_TO_LOAD = 120;
+
+/** Firestore takes at most 500 writes in a batch. */
+const WRITE_BATCH = 450;
 
 const bump = (t: Tally) => ({ right: increment(t.right), accent: increment(t.accent), wrong: increment(t.wrong) });
 
@@ -227,16 +232,45 @@ export interface ProgressData {
   struggling: Record<string, Tally>;
 }
 
+/**
+ * After a break, pushes the overdue items past PILE_DAYS of the daily limit forward, spread over the coming days (see
+ * `spreadPile`), so the pile stays bounded and new items come back within days. The least overdue go, and the most
+ * overdue of those come back first. One read and one write per item pushed, only on the first visit after a break.
+ * Returns the items pushed; none when it fails, as offline, so the page still loads.
+ */
+async function capPile(uid: string, today: string, dueCount: number, reviewsPerDay: number): Promise<Set<string>> {
+  const excess = pileExcess(dueCount, reviewsPerDay);
+  if (excess === 0) return new Set();
+  try {
+    const items = collection(db(), "users", uid, "items");
+    const found = await getDocs(query(items, where("due", "<=", today), orderBy("due", "desc"), limit(excess)));
+    const ids = found.docs.map((d) => d.id).reverse();
+    const days = Object.entries(spreadPile(ids, today, reviewsPerDay));
+    const batches = [];
+    for (let start = 0; start < days.length; start += WRITE_BATCH) {
+      const batch = writeBatch(db());
+      for (const [id, due] of days.slice(start, start + WRITE_BATCH)) batch.update(itemDoc(uid, id), { due });
+      batches.push(batch.commit());
+    }
+    await Promise.all(batches);
+    return new Set(ids);
+  } catch (error) {
+    console.warn("Couldn't spread the overdue reviews", error);
+    return new Set();
+  }
+}
+
 export async function loadProgress(uid: string): Promise<ProgressData> {
   const items = collection(db(), "users", uid, "items");
   const cutoff = localDay(new Date(Date.now() - DAYS_TO_LOAD * 24 * 60 * 60 * 1000));
+  const today = localDay();
   const [summary, recent, practiced, mastered, dueToday, seen, settings, records, course, badges, struggling] = await Promise.all([
     getDoc(statsDoc(uid, "summary")),
     // Days are keyed by date, so a range on the ID needs no custom index, unlike sorting it descending.
     getDocs(query(collection(db(), "users", uid, "days"), where(documentId(), ">=", cutoff))),
     getCountFromServer(items),
     getCountFromServer(query(items, where("stability", ">=", MASTERED_DAYS))),
-    getCountFromServer(query(items, where("due", "<=", localDay()))),
+    getCountFromServer(query(items, where("due", "<=", today))),
     getDoc(statsDoc(uid, "seen")),
     getDoc(statsDoc(uid, "settings")),
     getDoc(statsDoc(uid, "records")),
@@ -245,6 +279,8 @@ export async function loadProgress(uid: string): Promise<ProgressData> {
     loadWatched(uid),
   ]);
   const data = summary.data() ?? {};
+  const { reviewsPerDay } = reviewSettings(settings.data());
+  const pushed = await capPile(uid, today, dueToday.data().count, reviewsPerDay);
   return {
     total: { right: data.right ?? 0, accent: data.accent ?? 0, wrong: data.wrong ?? 0 },
     tenses: (data.tenses ?? {}) as Record<string, Tally>,
@@ -255,8 +291,8 @@ export async function loadProgress(uid: string): Promise<ProgressData> {
     days: Object.fromEntries(recent.docs.map((d) => [d.id, d.data() as DayTally])),
     practiced: practiced.data().count,
     mastered: mastered.data().count,
-    dueToday: dueToday.data().count,
-    reviewsPerDay: reviewSettings(settings.data()).reviewsPerDay,
+    dueToday: dueToday.data().count - pushed.size,
+    reviewsPerDay,
     seen: seen.data()?.items ?? [],
     drillStreak: (records.data()?.drillStreak as StreakRecord | undefined) ?? null,
     course: parseCourse(course.data()),
@@ -281,19 +317,28 @@ export async function loadToday(): Promise<TodayData | null> {
   if (!uid) return null;
   const today = localDay();
   const items = collection(db(), "users", uid, "items");
-  const [due, seen, day, settings, wanted] = await Promise.all([
+  const [found, dueCount, seen, day, settings, wanted] = await Promise.all([
     // Loads enough for the highest setting, so this can run alongside reading the setting, plus one to tell when more
     // are due than a day's limit, which pauses new items (see pickToday).
     getDocs(query(items, where("due", "<=", today), orderBy("due"), limit(MAX_REVIEWS_PER_DAY + 1))),
+    // Offline the count fails, and the pile is left for when the connection is back.
+    getCountFromServer(query(items, where("due", "<=", today))).then(
+      (count) => count.data().count,
+      () => 0,
+    ),
     getDoc(statsDoc(uid, "seen")),
     getDoc(doc(db(), "users", uid, "days", today)),
     loadReviewSettings(uid),
     getDoc(statsDoc(uid, "wanted")),
   ]);
+  // The ones pushed are the least overdue, so only some of the loaded ones can be among them, and at least
+  // PILE_DAYS times the limit stay, enough to still tell the pause.
+  const pushed = await capPile(uid, today, dueCount, settings.reviewsPerDay);
+  const due = found.docs.filter((d) => !pushed.has(d.id));
   return {
-    due: due.docs.map((d) => d.id),
+    due: due.map((d) => d.id),
     // Already in the docs just read, so no extra reads.
-    stability: Object.fromEntries(due.docs.flatMap((d) => (typeof d.data().stability === "number" ? [[d.id, d.data().stability as number]] : []))),
+    stability: Object.fromEntries(due.flatMap((d) => (typeof d.data().stability === "number" ? [[d.id, d.data().stability as number]] : []))),
     seen: seen.data()?.items ?? [],
     newDone: day.data()?.newItems ?? 0,
     reviewsDone: day.data()?.reviews ?? 0,
@@ -385,9 +430,6 @@ export async function saveReviewSetting(uid: string, setting: Partial<ReviewSett
   await setDoc(statsDoc(uid, "settings"), setting, { merge: true });
 }
 
-/** Firestore takes at most 500 writes in a batch. */
-const DELETE_BATCH = 450;
-
 /**
  * Deletes everything saved under users/{uid}: one read and one write per doc, so a big account can use a noticeable
  * part of the day's free writes. `reports` and `mineWorks` can't be read or deleted from the browser, so they stay
@@ -396,9 +438,9 @@ const DELETE_BATCH = 450;
 export async function deleteAccountData(uid: string): Promise<number> {
   const found = await Promise.all(["items", "days", "stats"].map((name) => getDocs(collection(db(), "users", uid, name))));
   const refs = found.flatMap((snapshot) => snapshot.docs.map((d) => d.ref));
-  for (let start = 0; start < refs.length; start += DELETE_BATCH) {
+  for (let start = 0; start < refs.length; start += WRITE_BATCH) {
     const batch = writeBatch(db());
-    for (const ref of refs.slice(start, start + DELETE_BATCH)) batch.delete(ref);
+    for (const ref of refs.slice(start, start + WRITE_BATCH)) batch.delete(ref);
     await batch.commit();
   }
   return refs.length;
