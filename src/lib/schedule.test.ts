@@ -5,6 +5,7 @@ import {
   MASTERED_DAYS,
   PILE_DAYS,
   RECALL_STABILITY,
+  RECALL_VERB_ANSWERS,
   addDays,
   daysBetween,
   pickToday,
@@ -165,10 +166,18 @@ describe("pickToday", () => {
     assert.deepEqual(pickToday(data, order), { reviews: ["a", "b"], fresh: ["d", "e"], paused: false, recall: [] });
   });
 
-  it("asks well-learned verb tenses from the meaning, and nothing else", () => {
+  it("asks well-learned verb tenses of well-known verbs from the meaning, and nothing else", () => {
     const due = ["verb:volver:preterite", "verb:ir:present", "vocab:noun:casa:gender", "verb:ser:present"];
     const stability = { "verb:volver:preterite": RECALL_STABILITY, "verb:ir:present": RECALL_STABILITY - 1, "vocab:noun:casa:gender": 90 };
-    assert.deepEqual(pickToday({ ...data, due, stability }, order).recall, ["verb:volver:preterite"]);
+    const verbAnswers = { volver: RECALL_VERB_ANSWERS, ir: 500 };
+    assert.deepEqual(pickToday({ ...data, due, stability, verbAnswers }, order).recall, ["verb:volver:preterite"]);
+  });
+
+  it("keeps the infinitive for a verb answered right too few times, however stable the tense", () => {
+    const due = ["verb:volver:preterite"];
+    const stability = { "verb:volver:preterite": 60 };
+    assert.deepEqual(pickToday({ ...data, due, stability, verbAnswers: { volver: RECALL_VERB_ANSWERS - 1 } }, order).recall, []);
+    assert.deepEqual(pickToday({ ...data, due, stability }, order).recall, []);
   });
 
   it("counts new items already done today", () => {

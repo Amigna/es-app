@@ -96,6 +96,8 @@ export interface TodayData {
   wanted: string[];
   /** Stability in days of the due items, read with them. Missing for an item means it's treated as not yet learned. */
   stability?: Record<string, number>;
+  /** Right answers by verb, in any tense, all time (accent slips count). Missing means none. */
+  verbAnswers?: Record<string, number>;
 }
 
 /**
@@ -103,6 +105,13 @@ export interface TodayData {
  * of the test once the form itself is easy. New and shaky ones keep showing the infinitive.
  */
 export const RECALL_STABILITY = MASTERED_DAYS;
+
+/**
+ * The verb itself must also have been answered right this many times, in any tense. Stability is per verb and tense,
+ * and two right answers can reach RECALL_STABILITY when the second comes late, as after a break, so stability alone
+ * could ask a verb from its meaning after seeing it twice.
+ */
+export const RECALL_VERB_ANSWERS = 10;
 
 /** At most this many days' worth of reviews stay overdue. More than that is pushed forward by `spreadPile`. */
 export const PILE_DAYS = 2;
@@ -133,7 +142,7 @@ export const reviewsLeft = (reviewsPerDay: number, reviewsDone: number) => Math.
  * `due` must hold at least one more item than `reviewsPerDay` when that many are due, so the pause can be told apart
  * from a day that's exactly full.
  */
-export function pickToday({ due, seen, newDone, reviewsDone, reviewsPerDay, newPerDay, wanted, stability = {} }: TodayData, order: string[]) {
+export function pickToday({ due, seen, newDone, reviewsDone, reviewsPerDay, newPerDay, wanted, stability = {}, verbAnswers = {} }: TodayData, order: string[]) {
   const started = new Set(seen);
   const known = new Set(order);
   const queue = [...new Set([...wanted.filter((item) => known.has(item)), ...order])];
@@ -144,7 +153,12 @@ export function pickToday({ due, seen, newDone, reviewsDone, reviewsPerDay, newP
     reviews,
     fresh: paused ? [] : queue.filter((item) => !started.has(item)).slice(0, Math.max(0, newPerDay - newDone)),
     paused,
-    /** Reviews to ask from the verb's meaning: verb tenses at RECALL_STABILITY or more. */
-    recall: reviews.filter((item) => item.startsWith("verb:") && (stability[item] ?? 0) >= RECALL_STABILITY),
+    /** Reviews to ask from the verb's meaning: verb tenses at RECALL_STABILITY or more, of verbs answered right RECALL_VERB_ANSWERS times. */
+    recall: reviews.filter(
+      (item) =>
+        item.startsWith("verb:") &&
+        (stability[item] ?? 0) >= RECALL_STABILITY &&
+        (verbAnswers[item.split(":")[1]] ?? 0) >= RECALL_VERB_ANSWERS,
+    ),
   };
 }

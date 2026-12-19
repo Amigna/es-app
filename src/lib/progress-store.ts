@@ -317,7 +317,7 @@ export async function loadToday(): Promise<TodayData | null> {
   if (!uid) return null;
   const today = localDay();
   const items = collection(db(), "users", uid, "items");
-  const [found, dueCount, seen, day, settings, wanted] = await Promise.all([
+  const [found, dueCount, seen, day, settings, wanted, summary] = await Promise.all([
     // Loads enough for the highest setting, so this can run alongside reading the setting, plus one to tell when more
     // are due than a day's limit, which pauses new items (see pickToday).
     getDocs(query(items, where("due", "<=", today), orderBy("due"), limit(MAX_REVIEWS_PER_DAY + 1))),
@@ -330,7 +330,10 @@ export async function loadToday(): Promise<TodayData | null> {
     getDoc(doc(db(), "users", uid, "days", today)),
     loadReviewSettings(uid),
     getDoc(statsDoc(uid, "wanted")),
+    // For the verb totals, which decide whether a verb is known well enough to ask from its meaning (see pickToday).
+    getDoc(statsDoc(uid, "summary")),
   ]);
+  const verbs = (summary.data()?.verbs ?? {}) as Record<string, Partial<Tally>>;
   // The ones pushed are the least overdue, so only some of the loaded ones can be among them, and at least
   // PILE_DAYS times the limit stay, enough to still tell the pause.
   const pushed = await capPile(uid, today, dueCount, settings.reviewsPerDay);
@@ -344,6 +347,7 @@ export async function loadToday(): Promise<TodayData | null> {
     reviewsDone: day.data()?.reviews ?? 0,
     ...settings,
     wanted: wanted.data()?.items ?? [],
+    verbAnswers: Object.fromEntries(Object.entries(verbs).map(([inf, t]) => [inf, Number(t.right ?? 0) + Number(t.accent ?? 0)])),
   };
 }
 
