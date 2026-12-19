@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { TenseCard, moodHue } from "@/components/ConjugationView";
 import { RuleCard } from "@/components/GuideSections";
 import ReportProblem from "@/components/ReportProblem";
@@ -32,6 +32,8 @@ const SPECIAL_LETTERS = ["á", "é", "í", "ó", "ú", "ñ", "ü"];
 
 // A missed question comes back after this many others.
 const RETRY_GAP = 3;
+/** Room kept for the answer, what was typed and the card ID within a report's 300 characters. */
+const REPORT_SENTENCE = 140;
 // A missed word also comes back the other way round after this many, so it's practiced both ways while it's fresh.
 const OTHER_WAY_GAP = 7;
 
@@ -46,22 +48,46 @@ function comebacks(card: Card, answered: number, isRetry: boolean, otherWay?: (c
 }
 
 /** The sentence with each word marked by whether it was caught. */
-function DictationAnswer({ input, card }: { input: string; card: Card }) {
+function DictationAnswer({ input, card }: Readonly<{ input: string; card: Card }>) {
   const marks = {
     ok: "",
     accent: "underline decoration-amber-500 decoration-2 underline-offset-4",
     missed: "font-bold underline decoration-red-500 decoration-wavy decoration-2 underline-offset-4",
   };
+  // Words keep their place in the sentence, so the position is a stable key.
+  const words = wordDiff(input, card.shown).map((w, i) => ({ ...w, at: i }));
   return (
     <p lang="es" className="mt-1 text-lg">
-      {wordDiff(input, card.shown).map((w, i) => (
-        <span key={i}>
-          {i > 0 && " "}
+      {words.map((w) => (
+        <span key={w.at}>
+          {w.at > 0 && " "}
           <span className={marks[w.mark]}>{w.word}</span>
         </span>
       ))}
     </p>
   );
+}
+
+/** What the feedback adds about a miss coming back. */
+function comeBackNote(retry: boolean, bothWays: boolean): string {
+  if (!retry) return "";
+  return bothWays ? " This word will come back, and then the other way round." : " This one will come back.";
+}
+
+function dictationHeadline(result: Grade, comesBack: string): string {
+  if (result === "correct") return "Correct!";
+  if (result === "accent") return "Right words, mind the accents underlined. This doesn't count against you.";
+  return `Not quite. Words you missed are underlined.${comesBack}`;
+}
+
+/** How a report describes the grade of what was typed. */
+const GRADED: Record<Grade, string> = { correct: "marked right", accent: "accent slip", wrong: "marked wrong" };
+
+function scoreHeading(score: number): string {
+  if (score >= 90) return "¡Excelente!";
+  if (score >= CELEBRATE_SCORE) return "¡Muy bien!";
+  if (score >= 60) return "¡Vas bien!";
+  return "¡Sigue practicando!";
 }
 
 function Feedback({
@@ -72,7 +98,7 @@ function Feedback({
   retry,
   bothWays,
   nudge,
-}: {
+}: Readonly<{
   result: Grade;
   card: Card;
   input: string;
@@ -82,8 +108,8 @@ function Feedback({
   bothWays: boolean;
   /** Says this keeps going wrong. Text only: a link here could end the drill with a stray tap. */
   nudge?: string | null;
-}) {
-  const comesBack = !retry ? "" : bothWays ? " This word will come back, and then the other way round." : " This one will come back.";
+}>) {
+  const comesBack = comeBackNote(retry, bothWays);
   const styles = {
     correct: "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
     accent: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200",
@@ -108,13 +134,7 @@ function Feedback({
       <div className="flex items-start justify-between gap-2">
         {card.dictation ? (
           <div>
-            <p className="font-medium">
-              {result === "correct"
-                ? "Correct!"
-                : result === "accent"
-                  ? "Right words, mind the accents underlined. This doesn't count against you."
-                  : `Not quite. Words you missed are underlined.${comesBack}`}
-            </p>
+            <p className="font-medium">{dictationHeadline(result, comesBack)}</p>
             <DictationAnswer input={input} card={card} />
             <p className="mt-1 opacity-80">{card.dictation.en}</p>
             {trapNote}
@@ -174,7 +194,7 @@ function Feedback({
 }
 
 /** The missed tense in full, as the verb page shows it. Nothing in it links away, so a stray tap can't end the drill. */
-function MissedTense({ table }: { table: Pick<TenseTable, "verb" | "tense"> & Partial<Pick<TenseTable, "person" | "sentence">> }) {
+function MissedTense({ table }: Readonly<{ table: Pick<TenseTable, "verb" | "tense"> & Partial<Pick<TenseTable, "person" | "sentence">> }>) {
   const { verb, tense, person, sentence } = table;
   const meta = TENSES.find((t) => t.id === tense)!;
   const conjugation = conjugate(verb);
@@ -197,7 +217,7 @@ function MissedTense({ table }: { table: Pick<TenseTable, "verb" | "tense"> & Pa
 }
 
 /** Warms from marigold to red as the streak grows. */
-function StreakChip({ streak }: { streak: number }) {
+function StreakChip({ streak }: Readonly<{ streak: number }>) {
   const hue = Math.max(25, 85 - streak * 6);
   return (
     <span
@@ -214,18 +234,21 @@ function StreakChip({ streak }: { streak: number }) {
 
 // Spread out by index rather than at random, so every render places them the same way.
 const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
-  "--x": `${(i * 37) % 100}%`,
-  "--drift": `${((i * 53) % 21) - 10}vw`,
-  "--delay": `${((i * 29) % 12) / 10}s`,
-  "--spin": `${((i * 71) % 4) * 180 + 180}deg`,
-  "--hue": [180, 35, 75, 135, 235, 350, 300, 270, 205, 325][i % 10],
-})) as CSSProperties[];
+  id: i,
+  style: {
+    "--x": `${(i * 37) % 100}%`,
+    "--drift": `${((i * 53) % 21) - 10}vw`,
+    "--delay": `${((i * 29) % 12) / 10}s`,
+    "--spin": `${((i * 71) % 4) * 180 + 180}deg`,
+    "--hue": [180, 35, 75, 135, 235, 350, 300, 270, 205, 325][i % 10],
+  } as CSSProperties,
+}));
 
 function Confetti() {
   return (
     <div aria-hidden className="confetti">
-      {CONFETTI.map((style, i) => (
-        <span key={i} style={style} />
+      {CONFETTI.map(({ id, style }) => (
+        <span key={id} style={style} />
       ))}
     </div>
   );
@@ -238,7 +261,7 @@ const CELEBRATE_SCORE = 80;
 const CELEBRATION_MS = 4000;
 
 /** A badge earned mid-drill: confetti and a short note at the top that doesn't take focus, so typing carries on. */
-function BadgeToast({ badge }: { badge: Badge }) {
+function BadgeToast({ badge }: Readonly<{ badge: Badge }>) {
   return (
     <>
       <Confetti />
@@ -256,7 +279,7 @@ function BadgeToast({ badge }: { badge: Badge }) {
 }
 
 /** How far through the session's questions the learner is. Without a plan (an endless drill) it's only a count. */
-function SessionProgress({ done, planned }: { done: number; planned?: number }) {
+function SessionProgress({ done, planned }: Readonly<{ done: number; planned?: number }>) {
   if (!planned) return done > 0 ? <p className="-mt-3 text-sm text-stone-500">{done} answered</p> : null;
   const shown = Math.min(done, planned);
   return (
@@ -279,6 +302,373 @@ function SessionProgress({ done, planned }: { done: number; planned?: number }) 
   );
 }
 
+const PRIMARY_BUTTON =
+  "h-11 rounded-xl bg-accent-700 font-medium text-white transition hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600";
+const SECONDARY_BUTTON = "h-11 rounded-xl border border-stone-300 font-medium transition hover:border-accent-600 dark:border-stone-700";
+
+/** The question: tense and person badges, the title, and the example sentence or dictation controls. */
+function CardPrompt({
+  card,
+  titleSentence,
+  exampleSentence,
+  canGiveUp,
+}: Readonly<{ card: Card; titleSentence?: string; exampleSentence?: string; canGiveUp: boolean }>) {
+  const tenseMood = TENSES.find((t) => t.id === card.track?.tense)?.mood;
+  // Only Spanish that's already on screen: speaking the answer early would give it away.
+  let titleSpeech: string | undefined;
+  if (titleSentence) titleSpeech = titleSentence;
+  else if (canGiveUp && card.titleIsSpanish) titleSpeech = card.title;
+  return (
+    <>
+      {card.badge ? (
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
+          {/* A tense takes its mood's color, as on the verb pages, so a change of tense stands out from card to card. */}
+          <span
+            style={tenseMood ? moodHue(tenseMood) : undefined}
+            className="rounded-md bg-accent-100 px-2.5 py-1 text-lg font-bold text-accent-900 dark:bg-accent-950 dark:text-accent-200"
+          >
+            {card.badge}
+          </span>
+          {card.person && (
+            <span className="rounded-md border border-stone-300 px-2.5 py-1 text-lg font-bold text-stone-800 dark:border-stone-600 dark:text-stone-100">
+              {card.person}
+            </span>
+          )}
+          {card.context}
+        </p>
+      ) : (
+        <p className="text-sm text-stone-500">{card.context}</p>
+      )}
+      <div className="mt-3 flex items-start justify-between gap-2">
+        <h2 lang={card.titleIsSpanish ? "es" : "en"} className="text-2xl font-semibold tracking-tight">
+          {titleSentence ?? card.title}
+        </h2>
+        {titleSpeech && <SpeakButton text={titleSpeech} />}
+      </div>
+      {card.subtitle && <p className="text-stone-600 dark:text-stone-400">{card.subtitle}</p>}
+      {card.dictation && (
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => speak(card.answers[0])}
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-accent-600 px-5 font-medium text-accent-800 transition hover:bg-accent-50 dark:text-accent-300 dark:hover:bg-accent-950"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-4">
+              <path d="M7 4v16l13-8z" />
+            </svg>
+            Play
+          </button>
+          <button
+            type="button"
+            onClick={() => speak(card.answers[0], SLOW_RATE)}
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-stone-300 px-5 font-medium transition hover:border-accent-600 dark:border-stone-700"
+          >
+            Slower
+          </button>
+        </div>
+      )}
+      {card.example && (
+        <div className="mt-3 flex items-start justify-between gap-2 border-l-2 border-stone-300 pl-3 text-stone-600 dark:border-stone-700 dark:text-stone-400">
+          <p>
+            <span lang="es" className="block font-medium text-stone-800 dark:text-stone-200">
+              {exampleSentence ?? card.example.es}
+            </span>
+            {card.example.en}
+          </p>
+          {exampleSentence && <SpeakButton text={exampleSentence} />}
+        </div>
+      )}
+      <p className="mt-4 text-lg font-medium">{card.ask}</p>
+    </>
+  );
+}
+
+/** A flashcard: Show answer, then the answer and the learner's own call. */
+function FlashcardArea({
+  card,
+  revealed,
+  onReveal,
+  onGrade,
+  showRef,
+  knewRef,
+  about,
+}: Readonly<{
+  card: Card & { flashcard: NonNullable<Card["flashcard"]> };
+  revealed: boolean;
+  onReveal: () => void;
+  onGrade: (knew: boolean) => void;
+  showRef: RefObject<HTMLButtonElement | null>;
+  knewRef: RefObject<HTMLButtonElement | null>;
+  about: string;
+}>) {
+  if (!revealed) {
+    return (
+      <div className="mt-4 space-y-3">
+        <button ref={showRef} type="button" onClick={onReveal} className={`${PRIMARY_BUTTON} w-full`}>
+          Show answer
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="mt-4 space-y-3">
+      <div role="status" className="rounded-lg border border-stone-200 px-4 py-3 dark:border-stone-700">
+        <p className="flex items-center justify-between gap-2">
+          <span lang={card.english ? "en" : "es"} className="text-xl font-semibold">
+            {card.shown}
+          </span>
+          {!card.english && <SpeakButton text={card.shown} />}
+        </p>
+        {card.flashcard.note && <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{card.flashcard.note}</p>}
+        {card.flashcard.example && (
+          <div className="mt-3 flex items-start justify-between gap-2 border-l-2 border-stone-300 pl-3 text-stone-600 dark:border-stone-700 dark:text-stone-400">
+            <p>
+              <span lang="es" className="block font-medium text-stone-800 dark:text-stone-200">
+                {card.flashcard.example.es}
+              </span>
+              {card.flashcard.example.en}
+            </p>
+            <SpeakButton text={card.flashcard.example.es} />
+          </div>
+        )}
+      </div>
+      {card.flashcard.tables?.map((table) => (
+        <MissedTense key={table.tense} table={table} />
+      ))}
+      <div className="grid grid-cols-2 gap-3">
+        <button type="button" onClick={() => onGrade(false)} className={SECONDARY_BUTTON}>
+          Didn&apos;t know
+        </button>
+        <button ref={knewRef} type="button" onClick={() => onGrade(true)} className={PRIMARY_BUTTON}>
+          Knew it
+        </button>
+      </div>
+      <ReportProblem key={card.id} about={about} />
+    </div>
+  );
+}
+
+function ChoiceButtons({ choices, chosen, answered, onChoose }: Readonly<{ choices: string[]; chosen: string; answered: boolean; onChoose: (choice: string) => void }>) {
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-3">
+      {choices.map((choice) => (
+        <button
+          key={choice}
+          type="button"
+          disabled={answered}
+          onClick={() => onChoose(choice)}
+          className={`min-h-12 rounded-xl border px-3 py-2 text-lg font-medium transition hover:border-accent-600 disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 ${
+            chosen === choice ? "border-accent-600" : "border-stone-300"
+          }`}
+        >
+          {choice}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** The typed answer, with buttons for the letters English keyboards lack. `locked` once graded or being compared. */
+function AnswerForm({
+  card,
+  input,
+  locked,
+  inputRef,
+  onInput,
+  onSubmit,
+  onInsert,
+}: Readonly<{
+  card: Card;
+  input: string;
+  locked: boolean;
+  inputRef: RefObject<HTMLInputElement | null>;
+  onInput: (value: string) => void;
+  onSubmit: () => void;
+  onInsert: (letter: string) => void;
+}>) {
+  return (
+    <form
+      className="mt-4 space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
+    >
+      <label htmlFor="drill-answer" className="sr-only">
+        Your answer
+      </label>
+      <input
+        id="drill-answer"
+        ref={inputRef}
+        lang={card.english ? "en" : "es"}
+        type="text"
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        value={input}
+        readOnly={locked}
+        // A phone's autocorrect can land after Enter. Once graded, the box keeps what was graded, so the screen
+        // and any report show that instead of a correction that came too late.
+        onChange={(e) => {
+          if (!locked) onInput(e.target.value);
+        }}
+        className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-lg outline-none transition focus:border-accent-600 focus:ring-2 focus:ring-accent-600/30 dark:border-stone-700 dark:bg-stone-950"
+      />
+      {!card.english && (
+        <div className="grid grid-cols-7 gap-1.5">
+          {SPECIAL_LETTERS.map((letter) => (
+            <button
+              key={letter}
+              type="button"
+              disabled={locked}
+              onClick={() => onInsert(letter)}
+              aria-label={`Insert ${letter}`}
+              className="h-11 rounded-lg border border-stone-200 font-medium transition hover:border-accent-600 disabled:opacity-40 dark:border-stone-700"
+            >
+              {letter}
+            </button>
+          ))}
+        </div>
+      )}
+      {!locked && (
+        <button
+          type="submit"
+          disabled={!input.trim()}
+          className="h-11 w-full rounded-xl bg-accent-700 font-medium text-white transition hover:bg-accent-800 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Check
+        </button>
+      )}
+    </form>
+  );
+}
+
+/** A translation that didn't match: one good answer next to the learner's, who decides whether theirs works. */
+function WritingCompare({
+  card,
+  input,
+  usage,
+  onGrade,
+  about,
+}: Readonly<{ card: Card; input: string; usage?: string | null; onGrade: (knew: boolean) => void; about: string }>) {
+  const trap = card.english ? null : accentTrap(card, input);
+  return (
+    <div className="mt-4 space-y-3">
+      <div role="status" className="rounded-lg border border-stone-200 px-4 py-3 dark:border-stone-700">
+        <p className="text-sm text-stone-500">One good answer</p>
+        {card.english ? (
+          <p lang="en" className="text-lg font-semibold">
+            {card.shown}
+          </p>
+        ) : (
+          // In Spanish the difference is often one word or an accent, so the words that differ are underlined.
+          <div className="flex items-start justify-between gap-2 font-semibold">
+            <DictationAnswer input={input} card={card} />
+            <SpeakButton text={card.shown} />
+          </div>
+        )}
+        {trap && (
+          <p className="mt-1 text-sm">
+            <span lang="es" className="font-semibold">
+              {trap}
+            </span>{" "}
+            is a different word, so here the accent changes the meaning.
+          </p>
+        )}
+        {usage && <p className="mt-1 text-sm">{usage}</p>}
+      </div>
+      <p className="text-sm text-stone-600 dark:text-stone-400">
+        Yours doesn&apos;t match exactly{card.english ? "" : ". Words that differ from this answer are underlined"}, but it can still be right. Count it if it
+        means the same thing.
+      </p>
+      <div className="grid grid-cols-2 gap-3">
+        <button type="button" onClick={() => onGrade(false)} className={SECONDARY_BUTTON}>
+          Missed it
+        </button>
+        <button type="button" onClick={() => onGrade(true)} className={PRIMARY_BUTTON}>
+          Mine works
+        </button>
+      </div>
+      <ReportProblem key={card.id} about={about} />
+    </div>
+  );
+}
+
+/** The results screen at the end of a session. */
+function ResultsScreen({
+  right,
+  total,
+  slips,
+  bestStreak,
+  earned,
+  retry,
+  struggles,
+  onPractice,
+  onStop,
+}: Readonly<{
+  right: number;
+  total: number;
+  slips: number;
+  bestStreak: number;
+  earned: Badge[];
+  retry: boolean;
+  struggles: ReturnType<typeof drillStruggles> | null;
+  onPractice?: (target: PracticeTarget) => void;
+  onStop: () => void;
+}>) {
+  // Accent slips are left out of the score, the same way /progress counts accuracy.
+  const counted = total - slips;
+  const score = counted ? Math.round((right / counted) * 100) : 100;
+  // Celebrate a strong score or a new badge, not every finished drill.
+  const celebrate = score >= CELEBRATE_SCORE || earned.length > 0;
+  const hasStruggles = !!struggles && struggles.verbs.length + struggles.items.length > 0;
+  // The confetti sits outside the card: the card's pop-in transform would otherwise trap it inside.
+  return (
+    <>
+      {celebrate && <Confetti />}
+      <section className="animate-pop-in mx-auto max-w-xl space-y-4 rounded-xl border border-t-4 border-stone-200 border-t-accent-500 bg-white p-6 text-center dark:border-stone-800 dark:bg-stone-900">
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-accent-800 dark:text-accent-300">{scoreHeading(score)}</h2>
+        <p className="font-display text-5xl font-semibold tabular-nums text-accent-700 dark:text-accent-300">{score}%</p>
+        <p className="text-lg">
+          {right} of {counted} answers correct
+        </p>
+        {slips > 0 && (
+          <p className="text-amber-800 dark:text-amber-300">
+            {slips} accent {slips === 1 ? "slip" : "slips"}, not counted in the score
+          </p>
+        )}
+        {bestStreak >= 3 && <p className="text-stone-600 dark:text-stone-400">Best streak: {bestStreak} in a row</p>}
+        {earned.length > 0 && (
+          <div className="space-y-2 rounded-xl border border-stone-200 p-3 text-left dark:border-stone-700">
+            <p className="font-semibold">{earned.length === 1 ? "You earned a badge!" : "You earned new badges!"}</p>
+            <ul className="space-y-2">
+              {earned.map((badge) => (
+                <li key={badge.id} className="flex items-center gap-3">
+                  <BadgeArt badge={badge} size={44} />
+                  <span>
+                    <span className="block font-medium">{badge.title}</span>
+                    <span className="block text-sm text-stone-500">{badge.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {right < counted && retry && <p className="text-sm text-stone-500">Questions you missed came back, so they count more than once.</p>}
+        {hasStruggles && (
+          <div className="space-y-2 pt-2">
+            <h3 className="text-left font-semibold">Keeps tripping you up</h3>
+            <StruggleList verbs={struggles.verbs} items={struggles.items} onPractice={onPractice} />
+          </div>
+        )}
+        <button type="button" onClick={onStop} className={`${PRIMARY_BUTTON} px-6`}>
+          Done
+        </button>
+      </section>
+    </>
+  );
+}
+
 export default function DrillRunner({
   first,
   next,
@@ -291,7 +681,7 @@ export default function DrillRunner({
   saves = !!first.track,
   otherWay,
   planned,
-}: {
+}: Readonly<{
   first: Card;
   next: () => Card | null;
   onStop: () => void;
@@ -316,7 +706,7 @@ export default function DrillRunner({
   otherWay?: (card: Card) => Card | null;
   /** How many questions the session plans to ask, for a progress bar. Without it, only a count of answers shows. */
   planned?: number;
-}) {
+}>) {
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const showRef = useRef<HTMLButtonElement>(null);
@@ -355,7 +745,6 @@ export default function DrillRunner({
   const [streakBadges, setStreakBadges] = useState<Badge[]>([]);
   const isVocab = !!card.track?.item.startsWith("vocab:");
   const canGiveUp = isVocab || !!card.writing;
-  const tenseMood = TENSES.find((t) => t.id === card.track?.tense)?.mood;
   // The whole sentence replaces the blanked one only once the card is answered, so hearing it can't give the answer away.
   const answeredSentence = result ? card.sentence : undefined;
   const exampleSentence = card.example ? answeredSentence : undefined;
@@ -387,8 +776,9 @@ export default function DrillRunner({
       .then((carried) => {
         if (!answeredRef.current) setStreak(carried);
         // After the sync, so today's best from earlier drills is already in the saved record.
-        return progressEnabled() ? import("@/lib/progress-store").then(({ loadStreakRecord }) => loadStreakRecord()) : null;
+        return progressEnabled() ? import("@/lib/progress-store") : null;
       })
+      .then((store) => store?.loadStreakRecord() ?? null)
       .then((saved) => {
         if (saved !== null) setStreakRecord((now) => Math.max(saved, now ?? 0));
       })
@@ -430,14 +820,17 @@ export default function DrillRunner({
   }, [finished]);
 
   /**
-   * What a problem report says the card was. Once something was typed, it adds that and how it was graded, so a report
-   * of a missing synonym can be told apart from a typo.
+   * What a problem report says the card was: the question as shown (person, title and the example sentence, blanked as
+   * on screen), the answer, and once something was typed, that and how it was graded, so a report of a missing synonym
+   * can be told apart from a typo. The card ID goes last, where the 300-character limit cuts first.
    */
   function reportAbout(typed?: string) {
-    const about = [card.badge, card.title, card.shown].filter(Boolean).join(": ");
-    if (typed === undefined) return about;
-    const graded = result === "correct" ? "marked right" : result === "accent" ? "accent slip" : result === "wrong" ? "marked wrong" : "not matched";
-    return `${about} | typed "${typed.trim() || "didn't know"}", ${graded}`;
+    const label = [card.badge, card.person].filter(Boolean).join(", ");
+    const sentence = card.example?.es ?? (card.titleIsSpanish ? "" : card.subtitle);
+    const question = [card.title, sentence?.slice(0, REPORT_SENTENCE)].filter(Boolean).join(" / ");
+    const parts = [`${label}: ${question}`, `answer "${card.shown}"`];
+    if (typed !== undefined) parts.push(`typed "${typed.trim() || "didn't know"}", ${result ? GRADED[result] : "not matched"}`);
+    return [...parts, card.id].join(" | ");
   }
 
   /** What gets saved about a miss. Dictation leaves the prompt out, since the sentence is the answer. */
@@ -460,39 +853,45 @@ export default function DrillRunner({
     setTotal(answeredNow);
     if (!isRetry) setDone(done + 1);
     // Only the first try counts, so a retry can't inflate progress.
-    if (card.track && !isRetry) {
-      recordAnswer(card.track, g, given === undefined ? undefined : mistake(given));
-      const item = card.track.item;
-      if (nudges && schedulable(item)) {
-        const mine = addTally(tallies[item], tallyFor(g));
-        setTallies({ ...tallies, [item]: mine });
-        // Once per item per drill, and only once the saved totals have arrived, so the count is all-time.
-        const line = g === "wrong" && saved && !nudgedRef.current.has(item) ? missNudge(item, addTally(saved.items[item], mine)) : null;
-        if (line) nudgedRef.current.add(item);
-        setNudge(line);
-      }
-    }
+    if (!isRetry) saveFirstTry(g, given);
     if (g === "correct") setRight(right + 1);
     if (g === "accent") setSlips(slips + 1);
     answeredRef.current = true;
-    if (!selfGraded) {
-      const now = ok ? streak + 1 : 0;
-      setStreak(now);
-      if (ok) setBestStreak(Math.max(bestStreak, now));
-      // Drills that save progress count toward the record, the same streak that's on screen.
-      if (card.track && now !== streak) recordStreak(now);
-      if (card.track && streakRecord !== null && now > streakRecord) {
-        const badge = streakBadge(now, streakRecord);
-        if (badge) {
-          // Keyed by the answer it came on, so a second badge in one drill replays the confetti.
-          setCelebration({ badge, at: answeredNow });
-          setStreakBadges([...streakBadges, badge]);
-        }
-        setStreakRecord(now);
-      }
-    }
+    if (!selfGraded) countStreak(ok, answeredNow);
     setRetries(missed);
     return { answeredNow, missed };
+  }
+
+  /** Saves a first try and, for a scheduled item, keeps its tally for the repeated-mistake nudge. */
+  function saveFirstTry(g: Grade, given?: string) {
+    if (!card.track) return;
+    recordAnswer(card.track, g, given === undefined ? undefined : mistake(given));
+    const item = card.track.item;
+    if (!nudges || !schedulable(item)) return;
+    const mine = addTally(tallies[item], tallyFor(g));
+    setTallies({ ...tallies, [item]: mine });
+    // Once per item per drill, and only once the saved totals have arrived, so the count is all-time.
+    const line = g === "wrong" && saved && !nudgedRef.current.has(item) ? missNudge(item, addTally(saved.items[item], mine)) : null;
+    if (line) nudgedRef.current.add(item);
+    setNudge(line);
+  }
+
+  /** Moves the streak on an answer the app checked, and celebrates a new streak badge. */
+  function countStreak(ok: boolean, answeredNow: number) {
+    const now = ok ? streak + 1 : 0;
+    setStreak(now);
+    if (ok) setBestStreak(Math.max(bestStreak, now));
+    // Drills that save progress count toward the record, the same streak that's on screen.
+    if (!card.track) return;
+    if (now !== streak) recordStreak(now);
+    if (streakRecord === null || now <= streakRecord) return;
+    const badge = streakBadge(now, streakRecord);
+    if (badge) {
+      // Keyed by the answer it came on, so a second badge in one drill replays the confetti.
+      setCelebration({ badge, at: answeredNow });
+      setStreakBadges([...streakBadges, badge]);
+    }
+    setStreakRecord(now);
   }
 
   function submit(value: string) {
@@ -525,7 +924,7 @@ export default function DrillRunner({
     const following = retry?.card ?? fresh;
     if (!following) {
       setFinished(true);
-      saveProgress();
+      void saveProgress();
       return;
     }
     setIsRetry(!!retry);
@@ -549,65 +948,40 @@ export default function DrillRunner({
   }
 
   if (finished) {
-    // Accent slips are left out of the score, the same way /progress counts accuracy.
-    const counted = total - slips;
-    const score = counted ? Math.round((right / counted) * 100) : 100;
-    const struggles = saved ? drillStruggles(saved, tallies, { verbs: RESULT_VERBS, items: RESULT_ITEMS }) : null;
-    const earned = [...badges, ...streakBadges];
-    // Celebrate a strong score or a new badge, not every finished drill.
-    const celebrate = score >= CELEBRATE_SCORE || earned.length > 0;
-    // The confetti sits outside the card: the card's pop-in transform would otherwise trap it inside.
     return (
-      <>
-        {celebrate && <Confetti />}
-        <section className="animate-pop-in mx-auto max-w-xl space-y-4 rounded-xl border border-t-4 border-stone-200 border-t-accent-500 bg-white p-6 text-center dark:border-stone-800 dark:bg-stone-900">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-accent-800 dark:text-accent-300">
-            {score >= 90 ? "¡Excelente!" : score >= CELEBRATE_SCORE ? "¡Muy bien!" : score >= 60 ? "¡Vas bien!" : "¡Sigue practicando!"}
-          </h2>
-          <p className="font-display text-5xl font-semibold tabular-nums text-accent-700 dark:text-accent-300">{score}%</p>
-          <p className="text-lg">
-            {right} of {counted} answers correct
-          </p>
-          {slips > 0 && (
-            <p className="text-amber-800 dark:text-amber-300">
-              {slips} accent {slips === 1 ? "slip" : "slips"}, not counted in the score
-            </p>
-          )}
-          {bestStreak >= 3 && <p className="text-stone-600 dark:text-stone-400">Best streak: {bestStreak} in a row</p>}
-          {earned.length > 0 && (
-            <div className="space-y-2 rounded-xl border border-stone-200 p-3 text-left dark:border-stone-700">
-              <p className="font-semibold">{earned.length === 1 ? "You earned a badge!" : "You earned new badges!"}</p>
-              <ul className="space-y-2">
-                {earned.map((badge) => (
-                  <li key={badge.id} className="flex items-center gap-3">
-                    <BadgeArt badge={badge} size={44} />
-                    <span>
-                      <span className="block font-medium">{badge.title}</span>
-                      <span className="block text-sm text-stone-500">{badge.detail}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {right < counted && retry && (
-            <p className="text-sm text-stone-500">Questions you missed came back, so they count more than once.</p>
-          )}
-          {struggles && struggles.verbs.length + struggles.items.length > 0 && (
-            <div className="space-y-2 pt-2">
-              <h3 className="text-left font-semibold">Keeps tripping you up</h3>
-              <StruggleList verbs={struggles.verbs} items={struggles.items} onPractice={onPractice} />
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={onStop}
-            className="h-11 rounded-xl bg-accent-700 px-6 font-medium text-white transition hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
-          >
-            Done
-          </button>
-        </section>
-      </>
+      <ResultsScreen
+        right={right}
+        total={total}
+        slips={slips}
+        bestStreak={bestStreak}
+        earned={[...badges, ...streakBadges]}
+        retry={retry}
+        struggles={saved ? drillStruggles(saved, tallies, { verbs: RESULT_VERBS, items: RESULT_ITEMS }) : null}
+        onPractice={onPractice}
+        onStop={onStop}
+      />
+    );
+  }
+
+  const locked = !!result || revealed;
+  let answerArea;
+  if (card.flashcard) {
+    answerArea = (
+      <FlashcardArea
+        card={{ ...card, flashcard: card.flashcard }}
+        revealed={revealed}
+        onReveal={() => setRevealed(true)}
+        onGrade={selfGrade}
+        showRef={showRef}
+        knewRef={knewRef}
+        about={reportAbout()}
+      />
+    );
+  } else if (card.choices) {
+    answerArea = <ChoiceButtons choices={card.choices} chosen={input} answered={!!result} onChoose={submit} />;
+  } else {
+    answerArea = (
+      <AnswerForm card={card} input={input} locked={locked} inputRef={inputRef} onInput={setInput} onSubmit={() => submit(input)} onInsert={insertLetter} />
     );
   }
 
@@ -627,246 +1001,11 @@ export default function DrillRunner({
       <SessionProgress done={done} planned={planned} />
 
       <section className="rounded-xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
-        {card.badge ? (
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
-            {/* A tense takes its mood's color, as on the verb pages, so a change of tense stands out from card to card. */}
-            <span
-              style={tenseMood ? moodHue(tenseMood) : undefined}
-              className="rounded-md bg-accent-100 px-2.5 py-1 text-lg font-bold text-accent-900 dark:bg-accent-950 dark:text-accent-200"
-            >
-              {card.badge}
-            </span>
-            {card.person && (
-              <span
-                className="rounded-md border border-stone-300 px-2.5 py-1 text-lg font-bold text-stone-800 dark:border-stone-600 dark:text-stone-100"
-              >
-                {card.person}
-              </span>
-            )}
-            {card.context}
-          </p>
-        ) : (
-          <p className="text-sm text-stone-500">{card.context}</p>
-        )}
-        <div className="mt-3 flex items-start justify-between gap-2">
-          <h2 lang={card.titleIsSpanish ? "es" : "en"} className="text-2xl font-semibold tracking-tight">
-            {titleSentence ?? card.title}
-          </h2>
-          {/* Only Spanish that's already on screen: speaking the answer early would give it away. */}
-          {titleSentence ? <SpeakButton text={titleSentence} /> : canGiveUp && card.titleIsSpanish && <SpeakButton text={card.title} />}
-        </div>
-        {card.subtitle && <p className="text-stone-600 dark:text-stone-400">{card.subtitle}</p>}
-        {card.dictation && (
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => speak(card.answers[0])}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-accent-600 px-5 font-medium text-accent-800 transition hover:bg-accent-50 dark:text-accent-300 dark:hover:bg-accent-950"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                <path d="M7 4v16l13-8z" />
-              </svg>
-              Play
-            </button>
-            <button
-              type="button"
-              onClick={() => speak(card.answers[0], SLOW_RATE)}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-stone-300 px-5 font-medium transition hover:border-accent-600 dark:border-stone-700"
-            >
-              Slower
-            </button>
-          </div>
-        )}
-        {card.example && (
-          <div className="mt-3 flex items-start justify-between gap-2 border-l-2 border-stone-300 pl-3 text-stone-600 dark:border-stone-700 dark:text-stone-400">
-            <p>
-              <span lang="es" className="block font-medium text-stone-800 dark:text-stone-200">
-                {exampleSentence ?? card.example.es}
-              </span>
-              {card.example.en}
-            </p>
-            {exampleSentence && <SpeakButton text={exampleSentence} />}
-          </div>
-        )}
-        <p className="mt-4 text-lg font-medium">{card.ask}</p>
+        <CardPrompt card={card} titleSentence={titleSentence} exampleSentence={exampleSentence} canGiveUp={canGiveUp} />
 
-        {card.flashcard ? (
-          <div className="mt-4 space-y-3">
-            {revealed ? (
-              <>
-                <div role="status" className="rounded-lg border border-stone-200 px-4 py-3 dark:border-stone-700">
-                  <p className="flex items-center justify-between gap-2">
-                    <span lang={card.english ? "en" : "es"} className="text-xl font-semibold">
-                      {card.shown}
-                    </span>
-                    {!card.english && <SpeakButton text={card.shown} />}
-                  </p>
-                  {card.flashcard.note && <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{card.flashcard.note}</p>}
-                  {card.flashcard.example && (
-                    <div className="mt-3 flex items-start justify-between gap-2 border-l-2 border-stone-300 pl-3 text-stone-600 dark:border-stone-700 dark:text-stone-400">
-                      <p>
-                        <span lang="es" className="block font-medium text-stone-800 dark:text-stone-200">
-                          {card.flashcard.example.es}
-                        </span>
-                        {card.flashcard.example.en}
-                      </p>
-                      <SpeakButton text={card.flashcard.example.es} />
-                    </div>
-                  )}
-                </div>
-                {card.flashcard.tables?.map((table) => (
-                  <MissedTense key={table.tense} table={table} />
-                ))}
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => selfGrade(false)}
-                    className="h-11 rounded-xl border border-stone-300 font-medium transition hover:border-accent-600 dark:border-stone-700"
-                  >
-                    Didn&apos;t know
-                  </button>
-                  <button
-                    ref={knewRef}
-                    type="button"
-                    onClick={() => selfGrade(true)}
-                    className="h-11 rounded-xl bg-accent-700 font-medium text-white transition hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
-                  >
-                    Knew it
-                  </button>
-                </div>
-                <ReportProblem key={card.id} about={reportAbout()} />
-              </>
-            ) : (
-              <button
-                ref={showRef}
-                type="button"
-                onClick={() => setRevealed(true)}
-                className="h-11 w-full rounded-xl bg-accent-700 font-medium text-white transition hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
-              >
-                Show answer
-              </button>
-            )}
-          </div>
-        ) : card.choices ? (
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {card.choices.map((choice) => (
-              <button
-                key={choice}
-                type="button"
-                disabled={!!result}
-                onClick={() => submit(choice)}
-                className={`min-h-12 rounded-xl border px-3 py-2 text-lg font-medium transition hover:border-accent-600 disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 ${
-                  input === choice ? "border-accent-600" : "border-stone-300"
-                }`}
-              >
-                {choice}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <form
-            className="mt-4 space-y-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              submit(input);
-            }}
-          >
-            <label htmlFor="drill-answer" className="sr-only">
-              Your answer
-            </label>
-            <input
-              id="drill-answer"
-              ref={inputRef}
-              lang={card.english ? "en" : "es"}
-              type="text"
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              value={input}
-              readOnly={!!result || revealed}
-              // A phone's autocorrect can land after Enter. Once graded, the box keeps what was graded, so the screen
-              // and any report show that instead of a correction that came too late.
-              onChange={(e) => {
-                if (!result && !revealed) setInput(e.target.value);
-              }}
-              className="h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-lg outline-none transition focus:border-accent-600 focus:ring-2 focus:ring-accent-600/30 dark:border-stone-700 dark:bg-stone-950"
-            />
-            {!card.english && (
-              <div className="grid grid-cols-7 gap-1.5">
-                {SPECIAL_LETTERS.map((letter) => (
-                  <button
-                    key={letter}
-                    type="button"
-                    disabled={!!result || revealed}
-                    onClick={() => insertLetter(letter)}
-                    aria-label={`Insert ${letter}`}
-                    className="h-11 rounded-lg border border-stone-200 font-medium transition hover:border-accent-600 disabled:opacity-40 dark:border-stone-700"
-                  >
-                    {letter}
-                  </button>
-                ))}
-              </div>
-            )}
-            {!result && !revealed && (
-              <button
-                type="submit"
-                disabled={!input.trim()}
-                className="h-11 w-full rounded-xl bg-accent-700 font-medium text-white transition hover:bg-accent-800 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Check
-              </button>
-            )}
-          </form>
-        )}
+        {answerArea}
 
-        {card.writing && revealed && (
-          <div className="mt-4 space-y-3">
-            <div role="status" className="rounded-lg border border-stone-200 px-4 py-3 dark:border-stone-700">
-              <p className="text-sm text-stone-500">One good answer</p>
-              {card.english ? (
-                <p lang="en" className="text-lg font-semibold">
-                  {card.shown}
-                </p>
-              ) : (
-                // In Spanish the difference is often one word or an accent, so the words that differ are underlined.
-                <div className="flex items-start justify-between gap-2 font-semibold">
-                  <DictationAnswer input={input} card={card} />
-                  <SpeakButton text={card.shown} />
-                </div>
-              )}
-              {!card.english && accentTrap(card, input) && (
-                <p className="mt-1 text-sm">
-                  <span lang="es" className="font-semibold">
-                    {accentTrap(card, input)}
-                  </span>{" "}
-                  is a different word, so here the accent changes the meaning.
-                </p>
-              )}
-              {usage && <p className="mt-1 text-sm">{usage}</p>}
-            </div>
-            <p className="text-sm text-stone-600 dark:text-stone-400">
-              Yours doesn&apos;t match exactly{card.english ? "" : ". Words that differ from this answer are underlined"}, but it can still be right. Count it if it
-              means the same thing.
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => selfGrade(false)}
-                className="h-11 rounded-xl border border-stone-300 font-medium transition hover:border-accent-600 dark:border-stone-700"
-              >
-                Missed it
-              </button>
-              <button
-                type="button"
-                onClick={() => selfGrade(true)}
-                className="h-11 rounded-xl bg-accent-700 font-medium text-white transition hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
-              >
-                Mine works
-              </button>
-            </div>
-            <ReportProblem key={card.id} about={reportAbout(input)} />
-          </div>
-        )}
+        {card.writing && revealed && <WritingCompare card={card} input={input} usage={usage} onGrade={selfGrade} about={reportAbout(input)} />}
 
         {!result && !revealed && !card.flashcard && canGiveUp && (
           <button type="button" onClick={() => record("wrong", "")} className="mt-3 min-h-10 w-full text-sm text-stone-600 underline dark:text-stone-400">
