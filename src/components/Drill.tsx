@@ -229,7 +229,8 @@ async function loadTodayPlan(rare: Set<string>): Promise<Today> {
   if (!progressEnabled()) return { status: "signedOut" };
   try {
     const { prepareToday } = await import("@/lib/today");
-    const plan = await prepareToday(rare);
+    // Read from storage: this runs on arrival, when the first render may not have the level yet.
+    const plan = await prepareToday(rare, storedLevel());
     return plan ? { status: "ready", ...plan } : { status: "signedOut" };
   } catch (err) {
     console.error("Couldn't load today's review", err);

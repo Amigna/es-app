@@ -16,12 +16,17 @@ export interface LevelInfo {
   tenses: TenseId[];
   /** How many of the most common verbs the "Most common" choice covers. */
   commonVerbs: number;
+  /**
+   * How many of the most common verbs Today's review may ask from their meaning alone. Beginners know fewer verbs, and
+   * often one way each, so only the ones they use constantly. Missing means any verb.
+   */
+  recallVerbs?: number;
   pool: VerbPool;
 }
 
 /** Each level adds to the one before, in the order most courses teach the tenses. */
 export const LEVELS: LevelInfo[] = [
-  { id: "A1", name: "Beginner", hint: "New to Spanish, or know a few words", tenses: ["present"], commonVerbs: 30, pool: "common" },
+  { id: "A1", name: "Beginner", hint: "New to Spanish, or know a few words", tenses: ["present"], commonVerbs: 30, recallVerbs: 30, pool: "common" },
   {
     id: "A2",
     name: "Elementary",
@@ -29,6 +34,7 @@ export const LEVELS: LevelInfo[] = [
     tenses: ["present", "preterite", "imperfect"],
     // The home page's essential verbs, ESSENTIAL_COUNT in verbs.ts. Not imported, to keep the verb list out of this file's bundle.
     commonVerbs: 135,
+    recallVerbs: 50,
     pool: "common",
   },
   {

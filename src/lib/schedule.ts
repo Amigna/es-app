@@ -113,6 +113,14 @@ export const RECALL_STABILITY = MASTERED_DAYS;
  */
 export const RECALL_VERB_ANSWERS = 10;
 
+/** At most this share of a day's reviews is asked from the meaning, the most solid first, so it stays a change of pace. */
+export const RECALL_SHARE = 0.2;
+
+export interface TodayOptions {
+  /** Verbs that may be asked from their meaning, by level (see `recallVerbs` in level.ts). Missing means any. */
+  recallVerbs?: ReadonlySet<string>;
+}
+
 /** At most this many days' worth of reviews stay overdue. More than that is pushed forward by `spreadPile`. */
 export const PILE_DAYS = 2;
 
@@ -142,7 +150,11 @@ export const reviewsLeft = (reviewsPerDay: number, reviewsDone: number) => Math.
  * `due` must hold at least one more item than `reviewsPerDay` when that many are due, so the pause can be told apart
  * from a day that's exactly full.
  */
-export function pickToday({ due, seen, newDone, reviewsDone, reviewsPerDay, newPerDay, wanted, stability = {}, verbAnswers = {} }: TodayData, order: string[]) {
+export function pickToday(
+  { due, seen, newDone, reviewsDone, reviewsPerDay, newPerDay, wanted, stability = {}, verbAnswers = {} }: TodayData,
+  order: string[],
+  { recallVerbs }: TodayOptions = {},
+) {
   const started = new Set(seen);
   const known = new Set(order);
   const queue = [...new Set([...wanted.filter((item) => known.has(item)), ...order])];
@@ -153,12 +165,24 @@ export function pickToday({ due, seen, newDone, reviewsDone, reviewsPerDay, newP
     reviews,
     fresh: paused ? [] : queue.filter((item) => !started.has(item)).slice(0, Math.max(0, newPerDay - newDone)),
     paused,
-    /** Reviews to ask from the verb's meaning: verb tenses at RECALL_STABILITY or more, of verbs answered right RECALL_VERB_ANSWERS times. */
-    recall: reviews.filter(
-      (item) =>
-        item.startsWith("verb:") &&
-        (stability[item] ?? 0) >= RECALL_STABILITY &&
-        (verbAnswers[item.split(":")[1]] ?? 0) >= RECALL_VERB_ANSWERS,
-    ),
+    recall: recallItems(reviews, stability, verbAnswers, recallVerbs),
   };
+}
+
+/**
+ * Reviews to ask from the verb's meaning: verb tenses at RECALL_STABILITY or more, of verbs answered right
+ * RECALL_VERB_ANSWERS times and allowed at the level, up to RECALL_SHARE of the reviews, the most stable first.
+ */
+function recallItems(reviews: string[], stability: Record<string, number>, verbAnswers: Record<string, number>, allowed?: ReadonlySet<string>) {
+  const ready = reviews.filter((item) => {
+    const [source, inf] = item.split(":");
+    return (
+      source === "verb" &&
+      (stability[item] ?? 0) >= RECALL_STABILITY &&
+      (verbAnswers[inf] ?? 0) >= RECALL_VERB_ANSWERS &&
+      (!allowed || allowed.has(inf))
+    );
+  });
+  ready.sort((a, b) => stability[b] - stability[a]);
+  return ready.slice(0, Math.round(reviews.length * RECALL_SHARE));
 }

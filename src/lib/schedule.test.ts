@@ -4,6 +4,7 @@ import type { Answer } from "./progress";
 import {
   MASTERED_DAYS,
   PILE_DAYS,
+  RECALL_SHARE,
   RECALL_STABILITY,
   RECALL_VERB_ANSWERS,
   addDays,
@@ -178,6 +179,22 @@ describe("pickToday", () => {
     const stability = { "verb:volver:preterite": 60 };
     assert.deepEqual(pickToday({ ...data, due, stability, verbAnswers: { volver: RECALL_VERB_ANSWERS - 1 } }, order).recall, []);
     assert.deepEqual(pickToday({ ...data, due, stability }, order).recall, []);
+  });
+
+  it("asks at most a fifth of the reviews from the meaning, the most stable first", () => {
+    const due = Array.from({ length: 10 }, (_, i) => `verb:v${i}:present`);
+    const stability = Object.fromEntries(due.map((item, i) => [item, RECALL_STABILITY + i]));
+    const verbAnswers = Object.fromEntries(due.map((_, i) => [`v${i}`, 50]));
+    assert.equal(RECALL_SHARE, 0.2);
+    assert.deepEqual(pickToday({ ...data, due, stability, verbAnswers }, order).recall, ["verb:v9:present", "verb:v8:present"]);
+  });
+
+  it("keeps the infinitive for verbs the level doesn't ask from the meaning", () => {
+    const due = ["verb:volver:preterite", "verb:ser:present", "a", "b", "c"];
+    const stability = { "verb:volver:preterite": 60, "verb:ser:present": 30 };
+    const verbAnswers = { volver: 50, ser: 50 };
+    const today = pickToday({ ...data, due, stability, verbAnswers }, order, { recallVerbs: new Set(["ser"]) });
+    assert.deepEqual(today.recall, ["verb:ser:present"]);
   });
 
   it("counts new items already done today", () => {
