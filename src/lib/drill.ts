@@ -99,6 +99,8 @@ export interface Card {
   context?: string;
   /** Who the verb is for, shown beside the badge so it stays visible when a phone keyboard covers the prompt below. */
   person?: string;
+  /** The form to write, like masculine plural, as a colored tag beside the badge, so it can't pass for a translation. */
+  form?: { label: string; gender: "m" | "f" };
   title: string;
   titleIsSpanish: boolean;
   subtitle?: string;

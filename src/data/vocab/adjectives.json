@@ -1004,7 +1004,7 @@
   {"es":"caribe","en":"Caribbean","ex":{"es":"El mar Caribe tiene aguas muy claras.","en":"The Caribbean Sea has very clear water."}},
   {"es":"tercero","en":"third","ex":{"es":"Es la tercera vez que te llamo.","en":"It's the third time I've called you."}},
   {"es":"adorable","en":"adorable","ex":{"es":"Tu perrito es adorable.","en":"Your puppy is adorable."}},
-  {"es":"embarazado","en":"pregnant (not embarrassed)","ex":{"es":"Mi hermana está embarazada de gemelos.","en":"My sister is pregnant with twins."}},
+  {"es":"embarazado","en":"pregnant (not embarrassed)","feminineOnly":true,"ex":{"es":"Mi hermana está embarazada de gemelos.","en":"My sister is pregnant with twins."}},
   {"es":"grandioso","en":"magnificent, grand","ex":{"es":"La vista desde la montaña es grandiosa.","en":"The view from the mountain is magnificent."}},
   {"es":"sexual","en":"sexual","ex":{"es":"La educación sexual es parte de la clase de ciencias.","en":"Sex education is part of science class."}},
   {"es":"cuarto","en":"fourth","ex":{"es":"Es la cuarta vez que lo intento.","en":"It's the fourth time I've tried."}},

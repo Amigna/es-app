@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { blankCard, blankDeck, listedWordCard, otherWay, dictationCard, dictationDeck, flashcardDeck, studyCards, newItemOrder, reviewCard, reviewDeck, verbPracticeDeck, vocabDeck, writingCard, writingDeck, type VocabOptions } from "./card-decks";
-import { accentTrap, englishAnswers, englishCore, gradeCard, otherMeanings, rightNote, type Card } from "./drill";
+import { accentTrap, englishAnswers, englishCore, gradeCard, otherMeanings, rightNote, wrongNote, type Card } from "./drill";
 import { DEFAULT_SETTINGS, NOUN_TOPICS, parseSettings } from "./drill-settings";
 import { schedulable } from "./schedule";
 import { SENTENCE_BANK } from "./sentence-data";
@@ -192,6 +192,25 @@ describe("adjectives in Spanish", () => {
     assert.equal(gradeCard(card, "bonitos"), "wrong");
     assert.equal(card.shown, "bonito");
     assert.equal(gradeCard(listedWordCard("adjective:trabajador", "toSpanish")!, "trabajadora"), "correct");
+  });
+});
+
+describe("adjective agreement", () => {
+  it("tags the form asked in its gender, and says so when the meaning is typed instead", () => {
+    const plural = listedWordCard("adjective:bonito", "agreement", () => 0.6)!;
+    assert.deepEqual(plural.form, { label: "masculine plural", gender: "m" });
+    assert.equal(gradeCard(plural, "bonitos"), "correct");
+    assert.match(wrongNote(plural, "pretty") ?? "", /not a translation/);
+    assert.equal(wrongNote(plural, "bonitas"), null);
+    assert.equal(listedWordCard("adjective:bonito", "agreement", () => 0.3)!.form?.gender, "f");
+  });
+
+  it("leaves out words only said of women", () => {
+    assert.equal(listedWordCard("adjective:embarazado", "agreement"), null);
+    assert.equal(reviewCard("vocab:adjective:embarazado:agreement", SENTENCE_BANK, new Set()), null);
+    const next = vocabDeck(options({ kinds: ["agreement"], wordTypes: ["adjective"] }), () => 0.5);
+    for (let i = 0; i < 300; i++) assert.notEqual(next()!.title, "embarazado");
+    for (const a of ADJECTIVES.filter((x) => x.feminineOnly)) assert.equal(listedWordCard(`adjective:${a.es}`, "toSpanish")!.answers.includes(a.es), true);
   });
 });
 

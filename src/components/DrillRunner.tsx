@@ -11,6 +11,7 @@ import { TenseCard, moodHue } from "@/components/ConjugationView";
 import { RuleCard } from "@/components/GuideSections";
 import ReportProblem from "@/components/ReportProblem";
 import SpeakButton from "@/components/SpeakButton";
+import { GENDER_HUES } from "@/components/WordList";
 import { conjugate } from "@/lib/conjugation/engine";
 import { markVerb } from "@/lib/conjugation/regular";
 import { TENSES } from "@/lib/conjugation/types";
@@ -422,6 +423,15 @@ function CardPrompt({
           {card.person && (
             <span className="rounded-md border border-stone-300 px-2.5 py-1 text-lg font-bold text-stone-800 dark:border-stone-600 dark:text-stone-100">
               {card.person}
+            </span>
+          )}
+          {/* A form to write, in the word lists' gender colors, so it doesn't read as one more translation on a fast review. */}
+          {card.form && (
+            <span
+              style={{ "--hue": GENDER_HUES[card.form.gender] } as CSSProperties}
+              className="rounded-md bg-accent-600 px-2.5 py-1 text-lg font-bold text-white dark:bg-accent-500 dark:text-stone-950"
+            >
+              {card.form.label}
             </span>
           )}
           {card.context}

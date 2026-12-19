@@ -29,6 +29,9 @@ const GENDER = {
   f: { hue: 35, label: "feminine" },
 } as const;
 
+/** The same colors for a form asked in a drill, like masculine plural. */
+export const GENDER_HUES = { m: GENDER.m.hue, f: GENDER.f.hue } as const;
+
 function Headword({ word, gender }: { word: string; gender?: "m" | "f" }) {
   const space = word.indexOf(" ");
   if (!gender || space < 0) return word;

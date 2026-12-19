@@ -65,6 +65,8 @@ export interface Adjective {
   ex: Example;
   /** Feminine form when it isn't just -o -> -a or unchanged: trabajadora. */
   feminine?: string;
+  /** Only ever said of women, like embarazada: kept out of the agreement drill, which would ask for embarazados. */
+  feminineOnly?: boolean;
 }
 
 export interface Adverb {

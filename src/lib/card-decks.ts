@@ -110,8 +110,8 @@ const allWords = () => [
 
 const FORM_NAMES = ["masculine singular", "feminine singular", "masculine plural", "feminine plural"];
 
-/** Adjectives worth drilling: ones where the forms actually differ. */
-const agreeingAdjectives = () => ADJECTIVES.filter((a) => new Set(adjectiveForms(a)).size > 1);
+/** Adjectives worth drilling: ones where the forms actually differ, and all four make sense (no embarazados). */
+const agreeingAdjectives = () => ADJECTIVES.filter((a) => !a.feminineOnly && new Set(adjectiveForms(a)).size > 1);
 
 function toSpanishCard(word: Word, everyWord: Word[]): Card {
   // Any word sharing a core meaning is correct: "bus" can't tell the learner whether autobús or guagua is meant.
@@ -203,12 +203,15 @@ function agreementCard(adjective: Adjective, random: Random): Card {
   return {
     id: `agree:${adjective.es}:${slot}`,
     badge: "Adjective agreement",
+    form: { label: FORM_NAMES[slot], gender: slot % 2 === 0 ? "m" : "f" },
     title: adjective.es,
     titleIsSpanish: true,
     subtitle: adjective.en,
-    ask: `Form for ${FORM_NAMES[slot]}`,
+    ask: `Change the ending, don't translate: ${FORM_NAMES[slot]}`,
     answers: [forms[slot]],
     shown: forms[slot],
+    // Typing the meaning is the usual slip on a quick review, so say what the card wanted.
+    wrongNotes: [{ answers: englishAnswers(adjective.en), note: `This one asks for a form, not a translation: ${adjective.es} made ${FORM_NAMES[slot]}.` }],
     track: vocabTrack("adjective", adjective.es, "agreement"),
   };
 }
@@ -532,8 +535,8 @@ function vocabReviewCard(type: string, es: string, kind: string, random: Random)
   }
   const noun = type === "noun" ? NOUNS.find((n) => n.es === es) : undefined;
   const adjective = type === "adjective" ? ADJECTIVES.find((a) => a.es === es) : undefined;
+  if (kind === "agreement") return adjective && agreeingAdjectives().includes(adjective) ? agreementCard(adjective, random) : null;
   if (kind === "gender") return noun ? genderCard(noun) : null;
-  if (kind === "agreement") return adjective ? agreementCard(adjective, random) : null;
   const everyWord = allWords();
   const word = everyWord.find((w) => w.type === type && w.es === es);
   if (!word) return null;
