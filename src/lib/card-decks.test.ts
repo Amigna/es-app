@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { blankCard, blankDeck, listedWordCard, otherWay, dictationCard, dictationDeck, flashcardDeck, studyCards, newItemOrder, reviewCard, reviewDeck, verbPracticeDeck, vocabDeck, writingCard, writingDeck, type VocabOptions } from "./card-decks";
+import { blankCard, blankDeck, listedWordCard, otherWay, dictationCard, dictationDeck, flashcardDeck, studyCards, newItemOrder, phraseChoiceCard, reviewCard, reviewDeck, verbPracticeDeck, vocabDeck, writingCard, writingDeck, type VocabOptions } from "./card-decks";
 import { accentTrap, englishAnswers, englishCore, gradeCard, otherMeanings, rightNote, wrongNote, type Card } from "./drill";
 import { DEFAULT_SETTINGS, NOUN_TOPICS, parseSettings } from "./drill-settings";
 import { schedulable } from "./schedule";
@@ -570,7 +570,16 @@ describe("flashcardDeck", () => {
 
   it("carries a phrase's note to the answer side", () => {
     const card = all(flashcardDeck({ side: "toEnglish", types: ["phrase"], topics: [] })).find((c) => c.title === "¿Qué bolá?");
-    assert.equal(card?.flashcard?.note, "Cuban slang, very informal");
+    assert.equal(card?.flashcard?.note, "Slang, very informal. Used in Cuba.");
+  });
+
+  it("says where a phrase is heard, with or without a note, on flashcards and review choices", () => {
+    const flash = (es: string) => all(flashcardDeck({ side: "toEnglish", types: ["phrase"], topics: [] })).find((c) => c.title === es);
+    assert.equal(flash("¡Wepa!")?.flashcard?.note, "Used in Puerto Rico.");
+    assert.equal(flash("Me choca.")?.flashcard?.note, "Chocar is to crash, and in Mexico also to annoy: me choca esperar. Used in Mexico.");
+    assert.equal(flash("Gracias.")?.flashcard?.note, undefined);
+    const choice = phraseChoiceCard(PHRASES.find((p) => p.es === "¡Pura vida!")!, "toEnglish", () => 0);
+    assert.match(choice.explain ?? "", /Used in Costa Rica\.$/);
   });
 });
 

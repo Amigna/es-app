@@ -103,6 +103,8 @@ export interface Phrase {
   en: string;
   topic: string;
   note?: string;
+  /** Countries where the phrase is mostly heard, like a noun's `where`. Left off for phrases used everywhere. */
+  where?: Region[];
 }
 
 export const NOUNS = nounsRaw as Noun[];

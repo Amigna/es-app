@@ -73,6 +73,16 @@ const smallWord = (w: SmallWord): Word => ({ ...plainWord("small")(w), accepted:
 /** Bonita is as right as bonito for "pretty", so the feminine is accepted too. The list's masculine form is shown. */
 const adjectiveWord = (a: Adjective): Word => ({ ...plainWord("adjective")(a), accepted: [...new Set(adjectiveForms(a).slice(0, 2))] });
 
+/** A phrase's note with where it's heard, since cards don't show `where` on its own: "Informal. Used in Mexico." */
+export function phraseNote(phrase: Phrase): string | undefined {
+  if (!phrase.where) return phrase.note;
+  const used = `Used in ${phrase.where.join(", ")}.`;
+  if (!phrase.note) return used;
+  return `${phrase.note}${/[.!?…]$/.test(phrase.note) ? "" : "."} ${used}`;
+}
+
+const phraseWord = (p: Phrase): Word => ({ ...plainWord("phrase")(p), note: phraseNote(p) });
+
 const CHOICES = 4;
 
 /**
@@ -97,7 +107,7 @@ export function phraseChoiceCard(phrase: Phrase, side: FlashSide, random: Random
     answers: [answer],
     shown: answer,
     choices: shuffled([answer, ...wrong], random),
-    ...(phrase.note ? { explain: phrase.note } : {}),
+    ...(phraseNote(phrase) ? { explain: phraseNote(phrase) } : {}),
     track: vocabTrack("phrase", phrase.es, side),
   };
 }
@@ -292,7 +302,7 @@ function chosenWords(types: CardType[], topics: string[], level: Level | null | 
     ...leveled("adjective", ADJECTIVES).map(adjectiveWord),
     ...leveled("adverb", ADVERBS).map(plainWord("adverb")),
     ...leveled("small", SMALL_WORDS).map(smallWord),
-    ...(has("phrase") ? PHRASES.map(plainWord("phrase")) : []),
+    ...(has("phrase") ? PHRASES.map(phraseWord) : []),
   ];
 }
 
@@ -535,7 +545,7 @@ export function dictationDeck(bank: SentenceBank, verbs: Verb[], tenses: TenseId
 function vocabReviewCard(type: string, es: string, kind: string, random: Random): Card | null {
   if (type === "phrase") {
     const phrase = PHRASES.find((p) => p.es === es);
-    return phrase ? flashcard(plainWord("phrase")(phrase), kind === "toSpanish" ? "toSpanish" : "toEnglish") : null;
+    return phrase ? flashcard(phraseWord(phrase), kind === "toSpanish" ? "toSpanish" : "toEnglish") : null;
   }
   const noun = type === "noun" ? NOUNS.find((n) => n.es === es) : undefined;
   const adjective = type === "adjective" ? ADJECTIVES.find((a) => a.es === es) : undefined;

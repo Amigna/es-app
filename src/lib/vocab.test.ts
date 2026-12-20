@@ -146,7 +146,7 @@ describe("vocabulary data", () => {
   });
 
   it("names regions from the fixed list, once each", () => {
-    for (const n of NOUNS) {
+    for (const n of [...NOUNS, ...PHRASES]) {
       if (n.where === undefined) continue;
       assert.ok(n.where.length > 0, n.es);
       assert.equal(new Set(n.where).size, n.where.length, n.es);
