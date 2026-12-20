@@ -24,6 +24,7 @@ import {
   type Example,
   type Noun,
   type Phrase,
+  type SmallWord,
 } from "./vocab";
 
 // Decks for the vocabulary and fill-in-the-blank drills. Imported on demand because it pulls in the word lists.
@@ -66,6 +67,9 @@ const plainWord =
   (type: CardType) =>
   (w: { es: string; en: string; ex?: Example; note?: string }): Word => ({ es: w.es, en: w.en, type, accepted: [w.es], shown: w.es, ex: w.ex, note: w.note });
 
+/** A small word, taking its `also` answers too: contra for "against, opposed to". */
+const smallWord = (w: SmallWord): Word => ({ ...plainWord("small")(w), accepted: [w.es, ...(w.also ?? [])] });
+
 /** Bonita is as right as bonito for "pretty", so the feminine is accepted too. The list's masculine form is shown. */
 const adjectiveWord = (a: Adjective): Word => ({ ...plainWord("adjective")(a), accepted: [...new Set(adjectiveForms(a).slice(0, 2))] });
 
@@ -105,7 +109,7 @@ const allWords = () => [
   ...NOUNS.map(nounWord),
   ...ADJECTIVES.map(adjectiveWord),
   ...ADVERBS.map(plainWord("adverb")),
-  ...SMALL_WORDS.map(plainWord("small")),
+  ...SMALL_WORDS.map(smallWord),
 ];
 
 const FORM_NAMES = ["masculine singular", "feminine singular", "masculine plural", "feminine plural"];
@@ -228,7 +232,7 @@ export function vocabDeck({ kinds, wordTypes, topics, level }: VocabOptions, ran
     ...nouns.map(nounWord),
     ...adjectives.map(adjectiveWord),
     ...adverbs.map(plainWord("adverb")),
-    ...smallWords.map(plainWord("small")),
+    ...smallWords.map(smallWord),
   ];
   const everyWord = allWords();
   const genderNouns = nouns.filter(inGenderDrill);
@@ -287,7 +291,7 @@ function chosenWords(types: CardType[], topics: string[], level: Level | null | 
       .map(nounWord),
     ...leveled("adjective", ADJECTIVES).map(adjectiveWord),
     ...leveled("adverb", ADVERBS).map(plainWord("adverb")),
-    ...leveled("small", SMALL_WORDS).map(plainWord("small")),
+    ...leveled("small", SMALL_WORDS).map(smallWord),
     ...(has("phrase") ? PHRASES.map(plainWord("phrase")) : []),
   ];
 }

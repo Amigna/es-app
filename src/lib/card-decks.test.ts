@@ -195,6 +195,22 @@ describe("adjectives in Spanish", () => {
   });
 });
 
+describe("small words' extra answers", () => {
+  it("accept contra for en contra de, but not the reverse or a made-up mix", () => {
+    const card = listedWordCard("small:en contra de", "toSpanish")!;
+    assert.equal(gradeCard(card, "contra"), "correct");
+    assert.equal(gradeCard(card, "en contra de"), "correct");
+    assert.equal(gradeCard(card, "contra de"), "wrong");
+    assert.equal(card.shown, "en contra de");
+    assert.equal(gradeCard(listedWordCard("small:contra", "toSpanish")!, "en contra de"), "wrong");
+  });
+
+  it("only name other small words", () => {
+    const spellings = new Set(SMALL_WORDS.map((w) => w.es));
+    for (const w of SMALL_WORDS) for (const a of w.also ?? []) assert.ok(spellings.has(a), `${w.es}: ${a}`);
+  });
+});
+
 describe("adjective agreement", () => {
   it("tags the form asked in its gender, and says so when the meaning is typed instead", () => {
     const plural = listedWordCard("adjective:bonito", "agreement", () => 0.6)!;

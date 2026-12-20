@@ -84,6 +84,11 @@ export interface SmallWord {
   note?: string;
   /** Other forms, shown when browsing: esta, estos, estas, or "plural sus". */
   forms?: string;
+  /**
+   * Other Spanish answers accepted when this word is asked from English: contra for "against, opposed to".
+   * Picked by hand, since matching glosses also pairs words that aren't swappable, like ante and antes de for "before".
+   */
+  also?: string[];
 }
 
 /** The spellings in a small word's forms, without the "plural" label: "plural sus" -> ["sus"]. */
