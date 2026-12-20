@@ -343,6 +343,42 @@
     ]
   },
   {
+    "slug": "un-domingo-en-casa",
+    "title": "Un domingo en casa",
+    "en": "A Sunday at home",
+    "level": "A1",
+    "place": "Honduras",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "Es domingo por la tarde en Tegucigalpa. La abuela de Andrés llama por teléfono. «¿Qué están haciendo todos ahora?», pregunta.",
+        "en": "It's Sunday afternoon in Tegucigalpa. Andrés's grandmother calls on the phone. \"What is everyone doing now?\" she asks."
+      },
+      {
+        "es": "«Papá está cocinando arroz con pollo en la cocina», dice Andrés. «Mamá está leyendo en la sala, y Paula está escuchando música en su cuarto. El bebé está durmiendo en su cama.»",
+        "en": "\"Dad is cooking chicken and rice in the kitchen,\" says Andrés. \"Mom is reading in the living room, and Paula is listening to music in her room. The baby is sleeping in his bed.\""
+      },
+      {
+        "es": "«¿Y tú, qué estás haciendo?» «Estoy jugando en el jardín con el perro. ¡Estoy muy ocupado, abuela!»",
+        "en": "\"And you, what are you doing?\" \"I'm playing in the yard with the dog. I'm very busy, Grandma!\""
+      }
+    ],
+    "words": [
+      { "es": "está cocinando", "en": "is cooking" },
+      { "es": "está leyendo", "en": "is reading" },
+      { "es": "está durmiendo", "en": "is sleeping" },
+      { "es": "sala", "en": "living room" },
+      { "es": "jardín", "en": "yard, garden" },
+      { "es": "ocupado", "en": "busy" }
+    ],
+    "questions": [
+      { "q": "¿Quién llama por teléfono?", "en": "Who calls on the phone?", "choices": ["La abuela de Andrés", "La mamá de Andrés", "Paula"], "answer": "La abuela de Andrés", "why": "La abuela de Andrés llama por teléfono." },
+      { "q": "¿Qué está haciendo el papá?", "en": "What is Dad doing?", "choices": ["Está cocinando", "Está leyendo", "Está durmiendo"], "answer": "Está cocinando", "why": "Papá está cocinando arroz con pollo. Mamá is the one reading." },
+      { "q": "¿Dónde está durmiendo el bebé?", "en": "Where is the baby sleeping?", "choices": ["En su cama", "En la sala", "En el jardín"], "answer": "En su cama", "why": "El bebé está durmiendo en su cama. Dormir changes to durmiendo." },
+      { "q": "¿Qué está haciendo Andrés?", "en": "What is Andrés doing?", "choices": ["Está jugando con el perro", "Está escuchando música", "Está cocinando"], "answer": "Está jugando con el perro", "why": "Andrés está jugando en el jardín con el perro. Paula is the one listening to music." }
+    ]
+  },
+  {
     "slug": "ropa-para-la-montana",
     "title": "Ropa para la montaña",
     "en": "Clothes for the mountains",
@@ -566,6 +602,42 @@
     ]
   },
   {
+    "slug": "el-paseo-a-la-playa",
+    "title": "El paseo a la playa",
+    "en": "The trip to the beach",
+    "level": "A2",
+    "place": "Puerto Rico",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "Hoy es sábado, y la familia de Diego va a la playa, cerca de San Juan. Son las siete de la mañana. Su mamá ya está lista, pero Diego todavía no está despierto. «¡Diego, vamos!», dice su papá. «¿Estás listo?»",
+        "en": "Today is Saturday, and Diego's family is going to the beach, near San Juan. It's seven in the morning. His mom is already ready, but Diego isn't awake yet. \"Diego, let's go!\" says his dad. \"Are you ready?\""
+      },
+      {
+        "es": "Diego es muy listo: saca buenas notas en la escuela. Pero los sábados por la mañana siempre está cansado. Su hermana Paula, en cambio, está contenta. Quiere comer un mango, pero no puede: todavía está verde.",
+        "en": "Diego is very smart: he gets good grades at school. But on Saturday mornings he's always tired. His sister Paula, on the other hand, is happy. She wants to eat a mango, but she can't: it's still unripe."
+      },
+      {
+        "es": "En la playa, el agua está fría, pero la arena está muy caliente. Papá compra pescado frito en un restaurante pequeño. «¡Qué rico está!», dice Diego. Ahora sí está despierto. «La playa nunca es aburrida», dice. Su papá está orgulloso: Diego nada muy bien y no tiene miedo del agua fría.",
+        "en": "At the beach, the water is cold, but the sand is very hot. Dad buys fried fish at a small restaurant. \"This is delicious!\" says Diego. Now he really is awake. \"The beach is never boring,\" he says. His dad is proud: Diego swims very well and isn't afraid of the cold water."
+      }
+    ],
+    "words": [
+      { "es": "está lista", "en": "is ready" },
+      { "es": "despierto", "en": "awake" },
+      { "es": "listo", "en": "ready (with estar), smart (with ser)" },
+      { "es": "está verde", "en": "is unripe" },
+      { "es": "rico", "en": "delicious (with estar), rich (with ser)" },
+      { "es": "orgulloso", "en": "proud" }
+    ],
+    "questions": [
+      { "q": "¿Quién ya está lista a las siete?", "en": "Who is already ready at seven?", "choices": ["Su mamá", "Diego", "Paula"], "answer": "Su mamá", "why": "Su mamá ya está lista: with estar, listo means ready. Diego isn't even awake yet." },
+      { "q": "¿Cómo es Diego en la escuela?", "en": "What is Diego like at school?", "choices": ["Es muy listo", "Es malo", "Es aburrido"], "answer": "Es muy listo", "why": "Diego es muy listo: saca buenas notas. With ser, listo means smart." },
+      { "q": "¿Por qué Paula no puede comer el mango?", "en": "Why can't Paula eat the mango?", "choices": ["Todavía está verde", "Está frío", "Es muy caro"], "answer": "Todavía está verde", "why": "Todavía está verde: with estar, verde means unripe, not just green." },
+      { "q": "¿Cómo está el agua?", "en": "How is the water?", "choices": ["Fría", "Caliente", "Verde"], "answer": "Fría", "why": "El agua está fría, pero la arena está muy caliente." }
+    ]
+  },
+  {
     "slug": "las-mananas-de-valentina",
     "title": "Las mañanas de Valentina",
     "en": "Valentina's mornings",
@@ -710,6 +782,42 @@
     ]
   },
   {
+    "slug": "la-bicicleta-roja",
+    "title": "La bicicleta roja",
+    "en": "The red bicycle",
+    "level": "A2",
+    "place": "Nicaragua",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "Cuando Ernesto era niño, vivía en Managua con sus padres y su hermana. Todos los días caminaba a la escuela con ella. En el camino siempre pasaban por una tienda pequeña, y en la ventana había una bicicleta roja. Ernesto siempre miraba la bicicleta y soñaba con ella.",
+        "en": "When Ernesto was a boy, he lived in Managua with his parents and his sister. Every day he walked to school with her. On the way they always went past a small store, and in the window there was a red bicycle. Ernesto always looked at the bicycle and dreamed about it."
+      },
+      {
+        "es": "Un día de diciembre, una semana antes de Navidad, la bicicleta ya no estaba en la ventana. Ernesto estaba muy triste. Esa noche no habló con nadie en la cena.",
+        "en": "One day in December, a week before Christmas, the bicycle wasn't in the window anymore. Ernesto was very sad. That night he didn't talk to anyone at dinner."
+      },
+      {
+        "es": "La mañana de Navidad, Ernesto encontró una caja muy grande debajo del árbol. Abrió la caja y gritó: ¡era la bicicleta roja! Ese día aprendió a andar en bicicleta. Se cayó tres veces, pero no lloró. Después de las vacaciones, iba a la escuela en bicicleta todos los días.",
+        "en": "On Christmas morning, Ernesto found a very big box under the tree. He opened the box and shouted: it was the red bicycle! That day he learned to ride a bike. He fell three times, but he didn't cry. After the holidays, he rode his bike to school every day."
+      }
+    ],
+    "words": [
+      { "es": "caminaba", "en": "walked (every day)" },
+      { "es": "había", "en": "there was" },
+      { "es": "soñaba con", "en": "dreamed about" },
+      { "es": "ya no", "en": "not anymore" },
+      { "es": "se cayó", "en": "fell" },
+      { "es": "andar en bicicleta", "en": "to ride a bike" }
+    ],
+    "questions": [
+      { "q": "¿Dónde vivía Ernesto cuando era niño?", "en": "Where did Ernesto live when he was a boy?", "choices": ["En Managua", "En León", "En La Habana"], "answer": "En Managua", "why": "Vivía en Managua: the imperfect describes his life back then." },
+      { "q": "¿Qué hacía Ernesto todos los días?", "en": "What did Ernesto do every day?", "choices": ["Caminaba a la escuela con su hermana", "Iba a la escuela en autobús", "Trabajaba en una tienda"], "answer": "Caminaba a la escuela con su hermana", "why": "Todos los días caminaba a la escuela: a habit, so the imperfect." },
+      { "q": "¿Por qué estaba triste Ernesto?", "en": "Why was Ernesto sad?", "choices": ["La bicicleta ya no estaba en la ventana", "Su hermana estaba enferma", "No le gustaba la Navidad"], "answer": "La bicicleta ya no estaba en la ventana", "why": "Una semana antes de Navidad, la bicicleta ya no estaba en la ventana." },
+      { "q": "¿Qué pasó la mañana de Navidad?", "en": "What happened on Christmas morning?", "choices": ["Encontró una caja debajo del árbol", "Fue a la tienda con su papá", "Su hermana le dio una bicicleta"], "answer": "Encontró una caja debajo del árbol", "why": "Ernesto encontró una caja muy grande debajo del árbol: one finished event, so the preterite." }
+    ]
+  },
+  {
     "slug": "la-tormenta",
     "title": "La tormenta",
     "en": "The storm",
@@ -743,6 +851,78 @@
       { "q": "¿Qué hacía Martina en el parque?", "en": "What was Martina doing in the park?", "choices": ["Leía un libro", "Jugaba con la pelota", "Dormía debajo de un árbol"], "answer": "Leía un libro", "why": "Martina was reading a book. Pablo was the one playing with the ball." },
       { "q": "¿Qué pasó de repente?", "en": "What happened suddenly?", "choices": ["El cielo se puso oscuro", "Llegó su mamá", "El perro se perdió"], "answer": "El cielo se puso oscuro", "why": "De repente, el cielo se puso oscuro: the preterite tells what happened and broke into the scene." },
       { "q": "¿Por qué el perro no quería caminar?", "en": "Why didn't the dog want to walk?", "choices": ["Tenía miedo de la tormenta", "Estaba cansado", "Quería jugar más"], "answer": "Tenía miedo de la tormenta", "why": "The dog was afraid of the storm." }
+    ]
+  },
+  {
+    "slug": "la-primera-cita",
+    "title": "La primera cita",
+    "en": "The first date",
+    "level": "A2",
+    "place": "Cuba",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "Isabel conoció a su esposo, Joaquín, en La Habana hace cuarenta años. Antes de conocer a Joaquín, ya sabía quién era: era el primo de su mejor amiga, y todos en la universidad sabían que era muy listo.",
+        "en": "Isabel met her husband, Joaquín, in Havana forty years ago. Before meeting Joaquín, she already knew who he was: he was her best friend's cousin, and everyone at the university knew he was very smart."
+      },
+      {
+        "es": "Joaquín quería invitar a Isabel a salir, pero estaba muy nervioso. Trató de hablar con ella tres veces, pero no pudo decir nada. Por fin, su prima habló con Isabel, y así Isabel supo la verdad: Joaquín estaba enamorado de ella.",
+        "en": "Joaquín wanted to ask Isabel out, but he was very nervous. He tried to talk to her three times, but he couldn't say a word. Finally, his cousin talked to Isabel, and that's how Isabel found out the truth: Joaquín was in love with her."
+      },
+      {
+        "es": "Isabel quería ir al cine con Joaquín, pero su papá no quiso: decía que era muy tarde. Así que tomaron un café cerca del mar y hablaron durante cuatro horas. Hoy, cuarenta años después, todavía se ríen de esa primera cita.",
+        "en": "Isabel wanted to go to the movies with Joaquín, but her dad refused: he said it was very late. So they had coffee by the sea and talked for four hours. Today, forty years later, they still laugh about that first date."
+      }
+    ],
+    "words": [
+      { "es": "conoció", "en": "met (for the first time)" },
+      { "es": "sabía", "en": "knew" },
+      { "es": "no pudo", "en": "couldn't (tried and failed)" },
+      { "es": "supo", "en": "found out" },
+      { "es": "no quiso", "en": "refused" },
+      { "es": "nervioso", "en": "nervous" }
+    ],
+    "questions": [
+      { "q": "¿Cuándo conoció Isabel a Joaquín?", "en": "When did Isabel meet Joaquín?", "choices": ["Hace cuarenta años", "Hace cuatro años", "El año pasado"], "answer": "Hace cuarenta años", "why": "Conoció a su esposo hace cuarenta años. In the preterite, conocer means met for the first time." },
+      { "q": "¿Por qué Isabel ya sabía quién era Joaquín?", "en": "Why did Isabel already know who Joaquín was?", "choices": ["Era el primo de su mejor amiga", "Era su profesor", "Vivía en su calle"], "answer": "Era el primo de su mejor amiga", "why": "Era el primo de su mejor amiga. Sabía, in the imperfect, is knowing something for a while." },
+      { "q": "¿Qué pasó cuando Joaquín trató de hablar con Isabel?", "en": "What happened when Joaquín tried to talk to Isabel?", "choices": ["No pudo decir nada", "Hablaron durante cuatro horas", "Fueron al cine"], "answer": "No pudo decir nada", "why": "No pudo decir nada: in the preterite, no poder means he tried and failed." },
+      { "q": "¿Qué pasó con el plan del cine?", "en": "What happened with the plan to go to the movies?", "choices": ["El papá de Isabel no quiso", "Joaquín no tenía dinero", "El cine estaba cerrado"], "answer": "El papá de Isabel no quiso", "why": "Su papá no quiso: in the preterite, no querer means he refused." }
+    ]
+  },
+  {
+    "slug": "un-regalo-para-mama",
+    "title": "Un regalo para mamá",
+    "en": "A present for Mom",
+    "level": "A2",
+    "place": "Colombia",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "El domingo fue el cumpleaños de la mamá de Sofía y Mateo, en Medellín. El sábado, los dos fueron al mercado a buscar un regalo. Sofía vio unas flores amarillas y las compró. Mateo encontró una caja de madera muy bonita y la compró también.",
+        "en": "Sunday was Sofía and Mateo's mom's birthday, in Medellín. On Saturday, the two of them went to the market to look for a present. Sofía saw some yellow flowers and bought them. Mateo found a very pretty wooden box and bought it too."
+      },
+      {
+        "es": "En casa, Mateo escribió una carta y la puso en la caja. Sofía buscó una foto vieja de la familia y la puso en la caja también. Su papá les preguntó: «¿Qué le van a dar a mamá?». Pero ellos no le dijeron nada: era un secreto.",
+        "en": "At home, Mateo wrote a letter and put it in the box. Sofía looked for an old family photo and put it in the box too. Their dad asked them, \"What are you going to give Mom?\" But they didn't tell him anything: it was a secret."
+      },
+      {
+        "es": "El domingo por la mañana, le dieron la caja a su mamá. Ella la abrió, leyó la carta y miró la foto mucho tiempo. «¡Me encanta!», dijo, y los abrazó a los dos. Después puso las flores en una botella con agua, en el centro de la mesa.",
+        "en": "On Sunday morning, they gave the box to their mom. She opened it, read the letter and looked at the photo for a long time. \"I love it!\" she said, and hugged them both. Then she put the flowers in a bottle of water, in the middle of the table."
+      }
+    ],
+    "words": [
+      { "es": "las compró", "en": "bought them" },
+      { "es": "la puso", "en": "put it" },
+      { "es": "les preguntó", "en": "asked them" },
+      { "es": "no le dijeron nada", "en": "didn't tell him anything" },
+      { "es": "le dieron", "en": "gave her" },
+      { "es": "los abrazó", "en": "hugged them" }
+    ],
+    "questions": [
+      { "q": "¿Qué compró Sofía?", "en": "What did Sofía buy?", "choices": ["Unas flores amarillas", "Una caja de madera", "Una botella"], "answer": "Unas flores amarillas", "why": "Sofía vio unas flores amarillas y las compró: las stands for las flores." },
+      { "q": "¿Qué puso Mateo en la caja?", "en": "What did Mateo put in the box?", "choices": ["Una carta", "Una foto", "Unas flores"], "answer": "Una carta", "why": "Mateo escribió una carta y la puso en la caja: la is la carta. Sofía put in the photo." },
+      { "q": "¿Por qué no le dijeron nada a su papá?", "en": "Why didn't they tell their dad anything?", "choices": ["Era un secreto", "No lo vieron", "Estaban cansados"], "answer": "Era un secreto", "why": "Era un secreto. Le is their dad, the one they didn't tell." },
+      { "q": "¿Qué hizo la mamá con las flores?", "en": "What did Mom do with the flowers?", "choices": ["Las puso en una botella con agua", "Las puso en la caja", "Las llevó a su cuarto"], "answer": "Las puso en una botella con agua", "why": "Puso las flores en una botella con agua, en el centro de la mesa." }
     ]
   },
   {
@@ -983,6 +1163,47 @@
       { "q": "¿Qué cocina Ana primero en el aceite?", "en": "What does Ana cook first in the oil?", "choices": ["La cebolla y el ajo", "El arroz", "El pollo con agua"], "answer": "La cebolla y el ajo", "why": "The onion and garlic go in the oil first. The chicken comes after, and the rice last." },
       { "q": "¿Qué no debe hacer Ana mientras se cocina el arroz?", "en": "What shouldn't Ana do while the rice cooks?", "choices": ["Abrir la olla", "Bajar el fuego", "Esperar veinte minutos"], "answer": "Abrir la olla", "why": "No abras la olla y no toques el arroz. Negative tú commands take the subjunctive form: no abras, no toques." },
       { "q": "¿Qué pasó la última vez?", "en": "What happened last time?", "choices": ["Ana dejó la cocina sucia", "El arroz se quemó", "Ana no llamó a su abuela"], "answer": "Ana dejó la cocina sucia", "why": "¡No dejes la cocina sucia como la última vez! So last time she left it dirty." }
+    ]
+  },
+  {
+    "slug": "un-mesero-nuevo",
+    "title": "Un mesero nuevo",
+    "en": "A new waiter",
+    "level": "B1",
+    "place": "Panamá",
+    "fiction": true,
+    "paragraphs": [
+      {
+        "es": "Andrés tiene diecinueve años y los fines de semana trabaja en el restaurante de su tía Marta, en la Ciudad de Panamá. El sábado pasado fue su primer día como mesero. Antes de abrir, su tía le explicó las reglas: «Habla de usted con los clientes, sé amable y nunca los hagas esperar».",
+        "en": "Andrés is nineteen and works weekends at his aunt Marta's restaurant in Panama City. Last Saturday was his first day as a waiter. Before opening, his aunt explained the rules: \"Use usted with the customers, be friendly, and never keep them waiting.\""
+      },
+      {
+        "es": "A las doce llegó una familia grande: un señor, una señora y tres niños. «Buenas tardes, pasen, por favor», dijo Andrés. «Siéntense en esta mesa, al lado de la ventana. Aquí tienen el menú». Los niños corrían por todo el restaurante, y el papá les gritó: «¡Niños, vengan acá y no toquen nada!».",
+        "en": "At twelve a big family came in: a man, a woman and three children. \"Good afternoon, come in, please,\" said Andrés. \"Have a seat at this table, by the window. Here's the menu.\" The children were running all over the restaurant, and their dad shouted at them: \"Kids, come here and don't touch anything!\""
+      },
+      {
+        "es": "Después entró una señora mayor. «Perdone, joven, ¿dónde está el baño?», preguntó. «Siga derecho y suba la escalera, señora», contestó Andrés. «O, si prefiere, tome el ascensor: está al lado de la entrada».",
+        "en": "Then an older woman came in. \"Excuse me, young man, where's the restroom?\" she asked. \"Go straight ahead and up the stairs, ma'am,\" Andrés answered. \"Or, if you prefer, take the elevator: it's next to the entrance.\""
+      },
+      {
+        "es": "Al final del día, Andrés estaba cansado pero contento: los clientes dejaron buenas propinas. Su tía le dio un abrazo. «Bien hecho, Andrés», le dijo. «Ahora cerremos la puerta, sentémonos y comamos algo juntos».",
+        "en": "At the end of the day, Andrés was tired but happy: the customers left good tips. His aunt gave him a hug. \"Well done, Andrés,\" she said. \"Now let's lock the door, sit down and eat something together.\""
+      }
+    ],
+    "words": [
+      { "es": "pasen", "en": "come in (to ustedes)" },
+      { "es": "siéntense", "en": "sit down (to ustedes)" },
+      { "es": "no toquen", "en": "don't touch (to ustedes)" },
+      { "es": "siga derecho", "en": "go straight ahead (to usted)" },
+      { "es": "suba", "en": "go up (to usted)" },
+      { "es": "sentémonos", "en": "let's sit down" },
+      { "es": "comamos", "en": "let's eat" }
+    ],
+    "questions": [
+      { "q": "¿Dónde trabaja Andrés?", "en": "Where does Andrés work?", "choices": ["En el restaurante de su tía", "En un hotel", "En un hospital"], "answer": "En el restaurante de su tía", "why": "Los fines de semana trabaja en el restaurante de su tía Marta." },
+      { "q": "¿Qué les dijo el papá a los niños?", "en": "What did the dad tell the children?", "choices": ["Vengan acá y no toquen nada", "Siéntense al lado de la ventana", "Pidan algo del menú"], "answer": "Vengan acá y no toquen nada", "why": "Vengan and no toquen are ustedes commands, to all three children. Andrés was the one who said siéntense." },
+      { "q": "¿Cómo puede llegar la señora al baño?", "en": "How can the woman get to the restroom?", "choices": ["Por la escalera o en el ascensor", "Por la salida", "Por la cocina"], "answer": "Por la escalera o en el ascensor", "why": "Suba la escalera, or tome el ascensor: usted commands, polite to an older woman." },
+      { "q": "¿Qué quiere hacer la tía al final del día?", "en": "What does the aunt want to do at the end of the day?", "choices": ["Comer algo con Andrés", "Abrir el restaurante otra vez", "Contar las propinas"], "answer": "Comer algo con Andrés", "why": "Sentémonos y comamos algo juntos: nosotros commands, for let's. Sentemos plus nos drops the s: sentémonos." }
     ]
   },
   {
