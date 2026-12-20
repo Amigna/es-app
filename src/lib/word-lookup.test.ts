@@ -76,7 +76,7 @@ describe("lookupWord", () => {
   it("finds every word in the readings apart from people's names", () => {
     // Add a new reading's people here. Places go in places.json, and any other word in the word lists.
     const names = new Set(
-      "américa ana andrés argentina beatriz camila canelo carlos carmen centroamérica chile cuba daniela diego elena ernesto europa gabriela honduras inés isabel joaquín josefina juan luis lupita marta martina mateo mejía méxico nicaragua pablo panamá paula perú quetzalcóatl rafael ramón sofía uruguay valentina venezuela".split(" "),
+      "américa ana andrés argentina beatriz camila canelo carlos carmen centroamérica chile cuba daniela diego elena ernesto europa gabriela honduras inés isabel joaquín josefina juan luis lupita marta martina mateo mejía mercedes méxico nicaragua pablo panamá paula perú quetzalcóatl rafael ramón sofía uruguay valentina valeria venezuela".split(" "),
     );
     const missing = new Set<string>();
     for (const r of READINGS) {
